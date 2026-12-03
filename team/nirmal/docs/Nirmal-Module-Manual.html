@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nirmal — Scan Vault Module Manual</title>
+<link rel="stylesheet" href="../../../docs/assets/docs.css" />
+</head>
+<body>
+<div class="screen-bar">
+  <strong>Nirmal — Module Manual</strong>
+  <span>Header, Home, CTA, Features overview and Modules overview. Print to PDF or run <code>npm run docs:build</code>.</span>
+</div>
+
+<main class="page">
+  <div class="cover">
+    <div class="cover__brand"><span class="cover__logo">SV</span> SCAN VAULT</div>
+    <h1>Nirmal<br />Module Manual</h1>
+    <p class="cover__sub">Responsibility for the shared header, homepage, call-to-action sections and the two overview pages.</p>
+    <div class="cover__meta">
+      <div><strong>Member</strong><span>Nirmal</span></div>
+      <div><strong>Routes</strong><span>/ · /features · /modules</span></div>
+      <div><strong>Components</strong><span>Header, CTA (shared)</span></div>
+      <div><strong>Project</strong><span>Scan Vault internship website</span></div>
+    </div>
+    <p class="cover__foot">Primary source directory: src/pages + src/components/Header.jsx + src/components/CTA.jsx</p>
+  </div>
+
+  <h1>1. Assigned modules</h1>
+  <table>
+    <thead><tr><th>#</th><th>Module</th><th>Route</th><th>File</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Header</td><td>All routes</td><td><code>src/components/Header.jsx</code></td></tr>
+      <tr><td>2</td><td>Home page</td><td><code>/</code></td><td><code>src/pages/Home.jsx</code></td></tr>
+      <tr><td>3</td><td>CTA sections</td><td>Shared</td><td><code>src/components/CTA.jsx</code></td></tr>
+      <tr><td>4</td><td>Features overview</td><td><code>/features</code></td><td><code>src/pages/Features.jsx</code></td></tr>
+      <tr><td>5</td><td>Modules overview</td><td><code>/modules</code></td><td><code>src/pages/Modules.jsx</code></td></tr>
+    </tbody>
+  </table>
+
+  <section class="chapter">
+    <h1>2. Header explanation</h1>
+    <p>The header is the only component rendered on every route. It must stay readable over the dark hero and usable on a phone.</p>
+    <h2>2.1 Behaviour</h2>
+    <ul>
+      <li>Fixed at the top with a translucent navy background; a stronger background and shadow appear after 12 px of scroll.</li>
+      <li>Seven navigation links: Home, Features, Modules, About, Gallery, FAQ, Contact.</li>
+      <li><strong>Active state:</strong> evaluated from <code>useLocation</code>. A parent path stays active for child routes, so <code>/modules/user</code> highlights “Modules”.</li>
+      <li><strong>Mobile menu:</strong> below 1080 px the links are replaced by a hamburger. The panel opens below the header, locks page scroll, closes on <code>Esc</code>, and closes automatically when the route changes.</li>
+      <li><strong>Get Started</strong> opens <code>/contact</code>. It is hidden below 991 px to protect space; the same action is inside the mobile panel.</li>
+    </ul>
+    <h2>2.2 State</h2>
+    <pre><code>const [scrolled, setScrolled] = useState(false);
+const [menuOpen, setMenuOpen] = useState(false);
+const { pathname } = useLocation();</code></pre>
+    <p>Three effects handle the scroll listener, closing the menu on navigation and locking body scroll. All listeners are removed on unmount.</p>
+    <h2>2.3 How to modify</h2>
+    <ul>
+      <li>Add a link: append it to <code>navLinks</code> and add the matching route in <code>App.jsx</code>.</li>
+      <li>Change the logo: edit the inline <code>BrandMark</code> SVG or use <code>/assets/images/branding/scan-vault-logo.svg</code>.</li>
+      <li>Move the mobile breakpoint: update the <code>1080px</code> media query in <code>responsive.css</code>.</li>
+    </ul>
+  </section>
+
+  <section class="chapter">
+    <h1>3. Home page explanation</h1>
+    <p>The homepage is a product story in eight sections. It is intentionally long, but each section has one message.</p>
+    <table>
+      <thead><tr><th>Section</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Hero</td><td>Positioning statement, primary CTAs, phone + dashboard composition, floating capability cards</td></tr>
+        <tr><td>Stats</td><td>Four animated counters with a note that figures come from the product brief</td></tr>
+        <tr><td>What is Scan Vault</td><td>Concept explanation, problem motivation, admin dashboard preview</td></tr>
+        <tr><td>Core capabilities</td><td>Six feature cards, link to the full feature page</td></tr>
+        <tr><td>Three role workspaces</td><td>Module cards with owner labels</td></tr>
+        <tr><td>Operation flow</td><td>Admin → Manager → Mobile user → Secure cloud</td></tr>
+        <tr><td>Mobile app</td><td>Phone preview and four mini capability blocks</td></tr>
+        <tr><td>Technology + team + CTA</td><td>Stack overview, ownership cards, closing action</td></tr>
+      </tbody>
+    </table>
+    <h2>3.1 Hero composition</h2>
+    <p>The visual is built from three components: <code>PhoneMockup</code> (home screen), <code>DashboardMockup</code> (admin variant) and three absolutely positioned “floating cards”. The cards are decorative; they are hidden below 991 px to avoid crowding.</p>
+    <h2>3.2 Animation</h2>
+    <p>Hero content uses a CSS <code>fadeUp</code> animation. Sections below use <code>Reveal</code>, which adds <code>is-visible</code> once via IntersectionObserver. <code>StatCounter</code> counts from zero when the stat band enters the viewport, and respects reduced motion.</p>
+    <h2>3.3 Honesty</h2>
+    <p>Under the stats there is a note: “Platform figures are taken from the Scan Vault product brief. The showcase website itself does not process live documents.” The dashboard preview is labelled “Concept preview”.</p>
+  </section>
+
+  <section class="chapter">
+    <h1>4. CTA sections</h1>
+    <p>One component renders every call to action on the site.</p>
+    <pre><code>&lt;CTA
+  eyebrow="Start exploring"
+  title="Walk through the whole Scan Vault ecosystem"
+  text="Every route below is a complete page..."
+  actions={[
+    { to: "/modules", label: "View modules", icon: "bi-layers" },
+    { to: "/contact", label: "Contact our team", variant: "ghost", icon: "bi-chat-dots" }
+  ]}
+/&gt;</code></pre>
+    <p>The panel uses a navy gradient, two radial glows and a two-column grid. Buttons wrap on small screens; the meta row lists short factual claims (routes, workspaces, honesty labelling).</p>
+    <p><strong>Modify:</strong> pass a different <code>actions</code> array; keep labels action-oriented and destinations real (no empty <code>#</code> links).</p>
+  </section>
+
+  <section class="chapter">
+    <h1>5. Features overview page</h1>
+    <p>Route <code>/features</code>. The page has four parts:</p>
+    <ol>
+      <li><strong>Nine feature cards</strong> from <code>src/data/features.js</code>, each with icon, title, description and category tag.</li>
+      <li><strong>Capture flow</strong> — four steps from folder selection to portal review, beside the scanner mockup.</li>
+      <li><strong>Role capability matrix</strong> — a table showing User / Manager / Admin rights, including “No” and scoped answers such as “Own files”.</li>
+      <li><strong>Deep-dive links</strong> to the mobile app and admin dashboard pages, plus an accuracy note.</li>
+    </ol>
+    <h2>5.1 Why a matrix</h2>
+    <p>A list of features does not explain permissions. The matrix answers the evaluator's most likely question — “can a manager see every document?” — in one row.</p>
+    <h2>5.2 Data-driven cards</h2>
+    <p>The same feature objects power the homepage highlights (<code>homepageFeatures</code> = first six) and the full grid. Add a feature to the data file and both pages update.</p>
+  </section>
+
+  <section class="chapter">
+    <h1>6. Modules overview page</h1>
+    <p>Route <code>/modules</code>. It introduces the three roles and proves they connect.</p>
+    <ul>
+      <li><strong>Three module cards</strong> from <code>src/data/modules.js</code>, each linking to its detail page with the owner named.</li>
+      <li><strong>Comparison table:</strong> where each role works, what it can create, what it sees and its hard boundary.</li>
+      <li><strong>Communication section:</strong> the shared API/database, and the scoped queries that keep roles apart.</li>
+      <li><strong>Module map panel:</strong> API, MySQL, storage and token guard as a numbered flow.</li>
+    </ul>
+    <p>The page is a hub, not a repeat of the module pages. Detail belongs to the member who owns each module page.</p>
+  </section>
+
+  <section class="chapter">
+    <h1>7. Component relationships</h1>
+    <div class="diagram">
+      <div class="diagram__title">Nirmal's component graph</div>
+      <div class="lane">
+        <div class="lane__label">Shell</div>
+        <div class="lane__track">
+          <div class="flow-node flow-node--navy"><b>App.jsx</b><span>Renders Header + Routes</span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane__label">Nirmal</div>
+        <div class="lane__track">
+          <div class="flow-node"><b>Header.jsx</b><span>Nav, mobile menu</span></div>
+          <div class="flow-node"><b>CTA.jsx</b><span>Reusable actions</span></div>
+          <div class="flow-node flow-node--accent"><b>Home / Features / Modules</b><span>Page composition</span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane__label">Shared</div>
+        <div class="lane__track">
+          <div class="flow-node"><b>Button</b><span>All actions</span></div>
+          <div class="flow-node"><b>FeatureCard / ModuleCard</b><span>Repeated content</span></div>
+          <div class="flow-node"><b>Reveal / StatCounter</b><span>Motion</span></div>
+          <div class="flow-node"><b>Phone/DashboardMockup</b><span>Visual previews</span></div>
+        </div>
+      </div>
+      <div class="lane">
+        <div class="lane__label">Data</div>
+        <div class="lane__track">
+          <div class="flow-node"><b>features.js</b><span>Nine features</span></div>
+          <div class="flow-node"><b>modules.js</b><span>Three roles</span></div>
+          <div class="flow-node"><b>gallery / faq</b><span>Shared content</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h1>8. How to run and modify</h1>
+    <h2>8.1 Run</h2>
+    <pre><code>npm install
+npm run dev
+# open http://localhost:5173/</code></pre>
+    <p>Then open <code>/features</code> and <code>/modules</code>. Resize to 390 px and open the hamburger menu.</p>
+    <h2>8.2 Add a homepage section</h2>
+    <ol>
+      <li>Add a <code>&lt;section className="section"&gt;</code> inside the existing fragment in <code>Home.jsx</code>.</li>
+      <li>Use <code>container-vault</code> for width and <code>SectionTitle</code> for the heading.</li>
+      <li>Wrap content in <code>Reveal</code> if it is below the fold.</li>
+      <li>Use existing tokens and classes; avoid a new colour.</li>
+    </ol>
+    <h2>8.3 Change navigation</h2>
+    <p>Edit <code>navLinks</code> in <code>Header.jsx</code>. Add the route in <code>App.jsx</code> and the same link in <code>Footer.jsx</code> if it is a primary destination.</p>
+    <h2>8.4 Test</h2>
+    <pre><code>node scripts/smoke-test.mjs
+npm run build</code></pre>
+  </section>
+
+  <section class="chapter">
+    <h1>9. Screenshots</h1>
+    <div class="shot-grid">
+      <figure>
+        <img src="../../../public/assets/images/admin-module/admin-dashboard-usage.jpeg" alt="Admin dashboard used as reference for the home page product preview" />
+        <figcaption>Real portal screenshot used as the reference for the dashboard preview on the home page.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../../public/assets/images/user-module/user-dashboard-concept.svg" alt="User dashboard concept preview" />
+        <figcaption>Concept preview (SVG) used on the website; not a product screenshot.</figcaption>
+      </figure>
+    </div>
+    <p class="note">The homepage itself is rendered from React components, so its “screenshot” is the live page. The images above are the assets it references or illustrates.</p>
+  </section>
+
+  <section class="chapter">
+    <h1>10. Presentation responsibilities</h1>
+    <ul>
+      <li>Open the presentation: project title, team and live homepage walkthrough.</li>
+      <li>Explain the hero message and why the site shows both a phone and a dashboard.</li>
+      <li>Explain the header decisions: sticky navigation, active state, mobile menu.</li>
+      <li>Walk through the capability matrix on <code>/features</code> and the comparison table on <code>/modules</code>.</li>
+      <li>Hand over to Abhishek for the project background and mobile app.</li>
+    </ul>
+    <h2>10.1 Likely questions</h2>
+    <table>
+      <tbody>
+        <tr><th>Why a multi-page site?</th><td>Each role and each surface needs its own explanation; a single scroll hides that structure.</td></tr>
+        <tr><th>Why Bootstrap with custom CSS?</th><td>The grid and form base are solved; the identity must not look like a default Bootstrap template.</td></tr>
+        <tr><th>What is a concept preview?</th><td>A mockup drawn for the site, not a screenshot from the product.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</body>
+</html>

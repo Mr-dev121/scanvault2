@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ScanVault — Why This Website Is Dynamic</title>
+<link rel="stylesheet" href="assets/docs.css" />
+</head>
+<body>
+<div class="screen-bar">
+  <strong>ScanVault — Why This Website Is Dynamic</strong>
+  <span>An inventory of every interactive behaviour, the code behind it, and the honest limits of a front-end-only build.</span>
+</div>
+
+<main class="page">
+
+  <div class="cover">
+    <div class="cover__brand"><span class="cover__logo">SV</span> SCANVAULT</div>
+    <h1>Why This<br />Website Is Dynamic</h1>
+    <p class="cover__sub">What actually changes inside the ScanVault showcase when a visitor clicks, types, scrolls or presses a shortcut — and why that earns the label “dynamic”.</p>
+    <div class="cover__meta">
+      <div><strong>Document</strong><span>Dynamic behaviour and interaction reference</span></div>
+      <div><strong>Applies to</strong><span>ScanVault React showcase website</span></div>
+      <div><strong>Audience</strong><span>Project evaluators, presenters and new developers</span></div>
+      <div><strong>Version</strong><span>1.1 · November 2026</span></div>
+    </div>
+    <p class="cover__foot">Read with the Master Documentation: this file explains behaviour, the master file explains the product and architecture.</p>
+  </div>
+
+  <div class="toc">
+    <h2>Table of contents</h2>
+    <ol>
+      <li><b>1</b><span>The one-sentence answer</span></li>
+      <li><b>2</b><span>Two meanings of “dynamic”</span></li>
+      <li><b>3</b><span>Eight reasons this site is called dynamic</span></li>
+      <li><b>4</b><span>Interactive inventory, component by component</span></li>
+      <li><b>5</b><span>How one interaction works</span></li>
+      <li><b>6</b><span>What is stored, and where</span></li>
+      <li><b>7</b><span>The honest boundary: what is not dynamic</span></li>
+      <li><b>8</b><span>How to make it backend-dynamic later</span></li>
+      <li><b>9</b><span>Demo script and verification</span></li>
+    </ol>
+  </div>
+
+  <section class="chapter">
+    <h1><span>1.</span> The one-sentence answer</h1>
+    <p class="lead">The ScanVault showcase is called dynamic because the page updates itself from state inside the browser — in response to a click, a key press, a hover, a scroll or a URL change — instead of waiting for the server to send a brand-new HTML document.</p>
+    <p>“Dynamic” is not a marketing word here. It describes a measurable behaviour: the same loaded page can show different content, different counts, different panels and different URLs while the server sends nothing new. React owns that change through state, React Router owns the URL, and the CSS owns the transitions you see.</p>
+    <div class="callout">
+      <strong>In one line:</strong> a static page is a photograph; this website is a control panel. The photographs in the gallery are files, but the interface around them reacts to you.
+    </div>
+    <p>That also explains the distinction used throughout the project: the <em>website</em> is a dynamic front end, while the <em>ScanVault product</em> (Flutter app + Laravel Filament portal) is a separate, database-driven system. The website demonstrates the product; it does not run it.</p>
+  </section>
+
+  <section class="chapter">
+    <h1><span>2.</span> Two meanings of “dynamic”</h1>
+    <p>People use the word for two different things. Being precise avoids overclaiming in a presentation.</p>
+    <table>
+      <thead><tr><th style="width:30%">Meaning</th><th>What it requires</th><th style="width:20%">This website</th></tr></thead>
+      <tbody>
+        <tr><td>Dynamically rendered interface</td><td>JavaScript changes the DOM after the page loads, using state and events</td><td><strong>Yes</strong> — React state and handlers</td></tr>
+        <tr><td>Single-page application routing</td><td>The URL changes and a new view renders without a full page reload</td><td><strong>Yes</strong> — React Router</td></tr>
+        <tr><td>Derived data</td><td>Counts, filters and chart values are calculated from the current state</td><td><strong>Yes</strong> — <code>useMemo</code> and plain arithmetic</td></tr>
+        <tr><td>Data-driven from an API</td><td>A server or database supplies records at request time</td><td><strong>No</strong> — local JS data files</td></tr>
+        <tr><td>Authentication and write operations</td><td>Accounts, sessions, permissions and saved records</td><td><strong>No</strong> — demonstration only</td></tr>
+        <tr><td>Real-time updates</td><td>WebSockets or polling push changes from other users</td><td><strong>No</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The accurate label is “client-side dynamic showcase”. It is dynamic in behaviour, static in data source.</p>
+  </section>
+
+  <section class="chapter">
+    <h1><span>3.</span> Eight reasons this site is called dynamic</h1>
+    <div class="two-col">
+      <div class="card">
+        <h3>1 · State-driven rendering</h3>
+        <p>Components keep values such as the active role, search query, selected filter, open FAQ item or manager capacity in <code>useState</code>. Changing a value re-renders only the affected components.</p>
+      </div>
+      <div class="card">
+        <h3>2 · Routing without reloads</h3>
+        <p><code>BrowserRouter</code> swaps page components while the header and footer stay mounted. The document title updates per route, the scroll position resets, and the browser back button still works.</p>
+      </div>
+      <div class="card">
+        <h3>3 · Event-driven interaction</h3>
+        <p>Clicks, hovers, keyboard keys and scroll events all have handlers. Nothing important happens on a timer alone; the visitor is the trigger.</p>
+      </div>
+      <div class="card">
+        <h3>4 · Derived UI</h3>
+        <p>Filtered feature counts, gallery result sets, manager table rows and the usage donut are calculated from current state. There is no second copy of the data to keep in sync.</p>
+      </div>
+      <div class="card">
+        <h3>5 · Persistence across reloads</h3>
+        <p>The contact demonstration stores up to five messages in <code>localStorage</code> under <code>scan-vault-demo-messages</code>. Reloading keeps them on that device, without any server.</p>
+      </div>
+      <div class="card">
+        <h3>6 · Scroll and time-based motion</h3>
+        <p>IntersectionObserver reveals sections once and animates statistic counters from zero. Motion is a visible change of state, and it is disabled for visitors who prefer reduced motion.</p>
+      </div>
+      <div class="card">
+        <h3>7 · Responsive behaviour</h3>
+        <p>The same markup becomes a desktop navigation, a hover mega-menu, an accordion mobile menu with submenus and a single-column layout. The experience is dynamic in shape, not only in content.</p>
+      </div>
+      <div class="card">
+        <h3>8 · Keyboard and shortcut support</h3>
+        <p><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> opens a searchable command palette, <kbd>Esc</kbd> closes overlays, and arrow keys move through the gallery and palette results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h1><span>4.</span> Interactive inventory, component by component</h1>
+    <p>This is the complete list of visitor-visible dynamic behaviour in the current build. “User action” means the visitor causes the change; “scroll” means position on the page causes it; “none” means the screen is illustrative.</p>
+    <table>
+      <thead><tr><th style="width:17%">Feature</th><th style="width:22%">User action</th><th>What changes</th><th style="width:19%">Source file</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Header mega-menus</strong></td><td>Hover or keyboard-focus “Features” or “Modules”</td><td>A panel opens with three feature areas or four module destinations. The chevron rotates, the current page is highlighted, and the panel stays open while hovered or focused. The top-level link still opens the overview page.</td><td><code>Header.jsx</code>, <code>components.css</code></td></tr>
+        <tr><td><strong>Mobile navigation</strong></td><td>Tap the menu button, then open a section</td><td>An accordion panel shows Home, Features, Modules, Gallery and Project. Features, Modules and Project expand into animated submenus, the current section opens automatically, the active page is highlighted and background scrolling is locked.</td><td><code>Header.jsx</code></td></tr>
+        <tr><td><strong>Command palette</strong></td><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, or the Search button</td><td>Search across 24 destinations: 12 pages, 3 modules and 9 feature areas. Results filter as you type; <kbd>↑</kbd>/<kbd>↓</kbd> move, <kbd>Enter</kbd> opens, <kbd>Esc</kbd> closes.</td><td><code>CommandPalette.jsx</code>, <code>App.jsx</code></td></tr>
+        <tr><td><strong>Feature filter</strong></td><td>Select a theme chip on /features</td><td>The capability grid filters by theme, each chip shows its count, and a live “Showing X of 9” label updates. No reload.</td><td><code>Features.jsx</code></td></tr>
+        <tr><td><strong>Home portal demo</strong></td><td>Change role, drag capacity, type in manager search, try to create a user</td><td>KPIs, usage donut and manager rows recompute; the create form blocks and explains when capacity is exhausted.</td><td><code>PortalDemo.jsx</code></td></tr>
+        <tr><td><strong>Gallery</strong></td><td>Choose a category, open a card, use arrow keys</td><td>The visible card set changes; the lightbox opens, navigates and closes with <kbd>Esc</kbd>. Scroll is locked behind it.</td><td><code>Gallery.jsx</code></td></tr>
+        <tr><td><strong>FAQ accordion</strong></td><td>Click a question or “Expand all”</td><td>Panels open and close with matching <code>aria-expanded</code> and hidden regions.</td><td><code>FAQ.jsx</code></td></tr>
+        <tr><td><strong>Contact form</strong></td><td>Type, submit, revisit the page</td><td>Field-level validation, success feedback, and a demo message saved to <code>localStorage</code>. Nothing is emailed.</td><td><code>Contact.jsx</code></td></tr>
+        <tr><td><strong>User document explorer</strong></td><td>Search, choose a category, select a document</td><td>The result list filters and the detail panel follows the selected sample document.</td><td><code>UserModule.jsx</code></td></tr>
+        <tr><td><strong>Capacity simulator</strong></td><td>Move the limit slider</td><td>The created-versus-limit state changes, and the guardrail message switches between allowed and blocked.</td><td><code>AdminDashboardFeatures.jsx</code></td></tr>
+        <tr><td><strong>Animated statistics</strong></td><td>Scroll the home page</td><td>Numbers count from zero to their target once, respecting reduced-motion settings.</td><td><code>StatCounter.jsx</code></td></tr>
+        <tr><td><strong>Scroll reveals</strong></td><td>Scroll any page</td><td>Sections fade and rise into place once, using an IntersectionObserver rather than a scroll listener.</td><td><code>Reveal.jsx</code></td></tr>
+        <tr><td><strong>Phone preview</strong></td><td>None — illustrative</td><td>The page selects a screen; the status bar, app bar and tab bar render that screen’s state. The phone is not a working app.</td><td><code>PhoneMockup.jsx</code></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The mobile mockup is deliberately listed as non-interactive. Showing a battery percentage and an active tab is a visual detail, not an app feature.</p>
+  </section>
+
+  <section class="chapter">
+    <h1><span>5.</span> How one interaction works</h1>
+    <p>Every interactive component follows the same React loop. The command palette is a representative example because it combines typing, keyboard navigation and routing.</p>
+    <div class="diagram">
+      <div class="diagram__title">Diagram 1 — from key press to new page</div>
+      <div class="flow">
+        <div class="flow-node flow-node--navy"><b>Visitor</b><span>Presses Ctrl + K or clicks Search</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>Event handler</b><span><code>setPaletteOpen(true)</code> in App</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>React render</b><span>Overlay mounts and input receives focus</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node flow-node--accent"><b>Visitor types</b><span><code>setQuery</code> filters 24 destinations</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node"><b>Result list</b><span>State, markup and counts update in place</span></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node flow-node--navy"><b>Enter</b><span><code>navigate(to)</code> swaps route and closes</span></div>
+      </div>
+    </div>
+    <p><strong>No server round trip occurs.</strong> The browser already holds the component code, the destination list and the CSS. The only network request in the whole loop is the initial page load (or a lazy asset, which this build does not use for routes).</p>
+<pre><code>// App.jsx — one keyboard shortcut opens the palette from any page
+useEffect(() =&gt; {
+  const onKeyDown = (event) =&gt; {
+    if ((event.ctrlKey || event.metaKey) &amp;&amp; event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      setPaletteOpen((open) =&gt; !open);
+    }
+  };
+  window.addEventListener("keydown", onKeyDown);
+  return () =&gt; window.removeEventListener("keydown", onKeyDown);
+}, []);</code></pre>
+    <p>The same pattern appears in the feature filter: the click calls <code>setActiveTag</code>, a <code>useMemo</code> derives the filtered list, and React reconciles the grid. There is no manual DOM editing anywhere in the project.</p>
+  </section>
+
+  <section class="chapter">
+    <h1><span>6.</span> What is stored, and where</h1>
+    <p>“Dynamic” does not mean “database”. It matters where each value lives, especially when answering questions after a demonstration.</p>
+    <table>
+      <thead><tr><th style="width:22%">Storage</th><th style="width:32%">Examples in this project</th><th>Lifetime and consequence</th></tr></thead>
+      <tbody>
+        <tr><td>React component state</td><td>Open palette, active role, capacity slider, search text, open FAQ index, gallery lightbox index</td><td>Held in memory for the life of the component. A reload resets it to the initial value.</td></tr>
+        <tr><td>Derived values</td><td>Filtered feature list, gallery counts, manager table rows, usage percentages</td><td>Recomputed from state on render. Never stored separately, so it cannot drift out of sync.</td></tr>
+        <tr><td>URL path</td><td><code>/features</code>, <code>/modules/admin</code>, <code>/gallery</code></td><td>Shareable and bookmarkable. Browser back and forward work because React Router listens to history.</td></tr>
+        <tr><td>Local storage</td><td>Up to five contact-demo messages in <code>scan-vault-demo-messages</code></td><td>Survives a reload on the same browser. Device-local only; no other visitor can see it.</td></tr>
+        <tr><td>Build-time data files</td><td><code>src/data/features.js</code>, <code>modules.js</code>, <code>gallery.js</code>, <code>faq.js</code></td><td>Bundled with the JavaScript. Read-only; editing requires a rebuild, not an admin screen.</td></tr>
+        <tr><td>Static assets</td><td>Screenshots, SVGs, fonts</td><td>Served as files from Netlify. Never written by the website.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>Client-side persistence is not a backend.</strong> Storing demo messages in <code>localStorage</code> makes the form feel real, but the data never leaves the browser and is not shared with the ScanVault portal.
+    </div>
+  </section>
+
+  <section class="chapter">
+    <h1><span>7.</span> The honest boundary: what is not dynamic</h1>
+    <p>The website is dynamic in its interface, static in its data source. Saying both things is what keeps the documentation credible.</p>
+    <table>
+      <thead><tr><th style="width:34%">A visitor might expect…</th><th>What actually happens here</th></tr></thead>
+      <tbody>
+        <tr><td>A real login or account creation</td><td>There is no authentication. Module pages describe the product; no session or cookie is created.</td></tr>
+        <tr><td>Documents uploading to a vault</td><td>No file input sends data anywhere. Phone and dashboard screens are labelled previews.</td></tr>
+        <tr><td>Live numbers from the production portal</td><td>Metrics come from the product brief. The demo tables and donut use hard-coded sample data.</td></tr>
+        <tr><td>Messages delivered to the ScanVault team</td><td>The form validates, then saves demo messages locally. No email service is connected.</td></tr>
+        <tr><td>Scanning, OCR or PDF conversion</td><td>Not implemented on the website. The real capability belongs to the Flutter app.</td></tr>
+        <tr><td>Changes visible to other visitors</td><td>All state is per-browser. Two visitors never share session data.</td></tr>
+      </tbody>
+    </table>
+    <p>The site is still a single-page application: twelve real routes plus a custom 404, client-side rendering, and interactive behaviour on every page. What it is not is a full-stack product.</p>
+    <p class="note">This boundary is stated in the README, the FAQ and the master documentation as well, so the same answer appears wherever an evaluator looks.</p>
+  </section>
+
+  <section class="chapter">
+    <h1><span>8.</span> How to make it backend-dynamic later</h1>
+    <p>If the showcase ever needs to become a real application, these are the missing layers, in the order they should be added. None of them exist in this repository today.</p>
+    <table>
+      <thead><tr><th style="width:24%">Layer</th><th>Job</th><th style="width:32%">Would replace</th></tr></thead>
+      <tbody>
+        <tr><td>Database</td><td>Store companies, users, folders, documents and audit rows</td><td>The hard-coded arrays in <code>src/data</code> and inside components</td></tr>
+        <tr><td>API</td><td>Validate requests, enforce company scope and return JSON</td><td>Direct imports of sample objects</td></tr>
+        <tr><td>Authentication</td><td>Identify the visitor and attach a role and tenant</td><td>None today; all pages are public</td></tr>
+        <tr><td>File storage</td><td>Accept, store and serve uploaded images and PDFs</td><td>Static screenshots under <code>public/assets</code></td></tr>
+        <tr><td>Server-side validation</td><td>Reject invalid or over-limit writes even if the client is bypassed</td><td>Client-only form and capacity checks</td></tr>
+        <tr><td>Email or notification service</td><td>Deliver contact messages and account notices</td><td><code>localStorage</code> demo messages</td></tr>
+      </tbody>
+    </table>
+    <div class="callout callout--warn">
+      <strong>Deployment constraint.</strong> The site is a static Vite build on Netlify. Adding a database or PHP API would need separate hosting, because Netlify cannot run the Laravel portal. The current split — showcase on Netlify, product on Laravel hosting — is intentional.
+    </div>
+    <p>The React components are already shaped for this migration: they read lists from props or data modules, and state changes go through a small number of handlers. Replacing a data import with a fetch call would be a local change, not a rewrite of the interface.</p>
+  </section>
+
+  <section class="chapter">
+    <h1><span>9.</span> Demo script and verification</h1>
+    <h2>9.1 A five-step demonstration for an evaluator</h2>
+    <ol>
+      <li><strong>Hover or focus “Features”</strong> in the desktop header. Point out the three feature destinations and the overview footer link; then hover “Modules” for the four role destinations.</li>
+      <li><strong>Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd></strong> and type “capacity”. Show that the palette finds the admin dashboard and module pages without a reload, then press <kbd>Enter</kbd>.</li>
+      <li><strong>Open /features</strong> and select the “Security” chip. The grid and the “Showing X of 9” label update immediately; select “All” to restore it.</li>
+      <li><strong>Scroll to the home portal demo</strong> and move a manager’s capacity to zero. The create-user guardrail changes from allowed to blocked, driven only by React state.</li>
+      <li><strong>Resize to mobile width</strong> and open the menu. Expand Features and Modules to show the animated submenus and active-page styling, then use the search entry to open the same command palette.</li>
+    </ol>
+
+    <h2>9.2 What was checked for this version</h2>
+    <table>
+      <tbody>
+        <tr><th style="width:34%">Check</th><td>Production build with <code>npm run build</code> — completes with 80 modules transformed.</td></tr>
+        <tr><th>Route smoke test</th><td><code>node scripts/smoke-test.mjs</code> loads all 12 routes plus the 404 at mobile, tablet and desktop widths, checking console errors, broken images and horizontal overflow.</td></tr>
+        <tr><th>Keyboard paths</th><td><kbd>Esc</kbd> closes the palette, mobile menu and lightbox; arrow keys move through palette results and gallery images.</td></tr>
+        <tr><th>Reduced motion</th><td>Reveals, floating phones, counters and palette animation are suppressed through <code>prefers-reduced-motion</code>.</td></tr>
+        <tr><th>Claim check</th><td>No live database, authentication, scanning, upload or email is implied anywhere in the interface or documentation.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>9.3 Glossary</h2>
+    <table>
+      <thead><tr><th style="width:26%">Term</th><th>Meaning in this project</th></tr></thead>
+      <tbody>
+        <tr><td>State</td><td>A value React remembers between renders, changed through a setter such as <code>setActiveTag</code>.</td></tr>
+        <tr><td>Single-page application</td><td>One HTML document loads once; JavaScript renders the route content that follows.</td></tr>
+        <tr><td>Derived value</td><td>A result calculated from state at render time instead of being stored separately.</td></tr>
+        <tr><td>Client-side</td><td>Runs in the visitor’s browser, with no server processing for that interaction.</td></tr>
+        <tr><td>Hydration</td><td>Not used here; this is a pure client-rendered Vite application.</td></tr>
+        <tr><td>Guardrail</td><td>A rule that blocks an action, such as creating a user beyond the assigned capacity.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Final statement.</strong> The ScanVault showcase is a dynamic, client-side presentation of a real document platform. It reacts, filters, searches and routes without reloading, and it says plainly where the demonstration stops. That combination — visible behaviour plus an honest boundary — is the reason it can be called dynamic without misleading anyone.
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

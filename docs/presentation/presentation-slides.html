@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ScanVault — Presentation</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #07080c; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #e9ebef; }
+  .slide {
+    position: relative; width: 13.333in; height: 7.5in; overflow: hidden;
+    padding: 0.55in 0.7in; background: #0b0e15; break-after: page; page-break-after: always;
+  }
+  .slide::after {
+    content: ""; position: absolute; right: -1.1in; top: -1.4in; width: 3.9in; height: 3.9in;
+    border: 1px solid #262b37; border-radius: 50%;
+  }
+  .kicker { display: flex; justify-content: space-between; font-size: 8.5pt; letter-spacing: 2.2pt; color: #f5b02e; font-weight: 700; }
+  .kicker span:last-child { color: #8a93a5; letter-spacing: 1pt; }
+  .eyebrow { margin: 0.32in 0 0.1in; font-size: 9pt; letter-spacing: 1.8pt; text-transform: uppercase; color: #f5b02e; font-weight: 700; }
+  h1 { font-size: 52pt; line-height: 1.02; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 27pt; line-height: 1.1; margin: 0; max-width: 11.6in; letter-spacing: -0.01em; }
+  h3 { font-size: 14pt; margin: 0; }
+  .subtitle { font-size: 19pt; color: #c3c9d4; margin: 0.16in 0 0; }
+  .cover-text { font-size: 11.5pt; color: #8a93a5; max-width: 8.4in; line-height: 1.55; margin: 0.22in 0 0; }
+  .cover-meta { position: absolute; bottom: 0.62in; display: flex; gap: 0.35in; font-size: 9.5pt; color: #8a93a5; }
+  .mark {
+    position: absolute; right: 0.95in; top: 2.1in; width: 2in; height: 2in; border-radius: 50%;
+    background: #1a1508; border: 1px solid rgba(245,176,46,.6); color: #f5b02e;
+    display: grid; place-items: center; font-size: 34pt; font-weight: 700;
+  }
+  .slide--cover::after { display: none; }
+  .glow { position: absolute; inset: auto -2in -2.6in auto; width: 6in; height: 5in; background: radial-gradient(circle, rgba(245,176,46,.22), transparent 65%); }
+  .rule { width: 0.85in; height: 3px; background: #f5b02e; margin: 0.18in 0 0.26in; }
+  ul { margin: 0; padding-left: 0.22in; }
+  li { margin-bottom: 0.13in; font-size: 13pt; line-height: 1.45; color: #c3c9d4; }
+  .content-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 0.45in; align-items: start; }
+  figure { margin: 0; }
+  figure img { width: 100%; max-height: 3.55in; object-fit: contain; border: 1px solid #262b37; border-radius: 6px; background: #0b0e15; }
+  figcaption { font-size: 8.5pt; color: #8a93a5; font-style: italic; margin-top: 0.08in; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5in; }
+  .note { position: absolute; bottom: 0.7in; font-size: 9pt; color: #8a93a5; font-style: italic; margin: 0; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.28in; margin-top: 0.12in; }
+  .card { border: 1px solid #262b37; border-radius: 8px; padding: 0.22in; background: #141822; }
+  .avatar { width: 0.46in; height: 0.46in; border-radius: 50%; background: #123a4a; border: 1px solid rgba(245,176,46,.6); color: #f5b02e; display: grid; place-items: center; font-weight: 700; font-size: 13pt; }
+  .card h3 { margin-top: 0.14in; }
+  .role { font-size: 8pt; color: #f5b02e; margin: 0.03in 0 0.14in; }
+  .card li { font-size: 9.5pt; margin-bottom: 0.06in; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.1in; font-size: 11pt; }
+  th, td { text-align: left; padding: 0.12in 0.14in; border: 1px solid #262b37; color: #c3c9d4; }
+  th { background: #f5b02e; color: #1a1205; font-size: 9.5pt; text-transform: uppercase; letter-spacing: 0.8pt; }
+  tr:nth-child(even) td { background: #141822; }
+  .arch { position: relative; height: 3.4in; }
+  .arch-box { position: absolute; border: 1px solid #262b37; border-radius: 6px; background: #141822; padding: 0.12in 0.15in; min-height: 0.95in; }
+  .arch-box--accent { background: #221c0b; border-color: #6b5520; }
+  .arch-box b { display: block; font-size: 11pt; }
+  .arch-box span { display: block; font-size: 8pt; color: #8a93a5; margin-top: 0.05in; }
+  .arch-arrow { position: absolute; color: #f5b02e; font-size: 10pt; }
+  .thanks { position: absolute; bottom: 0.75in; font-size: 20pt; font-weight: 700; color: #f5b02e; margin: 0; }
+  @media screen {
+    .slide { margin: 0.3in auto; box-shadow: 0 12px 40px rgba(0,0,0,.45); }
+  }
+</style>
+</head>
+<body>
+<section class="slide slide--cover">
+      <div class="glow"></div>
+      
+    <div class="kicker"><span>SCANVAULT</span><span>01</span></div>
+      <p class="eyebrow">Product showcase · 2026</p>
+      <h1>ScanVault</h1>
+      <p class="subtitle">Smart Document Scanning &amp; Management</p>
+      <p class="cover-text">A Flutter mobile capture app and role-based Laravel Filament workspaces for structured, secure document management.</p>
+      <div class="cover-meta"><span>ScanVault by Techstrota</span><span>React showcase · Laravel + Flutter product</span></div>
+      <div class="mark">SV</div>
+    </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>02</span></div>
+      <p class="eyebrow">Showcase structure</p>
+      <h2>Pages, components and one shared theme</h2>
+      <div class="rule"></div>
+      <table><tr><th>Area</th><th>Location</th><th>Contents</th></tr><tr><td>Pages</td><td>src/pages/</td><td>Home, features, modules, app, gallery, FAQ, contact</td></tr><tr><td>Components</td><td>src/components/</td><td>Header, footer, cards, mockups, PortalDemo</td></tr><tr><td>Data &amp; theme</td><td>src/data + src/styles</td><td>Features, modules, gallery, FAQ and the amber portal theme</td></tr></table>
+    </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>03</span></div>
+    <p class="eyebrow">Project introduction</p>
+    <h2>Paper capture with no structure is a data loss problem</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Organisations still photograph invoices, forms and site reports.</li><li>Files stay on personal phones and disappear with the device.</li><li>A folder hierarchy never forms, so nobody can find a document later.</li><li>No role boundary: a shared link exposes an entire folder.</li><li>No capacity record: accounts and storage grow unmanaged.</li></ul>
+      <figure><img src="../../public/assets/images/mobile-app/mobile-folder-list.jpeg" alt="" /><figcaption>Real mobile screenshot · nested folders</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>04</span></div>
+    <p class="eyebrow">Problem statement</p>
+    <h2>Three failures that a shared drive cannot fix</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Structure: camera filenames like IMG_2041 tell nobody which project a file belongs to.</li><li>Permission: forwarding a folder link shares every file inside it, permanently.</li><li>Accountability: no record of who uploaded what, or which limit was reached.</li><li>Reporting: no reliable count of users, photos or storage per team.</li></ul>
+      
+    </div>
+  </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>05</span></div>
+    <p class="eyebrow">Proposed solution</p>
+    <h2>A vault with a hierarchy, roles and hard limits</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Capture requires a destination folder, so structure exists before upload.</li><li>Company → manager → user scoping is enforced in queries, not only in the UI.</li><li>Admin assigns a user quota; the portal blocks creation at zero.</li><li>Dashboards report users, documents, storage and recent activity.</li><li>Mobile app for capture; Filament portal for oversight.</li></ul>
+      <figure><img src="../../public/assets/images/admin-module/admin-dashboard-usage.jpeg" alt="" /><figcaption>Real portal screenshot · usage dashboard</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>06</span></div>
+      <p class="eyebrow">Project objectives</p>
+      <h2>What the project set out to achieve</h2>
+      <div class="rule"></div>
+      <div class="two-col">
+        <ul><li>One consistent mobile workflow for document capture.</li><li>Store every capture inside a company folder hierarchy.</li><li>Separate capture, review and governance by role.</li></ul><ul><li>Guarantee company-level tenant isolation.</li><li>Enforce capacity with manager quotas.</li><li>Document the system so a beginner can explain it.</li></ul>
+      </div>
+      
+    </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>07</span></div>
+      <p class="eyebrow">Main application features</p>
+      <h2>Capabilities across the app and the portal</h2>
+      <div class="rule"></div>
+      <div class="two-col">
+        <ul><li>Camera scanning and batch upload into folders.</li><li>Nested folder navigation with per-folder counts.</li><li>Search, preview, download and share within scope.</li></ul><ul><li>Role-based dashboards for manager and admin.</li><li>Capacity guardrails and tenant assignment.</li><li>Activity, usage and storage reporting.</li></ul>
+      </div>
+      
+    </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>08</span></div>
+    <p class="eyebrow">Mobile application</p>
+    <h2>A capture flow short enough to use on site</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Token login; accounts are issued by a manager.</li><li>Home tab: folders, upload, camera and subfolder creation.</li><li>Nested folder navigator with image, video and PDF counts.</li><li>Preview, then confirm before syncing to the vault.</li><li>Profile settings: company, auto-upload, appearance, logout.</li></ul>
+      <figure><img src="../../public/assets/images/mobile-app/mobile-account-menu.jpeg" alt="" /><figcaption>Real mobile screenshot · account drawer</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>09</span></div>
+    <p class="eyebrow">User module · Tier 03</p>
+    <h2>Personal scope, personal documents</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Mobile-only access; no portal and no other users' folders.</li><li>Browse assigned folders and create subfolders.</li><li>Capture documents or upload existing media.</li><li>Search, preview and manage their own files.</li><li>Account issued by a manager — no public sign-up.</li></ul>
+      <figure><img src="../../public/assets/images/mobile-app/mobile-folder-list.jpeg" alt="" /><figcaption>Real mobile screenshot · folder list</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>10</span></div>
+    <p class="eyebrow">Manager module · Tier 02</p>
+    <h2>Run a team without seeing another team</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Creates field users up to an admin-assigned limit.</li><li>Reviews and downloads documents from their own group.</li><li>Sees photos, users and storage for the sub-tenant.</li><li>Cannot open another manager's panel or raise its own quota.</li><li>Reports roll upward to the admin dashboard.</li></ul>
+      <figure><img src="presentation-assets/manager-dashboard.png" alt="" /><figcaption>Concept preview · manager team overview</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>11</span></div>
+    <p class="eyebrow">Admin module · Tier 01</p>
+    <h2>Company governance inside a hard boundary</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>Creates managers, assigns limits and assigns users to the company.</li><li>Browses every folder, photo and document in that company.</li><li>Monitors usage, storage and recent activity.</li><li>Controls backups, deletions and workspace settings.</li><li>Cannot cross into another company's data.</li></ul>
+      <figure><img src="../../public/assets/images/admin-module/admin-creation-limit-reached.jpeg" alt="" /><figcaption>Real portal screenshot · creation limit reached</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>12</span></div>
+      <p class="eyebrow">System architecture</p>
+      <h2>Two clients, one domain, one isolated data layer</h2>
+      <div class="rule"></div>
+      <div class="arch">
+        <div class="arch-box " style="left:0.6in;top:0.6499999999999999in;width:2.65in;">
+              <b>Flutter mobile app</b><span>capture + upload</span>
+            </div><div class="arch-box " style="left:3.67in;top:0.6499999999999999in;width:2.65in;">
+              <b>Admin / manager portal</b><span>Filament dashboards</span>
+            </div><div class="arch-box " style="left:6.74in;top:0.6499999999999999in;width:2.65in;">
+              <b>React showcase</b><span>static presentation</span>
+            </div><div class="arch-box arch-box--accent" style="left:0.6in;top:2.15in;width:5.72in;">
+              <b>Laravel API + policies</b><span>Sanctum tokens · role checks · tenant scope</span>
+            </div><div class="arch-box arch-box--accent" style="left:6.74in;top:2.15in;width:2.65in;">
+              <b>MySQL + storage</b><span>records + media</span>
+            </div>
+        <div class="arch-arrow" style="left:1.9in;top:1.64in">&#9660;</div>
+        <div class="arch-arrow" style="left:4.97in;top:1.64in">&#9660;</div>
+      </div>
+      <p class="note">The React showcase has no access to the database or the API. Netlify serves static files only.</p>
+    </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>13</span></div>
+      <p class="eyebrow">Technology stack</p>
+      <h2>Chosen for reliability, not novelty</h2>
+      <div class="rule"></div>
+      <div class="two-col">
+        <ul><li>Flutter — Android and iOS from one codebase.</li><li>Laravel — API, validation, policies, storage.</li><li>Filament — admin resources, tables and forms.</li></ul><ul><li>MySQL — relational tenants, folders, documents.</li><li>Sanctum — token authentication for the app.</li><li>React + Vite + Bootstrap — the showcase website.</li></ul>
+      </div>
+      <p class="note">No TypeScript, no state library and no backend in the showcase repository.</p>
+    </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>14</span></div>
+      <p class="eyebrow">Showcase highlights</p>
+      <h2>What the website demonstrates</h2>
+      <div class="rule"></div>
+      <table><tr><th>Screen</th><th>What it shows</th><th>Interaction</th></tr><tr><td>Home portal demo</td><td>Role switching and capacity</td><td>Live donut and searchable table</td></tr><tr><td>Module pages</td><td>Role responsibilities</td><td>Document filter and guardrail</td></tr><tr><td>Gallery / FAQ / Contact</td><td>Evidence and answers</td><td>Lightbox, accordion, validation</td></tr></table>
+    </section>
+<section class="slide">
+    
+    <div class="kicker"><span>SCANVAULT</span><span>15</span></div>
+    <p class="eyebrow">Website demonstration</p>
+    <h2>Twelve routes that explain the whole ecosystem</h2>
+    <div class="rule"></div>
+    <div class="content-grid">
+      <ul class="bullets"><li>/ — product story, stats, features, modules and live portal demo.</li><li>/features and /modules — capability matrix and role comparison.</li><li>/features/mobile-app, /modules/user, /manager, /admin — deep dives.</li><li>/features/admin-dashboard — interactive capacity guardrail.</li><li>/gallery, /faq, /contact, /about — evidence, answers and context.</li></ul>
+      <figure><img src="presentation-assets/user-dashboard.png" alt="" /><figcaption>Concept preview · user dashboard</figcaption></figure>
+    </div>
+  </section>
+<section class="slide">
+      
+    <div class="kicker"><span>SCANVAULT</span><span>16</span></div>
+      <p class="eyebrow">Conclusion</p>
+      <h2>A structured vault, honestly presented</h2>
+      <div class="rule"></div>
+      <ul class="bullets"><li>Delivered: Flutter capture app, Filament role portals, capacity guardrails.</li><li>Delivered: responsive React showcase, documentation, theme, documentation and this deck.</li><li>Verified: production build, all routes, no console errors, no overflow.</li><li>Next: OCR and content search, store release, serverless contact delivery.</li><li>Next: replace concept previews with real user and manager captures.</li></ul>
+      <p class="thanks">Thank you</p>
+    </section>
+</body>
+</html>

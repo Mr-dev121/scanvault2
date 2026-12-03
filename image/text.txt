@@ -1,0 +1,266 @@
+==============================================================================
+SCANVAULT - PROJECT REFERENCE FILE
+==============================================================================
+This file originally contained the ScanVault product brief. It has been
+reorganised for readability. All original information and source links are
+retained. Formatting and spelling were corrected where needed; the meaning was
+not changed.
+
+------------------------------------------------------------------------------
+1. PROJECT INFORMATION
+------------------------------------------------------------------------------
+Product name : ScanVault
+Category     : Active SaaS Infrastructure
+Summary      : ScanVault is a hybrid solution combining a mobile app and a
+               web-based dashboard designed for structured, secure and scalable
+               image management. The mobile app allows users to select, store
+               and optionally upload images in a folder-based hierarchy, while
+               the dashboard offers centralised control over uploaded content
+               using role-based access for different types of workspace users.
+
+------------------------------------------------------------------------------
+2. OFFICIAL WEBSITE AND PRODUCTION LINKS
+------------------------------------------------------------------------------
+Production environment:
+  techstrota.cloud
+  (Verified: opens "Login - ScanVault Admin", a Laravel Filament sign-in page.
+   The login footer reads "Developed by Techstrota".)
+
+  Techstrota (developer attribution, observed on the portal login page):
+  https://techstrota.com
+
+No other official ScanVault website is claimed. The React showcase website in
+this repository is a separate presentation layer, not the production portal.
+
+------------------------------------------------------------------------------
+3. ECOSYSTEM METRICS
+------------------------------------------------------------------------------
+  380K+   Operational Images Managed
+  99.9%   Guaranteed System Uptime
+  3 Tier  Granular User Access Layout
+  100%    Multi-Tenant Isolation Limits
+
+------------------------------------------------------------------------------
+4. ABOUT SCANVAULT
+------------------------------------------------------------------------------
+ScanVault is a hybrid solution combining a mobile app and a web-based dashboard
+designed for structured, secure and scalable image management.
+
+The mobile app allows users to select, store and optionally upload images in a
+folder-based hierarchy.
+
+The dashboard offers centralised control over uploaded content using role-based
+access for different types of workspace users.
+
+------------------------------------------------------------------------------
+5. THE SCANVAULT OPERATION FLOW
+------------------------------------------------------------------------------
+How administrative modules and field teams synchronise smoothly across modern
+networks.
+
+  01  Company Admin
+      Configures Workspace Sub-Managers & User Capacities
+
+  02  Manager Tier
+      Oversees Assigned Local Operating Field Staff
+
+  03  Mobile User
+      Captures, Nest-Structures, and Uploads Media
+
+  04  Secure Cloud
+      Isolates Storage Vault Buffers & Active Audit Data
+
+------------------------------------------------------------------------------
+6. ENGINEERED TECHNOLOGY ARCHITECTURE
+------------------------------------------------------------------------------
+A meticulous choice of robust platforms ensuring responsive speeds and complete
+multi-tenant isolation.
+
+  Frontend Mobile App ....... Flutter (Cross-Platform iOS/Android)
+  Backend Dashboard ......... Laravel Filament Admin Portal
+  Database Engine ........... MySQL Relational Infrastructure
+  API Framework ............. Laravel PHP Rest API Engine
+  Token Authentication ...... Laravel Sanctum Stateful Guarding
+  File System Layer ......... Laravel Cloud-Optimized Storage Drivers
+
+------------------------------------------------------------------------------
+7. HIERARCHICAL ROLE-BASED ACCESS CONTROL (RBAC)
+------------------------------------------------------------------------------
+Ironclad security protocols built on absolute data segregation limits.
+Out-of-bounds attempts are terminated instantly at the gateway level.
+
+TIER 01 - COMPANY ADMIN
+  - Manage assigned Managers & create company-specific users
+  - Browse structural folders, show, and download uploaded images
+  - Strict isolation: cannot access or manage adjacent company nodes
+  - View total organization metrics, users, active photos, and storage usage
+    bounds
+  - Company Restricted Scope
+
+TIER 02 - MANAGER
+  - Manage and provision assigned operational user staff
+  - Show and download uploaded images & folders created by users
+  - Isolated scope: only views own uploaded content; no dashboard access to
+    other managers' panels
+  - Display metrics regarding total users, photos, and storage within their
+    sub-tenant workspace
+  - Group Restricted Scope
+
+TIER 03 - APPLICATION USER
+  - Exclusive native smartphone interface access only
+  - Browse assigned operational folders & subfolders seamlessly
+  - Capture assets or perform folder-wise image batch uploads
+  - Zero visibility or tracking over administrative back-end endpoints
+  - Device Specific Scope
+
+DYNAMIC CAPACITY GUARDRAILS
+  When assigned company/manager thresholds are exceeded, the core orchestration
+  controllers block user generation across system interfaces and display
+  defensive dashboard responses ("Limit reached! Cannot create more.").
+
+------------------------------------------------------------------------------
+8. WEB ADMIN MANAGEMENT SHOWCASE
+------------------------------------------------------------------------------
+Explore structural interfaces deployed inside the unified Laravel Filament
+back-end workspace.
+
+  Dynamic Allocation Profiles - View Full Image
+  Workspace Segment // 01
+  Enforce manager-to-user creation quotas instantly via custom embedded
+  guardrail panels.
+
+  Tree-Structured Image Explorer - View Full Image
+  Workspace Segment // 02
+  Seamless folder-wise visual browser to audit, tag, and securely download
+  field images.
+
+------------------------------------------------------------------------------
+9. NATIVE MOBILE INFRASTRUCTURE
+------------------------------------------------------------------------------
+  Secure Login
+    Token-based credentials gateway securing mobile local endpoints.
+
+  Main Tab Interface
+    Consolidated actions view: Folders, Upload, Camera Capture, and Subfolder
+    Creation.
+
+  Nested Asset Navigator
+    Infinite subfolder traversal layout featuring immediate high-fidelity image
+    thumbnails.
+
+  Centralized Sync Tab
+    Bulk syncs structural folders and client media streams straight onto
+    secure central nodes.
+
+  Direct Shutter Engine
+    Hooks directly into core hardware optics to snap assets directly into
+    preset directories.
+
+  Mobile Application powered by Flutter architecture framework.
+
+------------------------------------------------------------------------------
+10. CENTRALIZED ADMIN DASHBOARD
+------------------------------------------------------------------------------
+  Universal Authentication Gateway
+    Accessible By: Admin, Manager
+    Central entry screen securing dashboard control points. Restricts login
+    paths securely matching specific system roles.
+
+  Dynamic Analytical Views
+    Accessible By: Admin, Manager
+    Displays role-specific overviews. Organization Admins and Workspace
+    Managers review exact capacity trends via reactive pie charts.
+
+  Company Administrative Controls
+    Accessible By: Admin
+    Enables corporate entity heads to generate sub-managers or users, tracking
+    exact team deployment numbers inside their organization boundary.
+
+  Manager Control Panel
+    Accessible By: Manager
+    Dedicated segment for floor operators to provision local mobile application
+    accounts bounded strictly by assigned company limits.
+
+  Tree-Structured Image Explorer
+    Accessible By: Admin, Manager
+    Seamless folder-wise visual browser allowing privileged administrative
+    teams to filter captured assets, inspect directories, and batch-download
+    user media.
+
+  Admin Dashboard backend powered by Laravel Filament architecture modules.
+
+------------------------------------------------------------------------------
+11. SYSTEM CORE SECURITY
+------------------------------------------------------------------------------
+ScanVault Multi-Tenant Security Model
+Engineered with deep corporate isolation matrices to guarantee absolute data
+privacy across all user endpoints.
+
+  Role-Based Authentication
+    Secured token-based credential mapping fields. Restricts application
+    layouts to authenticated scopes perfectly.
+
+  Company-Level Data Isolation
+    Rigid tenant separation layer routing. Multi-tenant corporate groups are
+    walled off at database query levels.
+
+  Share-Based Access Control
+    Granular authorization mechanics preventing external visibility or leakage
+    of image files beyond explicit team spaces.
+
+  Absolute Scope Guardrail Execution
+    No sub-tenant asset layer can traverse, parse, or discover structural media
+    nodes outside their explicitly assigned administrative path.
+
+------------------------------------------------------------------------------
+12. TECHNOLOGY AND FRAMEWORK SOURCES (OFFICIAL DOCUMENTATION)
+------------------------------------------------------------------------------
+  Flutter ................. https://docs.flutter.dev
+  Laravel ................. https://laravel.com/docs
+  Filament ................ https://filamentphp.com/docs
+  Laravel Sanctum ......... https://laravel.com/docs/sanctum
+  MySQL ................... https://dev.mysql.com/doc
+  React ................... https://react.dev
+  React Router ............ https://reactrouter.com
+  Vite .................... https://vite.dev/guide
+  Bootstrap 5 ............. https://getbootstrap.com/docs/5.3
+  Bootstrap Icons ......... https://icons.getbootstrap.com
+  Netlify ................. https://docs.netlify.com
+
+------------------------------------------------------------------------------
+13. IMAGE AND SCREENSHOT SOURCES
+------------------------------------------------------------------------------
+All screenshots were captured by the project team from their own Flutter app
+and Laravel Filament portal. They are stored in this repository under:
+
+  public/assets/images/mobile-app/       (5 real app screenshots)
+  public/assets/images/admin-module/     (8 real portal screenshots)
+  public/assets/reference/               (reference dashboard capture)
+
+Concept previews drawn for the showcase website (clearly labelled, not
+screenshots):
+  public/assets/images/user-module/user-dashboard-concept.svg
+  public/assets/images/manager-module/manager-dashboard-concept.svg
+
+Branding and placeholder assets:
+  public/assets/images/branding/scan-vault-logo.svg
+
+No third-party stock photography is used.
+
+------------------------------------------------------------------------------
+14. OTHER PROJECT REFERENCES
+------------------------------------------------------------------------------
+  Organised reference list .... docs/reference-sources.md
+  Master documentation ........ docs/Scan-Vault-Master-Documentation.html/.pdf
+  Beginner manual ............. docs/beginner-html-manual.html
+                                docs/Scan-Vault-HTML-Manual.pdf
+  Workflow diagrams ........... docs/Scan-Vault-System-Workflow.html/.pdf
+  Presentation ................ docs/presentation/Scan-Vault-Presentation.pptx
+
+------------------------------------------------------------------------------
+15. DOCUMENT NOTE
+------------------------------------------------------------------------------
+This file is the original project reference, reorganised and retained in its
+original folder. Source URLs were preserved. The only verified live link is
+techstrota.cloud; technology documentation links are listed for reference.
+==============================================================================
