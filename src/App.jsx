@@ -16,6 +16,7 @@ import Gallery from "./pages/Gallery.jsx";
 import AdminDashboardFeatures from "./pages/AdminDashboardFeatures.jsx";
 import AdminModule from "./pages/AdminModule.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import "./pages/Contact.css";
 
 const pageTitles = {
   "/": "ScanVault — Smart Document Scanning & Management",
