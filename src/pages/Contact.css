@@ -116,7 +116,6 @@
   opacity: 0.85;
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .panel,
   .contact-info-item,
