@@ -118,7 +118,7 @@ const flowSteps = [
 ];
 
 const stack = [
-  { icon: "bi-phone", title: "Flutter mobile app", text: "One codebase for Android and iOS capture." },
+  { icon: "bi-phone", title: "Flutter mobile app", text: "One codebase for Android capture." },
   { icon: "bi-window-stack", title: "Laravel Filament", text: "Role-based admin and manager portal." },
   { icon: "bi-database", title: "MySQL", text: "Reliable records for users, folders and files." },
   { icon: "bi-braces", title: "Laravel REST API", text: "The API used by the mobile application." },
@@ -177,13 +177,10 @@ export default function Home() {
         <div className="container-vault hero__inner">
           <div>
             <div className="hero__badge">
-              <span className="live-dot" aria-hidden="true" />
-              Smart document vault
               <b>ScanVault</b>
             </div>
             <h1>
-              Scan, organise and control <span className="accent">every document</span> your team
-              handles.
+              Scan, organise and control <span className="accent">every document</span>
             </h1>
             <p className="hero__lead">
               ScanVault gives field teams a simple mobile scanner and gives managers and admins one
@@ -194,59 +191,24 @@ export default function Home() {
                 Explore ScanVault
               </Button>
               <Button to="/gallery" variant="ghost" icon="bi-images">
-                See real screenshots
+                View gallery
               </Button>
-            </div>
-            <div className="hero__trust">
-              <span>
-                <i className="bi bi-check-circle" aria-hidden="true" /> Three role-based modules
-              </span>
-              <span>
-                <i className="bi bi-check-circle" aria-hidden="true" /> Real portal screenshots
-              </span>
-              <span>
-                <i className="bi bi-check-circle" aria-hidden="true" /> Beginner-friendly code
-              </span>
             </div>
           </div>
 
           <div className="hero-visual hero__visual">
             <div className="hero-visual__phone">
-              <div className="phone-shot">
-                <img
-                  src="/assets/images/mobile-app/mobile-folder-list.jpeg"
-                  alt="ScanVault mobile app showing nested document folders"
+              <div className="phone-shot phone-shot--video">
+                <video
+                  src="/assets/videos/scanvault.mp4"
+                  poster="/assets/images/mobile-app/mobile-folder-list.jpeg"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="ScanVault mobile app demo walkthrough"
                 />
-              </div>
-            </div>
-            <div className="hero-visual__dash">
-              <figure className="shot shot--dark hero-shot">
-                <img
-                  src="/assets/images/admin-module/admin-manager-list.jpeg"
-                  alt="ScanVault admin portal showing the manager list and user limits"
-                />
-              </figure>
-            </div>
-
-            <div className="hero-visual__card hero-visual__card--one">
-              <i className="bi bi-shield-check" aria-hidden="true" />
-              <div>
-                <strong>3-tier access</strong>
-                <span>Admin · Manager · User</span>
-              </div>
-            </div>
-            <div className="hero-visual__card hero-visual__card--two">
-              <i className="bi bi-cloud-arrow-up" aria-hidden="true" />
-              <div>
-                <strong>Upload synced</strong>
-                <span>4 media files · folder “badal”</span>
-              </div>
-            </div>
-            <div className="hero-visual__card hero-visual__card--three">
-              <i className="bi bi-folder2-open" aria-hidden="true" />
-              <div>
-                <strong>Nested folders</strong>
-                <span>Company → manager → user</span>
               </div>
             </div>
           </div>
@@ -294,9 +256,6 @@ export default function Home() {
 
             <Reveal variant="right" delay={120}>
               <div className="mockup-frame">
-                <div className="mockup-frame__label">
-                  <span className="live-dot" aria-hidden="true" /> Real portal screenshot · photo explorer
-                </div>
                 <figure className="shot shot--dark" style={{ margin: 0 }}>
                   <img
                     src="/assets/images/admin-module/admin-user-photos.jpeg"

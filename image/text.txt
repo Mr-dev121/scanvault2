@@ -76,7 +76,7 @@ networks.
 A meticulous choice of robust platforms ensuring responsive speeds and complete
 multi-tenant isolation.
 
-  Frontend Mobile App ....... Flutter (Cross-Platform iOS/Android)
+  Frontend Mobile App ....... Flutter (Android)
   Backend Dashboard ......... Laravel Filament Admin Portal
   Database Engine ........... MySQL Relational Infrastructure
   API Framework ............. Laravel PHP Rest API Engine
@@ -234,11 +234,13 @@ All screenshots were captured by the project team from their own Flutter app
 and Laravel Filament portal. They are stored in this repository under:
 
   public/assets/images/mobile-app/       (5 real app screenshots)
-  public/assets/images/admin-module/     (8 real portal screenshots)
+  public/assets/images/admin-module/     (7 real portal screenshots)
+  public/assets/videos/scanvault.mp4     (real app walkthrough used in the home hero)
   public/assets/reference/               (reference dashboard capture)
 
 No generated or concept previews are used on the showcase website. Every
-image is a real capture from the app or portal.
+image is a real capture from the app or portal. The mobile app screenshots
+were refreshed from the latest app build in December 2026.
 
 Branding and placeholder assets:
   public/assets/images/branding/scan-vault-logo.svg

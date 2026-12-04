@@ -14,8 +14,10 @@ scan-vault/
 │   └── assets/
 │       ├── images/
 │       │   ├── branding/        Horizontal brand logo SVG
-│       │   ├── mobile-app/      5 real Flutter screenshots
-│       │   └── admin-module/    8 real Filament screenshots
+│       │   ├── mobile-app/      5 real Flutter screenshots (refreshed Dec 2026)
+│       │   └── admin-module/    7 real Filament screenshots
+│       ├── videos/
+│       │   └── scanvault.mp4    Real app walkthrough used in the home hero
 │       └── reference/           Reference dashboard capture
 │
 ├── src/
@@ -90,4 +92,5 @@ scan-vault/
 - Theme tokens live in `src/styles/global.css`. The interactive home demo uses `src/styles/portal.css`.
 - Every interactive behaviour is listed in `docs/Dynamic-Website.html`; add new entries there when behaviour changes.
 - Images belong in `public/assets/images/<area>/` with descriptive lowercase names. Use real captures only.
+- Product videos belong in `public/assets/videos/`; the home hero uses `scanvault.mp4`.
 - Documentation sources are HTML/Markdown; PDFs and PPTX are generated artefacts.

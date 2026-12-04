@@ -42,7 +42,7 @@ const stackRows = [
   {
     layer: "Mobile application",
     tech: "Flutter (Dart)",
-    why: "One codebase produces Android and iOS builds, with direct access to camera and file storage.",
+    why: "One Flutter codebase drives the Android build, with direct access to camera and file storage.",
   },
   {
     layer: "Web portal",

@@ -15,7 +15,7 @@ const screens = [
     id: "welcome",
     image: "/assets/images/mobile-app/mobile-welcome-screen.jpeg",
     title: "Welcome screen",
-    text: "A short branded welcome screen with one sign-in button and the option to switch to light mode.",
+    text: "A short branded welcome screen with the ScanVault identity and one sign-in button.",
   },
   {
     id: "login",
@@ -36,10 +36,10 @@ const screens = [
     text: "Before anything leaves the phone, the app asks the user to confirm the queued files and reports the result.",
   },
   {
-    id: "account",
-    image: "/assets/images/mobile-app/mobile-account-menu.jpeg",
-    title: "Account drawer",
-    text: "Company selection, auto-upload, shared files, appearance and logout sit in one short settings list.",
+    id: "selection",
+    image: "/assets/images/mobile-app/mobile-batch-selection.jpeg",
+    title: "Batch selection",
+    text: "Select several photos or PDFs in a folder, then upload the batch in one confirmed action.",
   },
 ];
 
@@ -90,7 +90,7 @@ export default function MobileAppFeatures() {
       <PageHero
         eyebrow="Mobile application"
         title="The capture app that starts the whole workflow"
-        text="Built with Flutter for Android and iOS, the ScanVault app is intentionally narrow: sign in, choose a folder, capture, confirm and upload."
+        text="Built with Flutter for Android, the ScanVault app is intentionally narrow: sign in, choose a folder, capture, confirm and upload."
         breadcrumb={[{ label: "Features", to: "/features" }, { label: "Mobile App" }]}
         note="Every screen on this page is a real capture from the Flutter app."
       />
@@ -120,10 +120,7 @@ export default function MobileAppFeatures() {
                   <i className="bi bi-phone" aria-hidden="true" /> Flutter
                 </span>
                 <span className="chip chip--cyan">
-                  <i className="bi bi-android2" aria-hidden="true" /> Android
-                </span>
-                <span className="chip chip--cyan">
-                  <i className="bi bi-apple" aria-hidden="true" /> iOS
+                  <i className="bi bi-android2" aria-hidden="true" /> Android only
                 </span>
                 <span className="chip chip--cyan">
                   <i className="bi bi-key" aria-hidden="true" /> Sanctum token
@@ -230,8 +227,8 @@ export default function MobileAppFeatures() {
               <div className="mockup-frame" style={{ display: "flex", justifyContent: "center" }}>
                 <div className="phone-shot">
                   <img
-                    src="/assets/images/mobile-app/mobile-account-menu.jpeg"
-                    alt="Real ScanVault mobile app account and settings drawer"
+                    src="/assets/images/mobile-app/mobile-create-subfolder.jpeg"
+                    alt="Real ScanVault mobile app screenshot of the create subfolder dialog"
                   />
                 </div>
               </div>
@@ -239,7 +236,7 @@ export default function MobileAppFeatures() {
                 className="text-muted-vault center"
                 style={{ fontSize: "0.76rem", marginTop: "16px", color: "rgba(184,207,232,.7)" }}
               >
-                Real app screenshot · account and settings drawer
+                Real app screenshot · create subfolder
               </p>
             </Reveal>
           </div>

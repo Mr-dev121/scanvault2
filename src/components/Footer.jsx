@@ -107,7 +107,6 @@ export default function Footer() {
             <p className="mb-0">© {new Date().getFullYear()} ScanVault by Techstrota. All rights reserved.</p>
             <div className="footer-bottom__links">
               <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
-              <span>Demo website — not a live commercial service</span>
             </div>
           </div>
         </div>

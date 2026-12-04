@@ -13,6 +13,19 @@ import SectionTitle from "../components/SectionTitle.jsx";
 
 const galleryCategories = ["All", "Mobile App", "Admin Portal"];
 
+const galleryGroups = [
+  {
+    category: "Mobile App",
+    title: "Mobile app screens",
+    meta: "Captured from the Flutter build",
+  },
+  {
+    category: "Admin Portal",
+    title: "Admin portal screens",
+    meta: "Captured from the Laravel Filament portal",
+  },
+];
+
 const galleryItems = [
   {
     id: "mobile-welcome",
@@ -20,7 +33,7 @@ const galleryItems = [
     category: "Mobile App",
     src: "/assets/images/mobile-app/mobile-welcome-screen.jpeg",
     caption:
-      "Real capture from the Flutter app: branded welcome screen with one login entry point and a light mode switch.",
+      "Real capture from the Flutter app: branded welcome screen with a single login entry point.",
     credit: "Captured from the ScanVault mobile application",
   },
   {
@@ -51,12 +64,12 @@ const galleryItems = [
     credit: "Captured from the ScanVault mobile application",
   },
   {
-    id: "mobile-account",
-    title: "Account & settings drawer",
+    id: "mobile-selection",
+    title: "Batch photo selection",
     category: "Mobile App",
-    src: "/assets/images/mobile-app/mobile-account-menu.jpeg",
+    src: "/assets/images/mobile-app/mobile-batch-selection.jpeg",
     caption:
-      "Real capture: company selector, auto-upload switch, shared files, light mode and logout inside the app drawer.",
+      "Real capture: several images selected inside a folder, ready to upload as one confirmed batch.",
     credit: "Captured from the ScanVault mobile application",
   },
   {
@@ -75,15 +88,6 @@ const galleryItems = [
     src: "/assets/images/admin-module/admin-create-manager-filled.jpeg",
     caption:
       "Real portal capture: the same form completed for a manager with a max limit of four users.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-validation",
-    title: "Password validation",
-    category: "Admin Portal",
-    src: "/assets/images/admin-module/admin-password-validation.jpeg",
-    caption:
-      "Real portal capture: server-side validation rejects a weak password before the account is saved.",
     credit: "Captured from the ScanVault Laravel Filament portal",
   },
   {
@@ -192,38 +196,66 @@ export default function Gallery() {
             ))}
           </div>
 
-          <div className="gallery-grid">
-            {filtered.map((item, index) => (
-              <Reveal key={item.id} delay={(index % 3) * 60}>
-                <button
-                  type="button"
-                  className="gallery-card"
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Open ${item.title} in the lightbox`}
+          {galleryGroups
+            .filter((group) => category === "All" || category === group.category)
+            .map((group) => {
+              const items = filtered.filter((item) => item.category === group.category);
+              const isMobile = group.category === "Mobile App";
+
+              return (
+                <section
+                  className="gallery-group"
+                  key={group.category}
+                  aria-label={group.title}
                 >
-                  <span
-                    className={`gallery-card__media ${
-                      item.category === "Mobile App" ? "gallery-card__media--contain" : ""
-                    }`}
+                  <div className="gallery-group__head">
+                    <h3 className="gallery-group__title">{group.title}</h3>
+                    <span className="gallery-group__meta">
+                      {items.length} screens · {group.meta}
+                    </span>
+                  </div>
+
+                  <div
+                    className={`gallery-grid ${isMobile ? "gallery-grid--mobile" : "gallery-grid--portal"}`}
                   >
-                    <img src={item.src} alt={item.caption} />
-                    <span className="gallery-card__zoom" aria-hidden="true">
-                      <i className="bi bi-arrows-fullscreen" />
-                    </span>
-                  </span>
-                  <span className="gallery-card__body">
-                    <span className="gallery-card__title">{item.title}</span>
-                    <span className="gallery-card__cat">{item.category}</span>
-                    <span className="gallery-card__tags">
-                      <span className="badge-soft badge-soft--real">
-                        <i className="bi bi-camera" aria-hidden="true" /> Real screenshot
-                      </span>
-                    </span>
-                  </span>
-                </button>
-              </Reveal>
-            ))}
-          </div>
+                    {items.map((item, index) => (
+                      <Reveal key={item.id} delay={(index % 4) * 60}>
+                        <button
+                          type="button"
+                          className="gallery-card"
+                          onClick={() =>
+                            setActiveIndex(filtered.findIndex((entry) => entry.id === item.id))
+                          }
+                          aria-label={`Open ${item.title} in the lightbox`}
+                        >
+                          <span
+                            className={`gallery-card__media ${
+                              isMobile
+                                ? "gallery-card__media--contain"
+                                : "gallery-card__media--wide"
+                            }`}
+                          >
+                            <img src={item.src} alt={item.caption} />
+                            <span className="gallery-card__zoom" aria-hidden="true">
+                              <i className="bi bi-arrows-fullscreen" />
+                            </span>
+                          </span>
+                          <span className="gallery-card__body">
+                            <span className="gallery-card__title">{item.title}</span>
+                            <span className="gallery-card__cat">{item.category}</span>
+                            <span className="gallery-card__tags">
+                              <span className="badge-soft badge-soft--real">
+                                <i className="bi bi-camera" aria-hidden="true" /> Real screenshot
+                              </span>
+                            </span>
+                          </span>
+                        </button>
+                      </Reveal>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
 
           <div className="legend-row">
             <span className="badge-soft badge-soft--real">
@@ -244,7 +276,7 @@ export default function Gallery() {
                 text="A portfolio gallery should show what exists. Every image here comes from the working app or portal, so you can compare the website story with the actual screens."
               />
               <p>
-                The mobile captures show the device status bar, the company selector and the real
+                The refreshed mobile captures show the folder counts, the folder tabs and the real
                 upload dialog. The portal captures show the Filament sidebar, validation messages and
                 the “limit reached” state.
               </p>

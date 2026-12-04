@@ -31,7 +31,7 @@ const MUTED = "8A93A5";
 
 const assets = {
   mobileFolders: "public/assets/images/mobile-app/mobile-folder-list.jpeg",
-  mobileAccount: "public/assets/images/mobile-app/mobile-account-menu.jpeg",
+  mobileSelection: "public/assets/images/mobile-app/mobile-batch-selection.jpeg",
   mobileUpload: "public/assets/images/mobile-app/mobile-upload-confirmation.jpeg",
   adminDash: "public/assets/images/admin-module/admin-dashboard-usage.jpeg",
   managerList: "public/assets/images/admin-module/admin-manager-list.jpeg",
@@ -151,12 +151,12 @@ const slides = [
       "Home tab: folders, upload, camera and subfolder creation.",
       "Nested folder navigator with image, video and PDF counts.",
       "Preview, then confirm before syncing to the vault.",
-      "Profile settings: company, auto-upload, appearance, logout.",
+      "Batch-select photos, then confirm one upload.",
     ],
-    image: assets.mobileAccount,
-    caption: "Real mobile screenshot · account drawer",
+    image: assets.mobileSelection,
+    caption: "Real mobile screenshot · batch selection",
     notes:
-      "The app is Flutter, so one codebase covers Android and iOS. The design assumes one hand and a stack of paper: every primary action is reachable from the bottom tabs. The account drawer shows the company context and the auto-upload switch. Notice that no administrative control appears on the phone at all.",
+      "The app is Flutter and ships on Android. The design assumes one hand and a stack of paper: every primary action is reachable from the bottom tabs. Multiple photos can be selected inside a folder and uploaded as one confirmed batch. Notice that no administrative control appears on the phone at all.",
   },
   {
     kind: "content",
@@ -227,7 +227,7 @@ const slides = [
     title: "Chosen for reliability, not novelty",
     columns: [
       [
-        "Flutter — Android and iOS from one codebase.",
+        "Flutter — one codebase, Android build.",
         "Laravel — API, validation, policies, storage.",
         "Filament — admin resources, tables and forms.",
       ],

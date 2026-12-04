@@ -98,8 +98,16 @@
   }
 
   .grid-3,
-  .grid-4,
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .gallery-grid--portal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -142,10 +150,46 @@
 
   .grid-2,
   .grid-3,
-  .grid-4,
-  .gallery-grid {
+  .grid-4 {
     grid-template-columns: 1fr;
     gap: 18px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .gallery-grid--portal {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .gallery-group + .gallery-group {
+    margin-top: 34px;
+  }
+
+  .gallery-group__head {
+    margin-bottom: 14px;
+  }
+
+  .gallery-grid--mobile .gallery-card__body {
+    padding: 12px 12px 14px;
+  }
+
+  .gallery-grid--mobile .gallery-card__tags {
+    margin-top: 8px;
+  }
+
+  .gallery-grid--mobile .gallery-card__tags .badge-soft {
+    padding: 3px 7px;
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .gallery-grid--mobile .gallery-card__tags .badge-soft i {
+    display: none;
   }
 
   .section {
@@ -198,7 +242,11 @@
   }
 
   .gallery-card__media--contain {
-    aspect-ratio: 9 / 16;
+    aspect-ratio: 10 / 21;
+  }
+
+  .gallery-card__media--wide {
+    aspect-ratio: 21 / 10;
   }
 
   .phone-grid {
@@ -297,23 +345,24 @@
   }
 }
 
-@media (max-width: 600px) {
+/* Mobile menu ------------------------------------------------- */
+
+@media (max-width: 767px) {
   .mobile-nav {
-    padding: 18px 16px 36px;
+    width: 100%;
+    border-left: 0;
+    box-shadow: none;
   }
 
-  .mobile-nav__intro h2 {
-    font-size: 1.2rem;
+  .mobile-nav-scrim {
+    display: none;
+  }
+
+  .mobile-nav__scroll {
+    padding: 14px 16px 10px;
+  }
+
+  .mobile-nav__footer {
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
   }
 }
-
-/* Mobile menu enhancement */
-.mobile-nav__list { gap: 8px; }
-.mobile-nav__link { padding: 12px 14px; font-size: 0.94rem; }
-.mobile-nav__text strong { font-size: 0.96rem; }
-.mobile-nav__text small { font-size: 0.7rem; }
-.mobile-nav__footer { padding: 20px; border-radius: 20px; }
-.mobile-nav__footer-text strong { font-size: 1rem; }
-.mobile-nav__footer-text span { font-size: 0.76rem; }
-.mobile-nav__footer .btn-vault { padding: 12px 20px; font-size: 0.88rem; }
-.mobile-nav__chevron { font-size: 0.75rem; }

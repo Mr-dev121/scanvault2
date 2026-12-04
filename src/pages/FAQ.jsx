@@ -44,7 +44,7 @@ const faqs = [
   {
     question: "Which technologies are used?",
     answer:
-      "The mobile app uses Flutter for Android and iOS. The portal and API use Laravel with Filament, MySQL for data, Sanctum for token login and Laravel storage for files. This showcase website is a separate React, Vite and Bootstrap 5 project.",
+      "The mobile app uses Flutter for Android. The portal and API use Laravel with Filament, MySQL for data, Sanctum for token login and Laravel storage for files. This showcase website is a separate React, Vite and Bootstrap 5 project.",
   },
   {
     question: "How does the system work end to end?",

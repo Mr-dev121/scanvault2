@@ -106,12 +106,6 @@ export default function AdminModule() {
                   alt="ScanVault admin dashboard showing usage totals and a manager table"
                  
                 />
-                <figcaption>
-                  <span>Real portal screenshot · dashboard & usage</span>
-                  <span className="badge-soft badge-soft--real">
-                    <i className="bi bi-camera" aria-hidden="true" /> Screenshot
-                  </span>
-                </figcaption>
               </figure>
             </Reveal>
           </div>
@@ -172,10 +166,6 @@ export default function AdminModule() {
                   alt="Create user form completed with a manager name, email, password and max limit of four"
                  
                 />
-                <figcaption>
-                  <span>Real screenshot · create manager with limit</span>
-                  <span className="badge-soft badge-soft--real">Screenshot</span>
-                </figcaption>
               </figure>
             </Reveal>
             <Reveal delay={80}>
@@ -185,10 +175,6 @@ export default function AdminModule() {
                   alt="Manager list table showing name, email, maximum limit, edit and delete actions"
                  
                 />
-                <figcaption>
-                  <span>Real screenshot · manager list</span>
-                  <span className="badge-soft badge-soft--real">Screenshot</span>
-                </figcaption>
               </figure>
             </Reveal>
           </div>
@@ -231,10 +217,6 @@ export default function AdminModule() {
                   alt="Admin users page with user cards showing total photo counts and a folder search field"
                  
                 />
-                <figcaption>
-                  <span>Real portal screenshot · user photo explorer</span>
-                  <span className="badge-soft badge-soft--real">Screenshot</span>
-                </figcaption>
               </figure>
             </Reveal>
           </div>
@@ -302,10 +284,6 @@ export default function AdminModule() {
                   alt="Create user screen blocked with the message that the user creation limit is reached"
                  
                 />
-                <figcaption>
-                  <span>Real screenshot · limit reached state</span>
-                  <span className="badge-soft badge-soft--real">Screenshot</span>
-                </figcaption>
               </figure>
               <figure className="shot" style={{ marginTop: "22px" }}>
                 <img
@@ -313,10 +291,6 @@ export default function AdminModule() {
                   alt="Assign user to company screen with a user selector"
                  
                 />
-                <figcaption>
-                  <span>Real screenshot · tenant assignment</span>
-                  <span className="badge-soft badge-soft--real">Screenshot</span>
-                </figcaption>
               </figure>
             </Reveal>
           </div>

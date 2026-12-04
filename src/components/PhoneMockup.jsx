@@ -321,11 +321,6 @@ function ProfileScreen() {
           <span>4 files</span>
         </div>
         <div className="phone__settings-row">
-          <i className="bi bi-moon-stars" aria-hidden="true" />
-          Light mode
-          <span>On</span>
-        </div>
-        <div className="phone__settings-row">
           <i className="bi bi-box-arrow-right" aria-hidden="true" />
           Log out
           <span />

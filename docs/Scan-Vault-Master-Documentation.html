@@ -273,12 +273,12 @@
   <!-- 9 -->
   <section class="chapter">
     <h1><span>9.</span> Mobile application overview</h1>
-    <p>The mobile application is built with Flutter so one Dart codebase produces Android and iOS builds. Its purpose is narrow on purpose: an account is issued by a manager, the user signs in, navigates the folder hierarchy, captures or uploads media and confirms the sync.</p>
+    <p>The mobile application is built with Flutter so one Dart codebase produces the Android build. Its purpose is narrow on purpose: an account is issued by a manager, the user signs in, navigates the folder hierarchy, captures or uploads media and confirms the sync.</p>
     <h2>9.1 Screen inventory</h2>
     <table>
       <thead><tr><th>Screen</th><th>Purpose</th><th>Key elements</th></tr></thead>
       <tbody>
-        <tr><td>Welcome</td><td>Brand entry point</td><td>Logo, sign-in action, light mode switch</td></tr>
+        <tr><td>Welcome</td><td>Brand entry point</td><td>Logo, welcome message, sign-in action</td></tr>
         <tr><td>Login</td><td>Token authentication</td><td>Email, password, submit</td></tr>
         <tr><td>Home</td><td>Quick actions</td><td>Scan shortcut, folders, upload, camera, create</td></tr>
         <tr><td>Folders</td><td>Navigation</td><td>Folder cards with image/video/PDF counts</td></tr>
@@ -304,7 +304,7 @@
       </div>
     </div>
     <div class="callout">
-      <strong>Website screenshots.</strong> Every app and portal image on the website is a real capture. Five mobile screens (welcome, login, folder list, upload confirmation and account drawer) appear on the mobile page and in the gallery; the interactive demos are separately labelled as sample data.
+      <strong>Website screenshots.</strong> Every app and portal image on the website is a real capture. Five mobile screens (welcome, login, folder list, upload confirmation and batch selection) appear on the mobile page and in the gallery; the interactive demos are separately labelled as sample data.
     </div>
   </section>
 
@@ -319,7 +319,7 @@
       <li>Capture documents or upload existing media.</li>
       <li>Create subfolders to keep new documents organised.</li>
       <li>Search, preview, download and share their own documents.</li>
-      <li>Manage auto-upload, appearance and session settings.</li>
+      <li>Manage auto-upload and session settings.</li>
     </ul>
     <h2>10.2 Website demonstration</h2>
     <p>The page includes a working sample explorer: users can search by name or folder, filter by category, and open a document to view its metadata. The dataset is defined in the page file as <code>documents</code> and is clearly marked as sample data. Filtering is implemented with <code>useState</code> and <code>useMemo</code>; selecting a row updates a details panel.</p>
@@ -402,7 +402,7 @@
       <div class="lane">
         <div class="lane__label">Clients</div>
         <div class="lane__track">
-          <div class="flow-node flow-node--navy"><b>Flutter mobile app</b><span>Android / iOS capture</span></div>
+          <div class="flow-node flow-node--navy"><b>Flutter mobile app</b><span>Android capture</span></div>
           <div class="flow-node flow-node--navy"><b>Filament admin portal</b><span>Admin + manager browsers</span></div>
           <div class="flow-node flow-node--navy"><b>React showcase site</b><span>Static marketing layer</span></div>
         </div>
@@ -479,7 +479,7 @@
     <table>
       <thead><tr><th>Layer</th><th>Technology</th><th>Version / notes</th></tr></thead>
       <tbody>
-        <tr><td>Mobile app</td><td>Flutter (Dart)</td><td>Cross-platform Android and iOS build</td></tr>
+        <tr><td>Mobile app</td><td>Flutter (Dart)</td><td>Android build from a single codebase</td></tr>
         <tr><td>Portal</td><td>Laravel + Filament</td><td>Admin panel resources, tables and forms</td></tr>
         <tr><td>Database</td><td>MySQL</td><td>Relational schema for tenants, users, folders, media</td></tr>
         <tr><td>API</td><td>Laravel REST API</td><td>JSON endpoints used by the mobile app</td></tr>
@@ -512,7 +512,7 @@
     <table>
       <thead><tr><th>Technology</th><th>Reason</th></tr></thead>
       <tbody>
-        <tr><td>Flutter</td><td>One codebase covers Android and iOS while still giving direct camera and file access. The team could not maintain two native apps.</td></tr>
+        <tr><td>Flutter</td><td>The Android app is built from one codebase while still giving direct camera and file access.</td></tr>
         <tr><td>Laravel</td><td>Provides routing, validation, authorisation, storage abstraction and a mature ecosystem in one framework.</td></tr>
         <tr><td>Filament</td><td>Generates complex admin forms and tables quickly, but still respects Laravel policies and model relationships.</td></tr>
         <tr><td>MySQL</td><td>The data is inherently relational: a company has managers, a manager has users, a user has folders, a folder has documents.</td></tr>
@@ -730,12 +730,13 @@
     <table>
       <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
       <tbody>
-        <tr><td>public/assets/images/mobile-app/</td><td>5 real Flutter app screenshots</td></tr>
-        <tr><td>public/assets/images/admin-module/</td><td>8 real Filament portal screenshots</td></tr>
+        <tr><td>public/assets/images/mobile-app/</td><td>5 real Flutter app screenshots, refreshed December 2026</td></tr>
+        <tr><td>public/assets/images/admin-module/</td><td>7 real Filament portal screenshots, cropped to the portal content</td></tr>
+        <tr><td>public/assets/videos/</td><td><code>scanvault.mp4</code> — real mobile app walkthrough used in the home hero</td></tr>
         <tr><td>public/assets/reference/</td><td>Reference dashboard capture used during design</td></tr>
       </tbody>
     </table>
-    <p class="note">No stock photography is used. Avatars are placeholder monograms, not photographs of the team.</p>
+    <p class="note">No stock photography is used. Avatars are placeholder monograms, not photographs of the team. The home hero plays a real screen recording of the mobile app; the folder list capture is used as its poster image.</p>
   </section>
 
   <!-- 23 -->
@@ -791,7 +792,8 @@ npm run preview    # verify the built site locally</code></pre>
         <tr><td>Header mega-menus</td><td>Headless Chrome hover and parent-link click on Features and Modules</td><td>Panels open on hover; clicks open the overview page</td></tr>
         <tr><td>Feature filter</td><td>Theme chip click on /features</td><td>Grid and live count update without reload</td></tr>
         <tr><td>Mobile navigation</td><td>Open panel, expand each section, follow a submenu link</td><td>Accordion works; all 12 destinations reachable; active section auto-opens</td></tr>
-        <tr><td>Phone status bar</td><td>Inspect time, 5G, signal and battery percentage</td><td>Rendered as intended</td></tr>
+        <tr><td>Refreshed app screenshots</td><td>Inspect folder counts, folder tabs and the upload dialog</td><td>Rendered as intended</td></tr>
+        <tr><td>Hero demo video</td><td>Play <code>public/assets/videos/scanvault.mp4</code> on the home page</td><td>Autoplays muted, loops and exposes controls</td></tr>
         <tr><td>PDF generation</td><td><code>npm run docs:build</code> and file header check</td><td>Generated and readable</td></tr>
         <tr><td>Presentation generation</td><td><code>npm run presentation:build</code></td><td>PPTX generated with speaker notes</td></tr>
       </tbody>

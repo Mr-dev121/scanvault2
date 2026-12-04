@@ -22,7 +22,7 @@ No TypeScript, no state library, no CSS preprocessor and no backend service are 
 
 | Tool | Role |
 | --- | --- |
-| Flutter (Dart) | Android + iOS capture application |
+| Flutter (Dart) | Android capture application |
 | Laravel | API, validation, policies, storage |
 | Filament | Admin and manager portal resources |
 | MySQL | Relational storage for tenants, users, folders, documents |

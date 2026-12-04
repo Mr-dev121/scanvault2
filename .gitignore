@@ -8,3 +8,12 @@ Thumbs.db
 .env.*
 !.env.example
 npm-debug.log*
+
+# Team working copies, hand-in documents and shared manifests
+team/
+
+# Presentation decks, generated slides and exported documents
+docs/presentation/
+*.ppt
+*.pptx
+*.pdf

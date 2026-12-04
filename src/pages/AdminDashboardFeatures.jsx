@@ -104,12 +104,6 @@ export default function AdminDashboardFeatures() {
                   src="/assets/images/admin-module/admin-manager-list.jpeg"
                   alt="Real ScanVault portal screenshot of the manager list and assigned user limits"
                 />
-                <figcaption>
-                  <span>Real portal screenshot · manager list and limits</span>
-                  <span className="badge-soft badge-soft--real">
-                    <i className="bi bi-camera" aria-hidden="true" /> Screenshot
-                  </span>
-                </figcaption>
               </figure>
               <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
                 Real capture from the Filament portal. More screens are in the{" "}

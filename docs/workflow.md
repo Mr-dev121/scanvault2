@@ -29,7 +29,7 @@ Welcome → Login → Token → Folder list → Select folder → Capture / uplo
 
 ## 3. User module flow
 
-Account created by manager → Login → Browse assigned folders → Capture or upload → Search/preview own documents → Manage auto-upload and appearance → Logout.
+Account created by manager → Login → Browse assigned folders → Capture or upload → Search/preview own documents → Manage auto-upload → Logout.
 
 Restrictions: mobile only, own folders, no portal, no administrative endpoints.
 

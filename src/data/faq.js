@@ -32,7 +32,7 @@ export const faqs = [
   {
     question: "Which technologies are used in ScanVault?",
     answer:
-      "The mobile app is built with Flutter for Android and iOS. The dashboard and API use Laravel with the Filament admin panel, MySQL for data, Laravel Sanctum for token authentication and Laravel storage drivers for files. This showcase website is a separate React, Vite and Bootstrap 5 project.",
+      "The mobile app is built with Flutter for Android. The dashboard and API use Laravel with the Filament admin panel, MySQL for data, Laravel Sanctum for token authentication and Laravel storage drivers for files. This showcase website is a separate React, Vite and Bootstrap 5 project.",
   },
   {
     question: "How does the system work end to end?",
@@ -52,7 +52,7 @@ export const faqs = [
   {
     question: "Are the dashboard numbers on this website real?",
     answer:
-      "The marketing figures come from the ScanVault product brief. The dashboard previews on this site use sample demonstration data and are labelled as concept previews. Real screenshots come from the actual portal and app and are labelled as screenshots.",
+      "The marketing figures come from the ScanVault product brief. The interactive demos on this site use sample demonstration data and are labelled as demos. Every image of the product is a real capture from the actual portal or app and is labelled as a screenshot.",
   },
   {
     question: "Does the contact form send an email?",

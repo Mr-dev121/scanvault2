@@ -1,7 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Button from "./Button.jsx";
-import ThemeToggle from "./ThemeToggle.jsx";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -57,50 +56,34 @@ const navLinks = [
   { to: "/contact", label: "Contact" },
 ];
 
-const mobileMenu = [
-  {
-    to: "/",
-    icon: "bi-house-door",
-    label: "Home",
-    meta: "Product overview and workflow",
-  },
-  {
-    to: "/features",
-    icon: "bi-grid-1x2",
-    label: "Features",
-    meta: "Capabilities and deep dives",
-  },
-  {
-    to: "/modules",
-    icon: "bi-layers",
-    label: "Modules",
-    meta: "Three role workspaces",
-  },
-  {
-    to: "/about",
-    icon: "bi-info-circle",
-    label: "About",
-    meta: "Background and scope",
-  },
-  {
-    to: "/gallery",
-    icon: "bi-images",
-    label: "Gallery",
-    meta: "Real app screenshots",
-  },
-  {
-    to: "/faq",
-    icon: "bi-question-circle",
-    label: "FAQ",
-    meta: "Straight answers",
-  },
-  {
-    to: "/contact",
-    icon: "bi-envelope",
-    label: "Contact",
-    meta: "Send a message to the team",
-  },
-];
+const mobileIcons = {
+  "/": "bi-house-door",
+  "/features": "bi-grid-1x2",
+  "/modules": "bi-layers",
+  "/about": "bi-info-circle",
+  "/gallery": "bi-images",
+  "/faq": "bi-question-circle",
+  "/contact": "bi-envelope",
+};
+
+const mobileMeta = {
+  "/": "Product overview and workflow",
+  "/features": "Capabilities and deep dives",
+  "/modules": "Three role workspaces",
+  "/about": "Background and scope",
+  "/gallery": "Real app screenshots",
+  "/faq": "Straight answers",
+  "/contact": "Send a message to the team",
+};
+
+const mobileMenu = navLinks.map((link) => ({
+  to: link.to,
+  label: link.label,
+  icon: mobileIcons[link.to],
+  meta: mobileMeta[link.to],
+  children: link.menu,
+  allLabel: link.menuFoot?.label,
+}));
 
 const matchesPath = (pathname, to) =>
   to === "/" ? pathname === "/" : pathname === to || pathname.startsWith(`${to}/`);
@@ -124,6 +107,9 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
+  const [openGroup, setOpenGroup] = useState(null);
+  const toggleRef = useRef(null);
+  const mobileNavRef = useRef(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -136,7 +122,16 @@ export default function Header() {
   useEffect(() => {
     setMenuOpen(false);
     setOpenDropdown(null);
+    setOpenGroup(null);
   }, [pathname]);
+
+  useEffect(() => {
+    if (menuOpen) {
+      mobileNavRef.current?.querySelector(".mobile-nav__link")?.focus({ preventScroll: true });
+    } else {
+      setOpenGroup(null);
+    }
+  }, [menuOpen]);
 
   // Open on hover, focus, or keyboard, and close as soon as the pointer leaves.
   const showDropdown = (label) => setOpenDropdown(label);
@@ -161,6 +156,7 @@ export default function Header() {
 
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
+        if (menuOpen) toggleRef.current?.focus();
         setMenuOpen(false);
         setOpenDropdown(null);
       }
@@ -272,12 +268,12 @@ export default function Header() {
           </nav>
 
           <div className="header-actions">
-            <ThemeToggle />
             <Button to="/contact" size="sm" icon="bi-arrow-up-right" className="header-cta">
               Get started
             </Button>
             <button
               type="button"
+              ref={toggleRef}
               className="nav-toggle"
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
@@ -291,43 +287,111 @@ export default function Header() {
       </header>
 
       <div
+        className={`mobile-nav-scrim ${menuOpen ? "is-open" : ""}`}
+        aria-hidden="true"
+        onClick={() => setMenuOpen(false)}
+      />
+
+      <div
         id="mobile-navigation"
+        ref={mobileNavRef}
         className={`mobile-nav ${menuOpen ? "is-open" : ""}`}
         aria-hidden={!menuOpen}
         inert={!menuOpen}
       >
         <div className="mobile-nav__inner">
-          <div className="mobile-nav__intro">
-            <span className="mobile-nav__kicker">
-              <span className="live-dot" aria-hidden="true" /> ScanVault menu
-            </span>
-            <h2>Pick a workspace or a feature</h2>
-            <p>Browse a section and open the page directly.</p>
-          </div>
+          <div className="mobile-nav__scroll">
+            <nav aria-label="Mobile">
+              <ul className="mobile-nav__list">
+                {mobileMenu.map((entry) => {
+                  const groupOpen = openGroup === entry.to;
 
-          <nav aria-label="Mobile">
-            <ul className="mobile-nav__list">
-              {mobileMenu.map((entry) => (
-                <li key={entry.to} className="mobile-nav__item">
-                  <Link
-                    to={entry.to}
-                    className={`mobile-nav__link ${isActive(entry.to) ? "active" : ""}`}
-                    aria-current={isActive(entry.to) ? "page" : undefined}
-                    onClick={() => setMenuOpen(false)}
-                  >
-                    <span className="mobile-nav__icon">
-                      <i className={`bi ${entry.icon}`} aria-hidden="true" />
-                    </span>
-                    <span className="mobile-nav__text">
-                      <strong>{entry.label}</strong>
-                      <small>{entry.meta}</small>
-                    </span>
-                    <i className="bi bi-chevron-right mobile-nav__chevron" aria-hidden="true" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+                  if (!entry.children) {
+                    return (
+                      <li key={entry.to} className="mobile-nav__item">
+                        <Link
+                          to={entry.to}
+                          className={`mobile-nav__link ${isActive(entry.to) ? "active" : ""}`}
+                          aria-current={isActive(entry.to) ? "page" : undefined}
+                          onClick={() => setMenuOpen(false)}
+                        >
+                          <span className="mobile-nav__icon">
+                            <i className={`bi ${entry.icon}`} aria-hidden="true" />
+                          </span>
+                          <span className="mobile-nav__text">
+                            <strong>{entry.label}</strong>
+                            <small>{entry.meta}</small>
+                          </span>
+                          <i
+                            className="bi bi-chevron-right mobile-nav__chevron"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </li>
+                    );
+                  }
+
+                  const subId = `mobile-nav-sub-${entry.to.replace("\/", "")}`;
+
+                  return (
+                    <li key={entry.to} className="mobile-nav__item">
+                      <button
+                        type="button"
+                        className={`mobile-nav__link mobile-nav__group ${
+                          isActive(entry.to) ? "is-active" : ""
+                        } ${groupOpen ? "is-open" : ""}`}
+                        aria-expanded={groupOpen}
+                        aria-controls={subId}
+                        onClick={() => setOpenGroup(groupOpen ? null : entry.to)}
+                      >
+                        <span className="mobile-nav__icon">
+                          <i className={`bi ${entry.icon}`} aria-hidden="true" />
+                        </span>
+                        <span className="mobile-nav__text">
+                          <strong>{entry.label}</strong>
+                          <small>{entry.meta}</small>
+                        </span>
+                        <i className="bi bi-chevron-down mobile-nav__chevron" aria-hidden="true" />
+                      </button>
+
+                      <div
+                        id={subId}
+                        className={`mobile-nav__sub ${groupOpen ? "is-open" : ""}`}
+                      >
+                        <div className="mobile-nav__sub-inner">
+                          <ul className="mobile-nav__sublist">
+                            {entry.children.map((child) => (
+                              <li key={child.to}>
+                                <Link
+                                  to={child.to}
+                                  className={`mobile-nav__sublink ${
+                                    pathname === child.to ? "is-current" : ""
+                                  }`}
+                                  aria-current={pathname === child.to ? "page" : undefined}
+                                  onClick={() => setMenuOpen(false)}
+                                >
+                                  <i className={`bi ${child.icon}`} aria-hidden="true" />
+                                  <span>{child.label}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                          <Link
+                            to={entry.to}
+                            className="mobile-nav__subfoot"
+                            onClick={() => setMenuOpen(false)}
+                          >
+                            {entry.allLabel}
+                            <i className="bi bi-arrow-right" aria-hidden="true" />
+                          </Link>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </div>
 
           <div className="mobile-nav__footer">
             <div className="mobile-nav__footer-text">

@@ -1,10 +1,4 @@
-export const galleryCategories = [
-  "All",
-  "Mobile App",
-  "User Module",
-  "Manager Portal",
-  "Admin Portal",
-];
+export const galleryCategories = ["All", "Mobile App", "Admin Portal"];
 
 export const galleryItems = [
   {
@@ -14,7 +8,7 @@ export const galleryItems = [
     type: "Screenshot",
     src: "/assets/images/mobile-app/mobile-welcome-screen.jpeg",
     caption:
-      "Real capture from the Flutter app: branded welcome screen with a single login entry point and a light mode switch.",
+      "Real capture from the Flutter app: branded welcome screen with a single login entry point.",
     credit: "Captured from the ScanVault mobile application",
   },
   {
@@ -48,34 +42,14 @@ export const galleryItems = [
     credit: "Captured from the ScanVault mobile application",
   },
   {
-    id: "mobile-account",
-    title: "Account & settings drawer",
+    id: "mobile-selection",
+    title: "Batch photo selection",
     category: "Mobile App",
     type: "Screenshot",
-    src: "/assets/images/mobile-app/mobile-account-menu.jpeg",
+    src: "/assets/images/mobile-app/mobile-batch-selection.jpeg",
     caption:
-      "Real capture: company selector, auto-upload toggle, shared-with-me, light mode and logout inside the app drawer.",
+      "Real capture: several images selected inside a folder, ready to upload as one confirmed batch.",
     credit: "Captured from the ScanVault mobile application",
-  },
-  {
-    id: "user-dashboard",
-    title: "User document dashboard",
-    category: "User Module",
-    type: "Concept preview",
-    src: "/assets/images/user-module/user-dashboard-concept.svg",
-    caption:
-      "Illustrative preview of the user workspace described on the User Module page. Built as an SVG mockup, not a product screenshot.",
-    credit: "Illustrative concept preview created for this website",
-  },
-  {
-    id: "manager-dashboard",
-    title: "Manager team overview",
-    category: "Manager Portal",
-    type: "Concept preview",
-    src: "/assets/images/manager-module/manager-dashboard-concept.svg",
-    caption:
-      "Illustrative manager portal layout with team capacity, pending reviews and recent uploads. Not a real portal screenshot.",
-    credit: "Illustrative concept preview created for this website",
   },
   {
     id: "admin-dashboard",
@@ -105,16 +79,6 @@ export const galleryItems = [
     src: "/assets/images/admin-module/admin-create-manager-filled.jpeg",
     caption:
       "Real portal capture: the same form completed for a manager with a max limit of four users.",
-    credit: "Captured from the ScanVault Laravel Filament portal",
-  },
-  {
-    id: "admin-validation",
-    title: "Password validation",
-    category: "Admin Portal",
-    type: "Screenshot",
-    src: "/assets/images/admin-module/admin-password-validation.jpeg",
-    caption:
-      "Real portal capture: server-side validation rejects a weak password before the account is written.",
     credit: "Captured from the ScanVault Laravel Filament portal",
   },
   {

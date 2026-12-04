@@ -9,14 +9,6 @@ import "./styles/animations.css";
 import "./styles/responsive.css";
 import App from "./App.jsx";
 
-let savedTheme = "dark";
-try {
-  savedTheme = localStorage.getItem("scan-vault-theme") || "dark";
-} catch (error) {
-  /* Storage can be blocked by browser privacy settings. */
-}
-document.documentElement.classList.toggle("light-mode", savedTheme === "light");
-
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <BrowserRouter>

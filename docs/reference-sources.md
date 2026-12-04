@@ -43,9 +43,9 @@ No other official ScanVault domain is claimed. The React website in this reposit
 | Nested asset navigator | Infinite subfolder traversal with high-fidelity thumbnails |
 | Centralised sync tab | Bulk sync of folder structures and media to secure central nodes |
 | Direct shutter engine | Hardware optics capture into preset directories |
-| Framework | Flutter (cross-platform iOS/Android) |
+| Framework | Flutter (Android) |
 
-Real screenshots in this repository: `public/assets/images/mobile-app/` (welcome, login, folder list, upload confirmation, account menu).
+Real screenshots in this repository: `public/assets/images/mobile-app/` (welcome, login, folder list, upload confirmation, batch selection).
 
 ## 5. User module references
 
@@ -103,15 +103,17 @@ These are third-party documentation links. They are not ScanVault properties.
 | Mobile login | `public/assets/images/mobile-app/mobile-login-screen.jpeg` | Real screenshot |
 | Mobile folder list | `public/assets/images/mobile-app/mobile-folder-list.jpeg` | Real screenshot |
 | Mobile upload confirmation | `public/assets/images/mobile-app/mobile-upload-confirmation.jpeg` | Real screenshot |
-| Mobile account drawer | `public/assets/images/mobile-app/mobile-account-menu.jpeg` | Real screenshot |
+| Mobile batch selection | `public/assets/images/mobile-app/mobile-batch-selection.jpeg` | Real screenshot |
+| Mobile app walkthrough video | `public/assets/videos/scanvault.mp4` | Real screen recording used in the home hero |
 | Admin dashboard usage | `public/assets/images/admin-module/admin-dashboard-usage.jpeg` | Real screenshot |
 | Create user form | `public/assets/images/admin-module/admin-create-user-form.jpeg` | Real screenshot |
 | Create manager (filled) | `public/assets/images/admin-module/admin-create-manager-filled.jpeg` | Real screenshot |
-| Password validation | `public/assets/images/admin-module/admin-password-validation.jpeg` | Real screenshot |
 | Creation limit reached | `public/assets/images/admin-module/admin-creation-limit-reached.jpeg` | Real screenshot |
 | Manager list | `public/assets/images/admin-module/admin-manager-list.jpeg` | Real screenshot |
 | User photo explorer | `public/assets/images/admin-module/admin-user-photos.jpeg` | Real screenshot |
 | Assign user to company | `public/assets/images/admin-module/admin-assign-user-company.jpeg` | Real screenshot |
+
+All portal captures are cropped to the dashboard content, without browser chrome, and stored as JPEG at their native pixel size.
 | Reference dashboard | `public/assets/reference/dashboard-empty-state.jpeg` | Reference capture |
 | Brand logo | `public/assets/images/branding/scan-vault-logo.svg` | Original asset |
 

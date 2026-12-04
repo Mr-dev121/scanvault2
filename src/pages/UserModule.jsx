@@ -94,7 +94,7 @@ const responsibilities = [
   "Capture documents with the camera or upload existing media.",
   "Create subfolders so new documents stay organised.",
   "Search, preview, download and share their own documents.",
-  "Manage profile, auto-upload preference and appearance settings.",
+  "Manage profile, auto-upload preference and session settings.",
 ];
 
 export default function UserModule() {
@@ -356,7 +356,7 @@ export default function UserModule() {
               <SectionTitle
                 eyebrow="Profile & settings"
                 title="The few settings a field user actually changes"
-                text="Profile screens stay short: company context, upload behaviour, appearance and session control."
+                text="Profile screens stay short: company context, upload behaviour and session control."
               />
               <div className="panel panel--flat">
                 <div className="settings-row">
@@ -376,12 +376,6 @@ export default function UserModule() {
                     <i className="bi bi-people" aria-hidden="true" /> Shared with me
                   </span>
                   <strong>4 files</strong>
-                </div>
-                <div className="settings-row">
-                  <span>
-                    <i className="bi bi-moon-stars" aria-hidden="true" /> Light mode
-                  </span>
-                  <strong>On</strong>
                 </div>
                 <div className="settings-row">
                   <span>
