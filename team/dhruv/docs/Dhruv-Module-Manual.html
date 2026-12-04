@@ -23,7 +23,7 @@
       <div><strong>Shared component</strong><span>Footer + back-to-top</span></div>
       <div><strong>Project</strong><span>Scan Vault internship website</span></div>
     </div>
-    <p class="cover__foot">Primary source directory: src/pages + src/components/Footer.jsx + src/data/gallery.js</p>
+    <p class="cover__foot">Primary source directory: src/pages + src/components/Footer.jsx</p>
   </div>
 
   <h1>1. Assigned modules</h1>
@@ -69,27 +69,26 @@
     <p>The footer is rendered once by <code>App.jsx</code> and appears at the bottom of every route.</p>
     <ul>
       <li>Brand block with a short product description and two technology chips.</li>
-      <li>Three link columns: Platform, Modules, Project.</li>
-      <li>Bottom bar: copyright, production portal link (<code>techstrota.cloud</code>), project enquiry and a demo disclaimer.</li>
+      <li>Three link columns: Platform, Modules and Contact.</li>
+      <li>Contact column includes <code>info@Techstrota.com</code>, the production portal, the contact page and the FAQ.</li>
+      <li>Bottom bar: copyright, email and a demo disclaimer.</li>
       <li>Fixed back-to-top button that appears after 600 px of scroll.</li>
     </ul>
     <h2>3.1 Modify</h2>
-    <p>Link groups are arrays at the top of <code>src/components/Footer.jsx</code>. The project enquiry link and production portal URL appear in the bottom bar; update both there.</p>
+    <p>Link groups are arrays at the top of <code>src/components/Footer.jsx</code>. The email and production portal URL appear in the Contact column and the bottom bar; update both places together.</p>
     <p>The back-to-top listener is registered in an effect and removed on unmount. Keep that cleanup if you refactor.</p>
   </section>
 
   <section class="chapter">
     <h1>4. Gallery</h1>
-    <p>Route <code>/gallery</code>. Fifteen items across four categories, each labelled either <strong>Screenshot</strong> or <strong>Concept preview</strong>.</p>
+    <p>Route <code>/gallery</code>. Twelve real captures across two categories: Mobile App and Admin Portal. Every item is labelled <strong>Real screenshot</strong>.</p>
     <h2>4.1 Data</h2>
-    <p>Items come from <code>src/data/gallery.js</code>. Each object has <code>id</code>, <code>title</code>, <code>category</code>, <code>type</code>, <code>src</code>, <code>caption</code> and <code>credit</code>. Categories: Mobile App, User Module, Manager Portal, Admin Portal.</p>
+    <p>Items are defined inside <code>src/pages/Gallery.jsx</code>. Each object has <code>id</code>, <code>title</code>, <code>category</code>, <code>src</code>, <code>caption</code> and <code>credit</code>.</p>
     <h2>4.2 Filtering</h2>
-    <pre><code>const filtered = useMemo(
-  () =&gt; category === "All"
+    <pre><code>const filtered =
+  category === "All"
     ? galleryItems
-    : galleryItems.filter((item) =&gt; item.category === category),
-  [category]
-);</code></pre>
+    : galleryItems.filter((item) =&gt; item.category === category);</code></pre>
     <p>Changing category closes any open lightbox, because the index would otherwise point at a different item.</p>
     <h2>4.3 Lightbox</h2>
     <ul>
@@ -100,9 +99,9 @@
       <li>Shows caption, credit, position and the navigation hint.</li>
     </ul>
     <h2>4.4 Image presentation</h2>
-    <p>Desktop portal captures use a 16:10 crop with top alignment. Mobile screenshots use a 3:4 media box with <code>object-fit: contain</code> so the whole phone screen remains visible. Concept SVGs scale cleanly.</p>
+    <p>Desktop portal captures use a 16:10 crop with top alignment. Mobile screenshots use a 3:4 media box with <code>object-fit: contain</code> so the whole phone screen remains visible.</p>
     <h2>4.5 Modify</h2>
-    <p>Add an item to <code>galleryItems</code> with the matching category. Never label a mockup as a screenshot; the badge and the legend are the mechanism that keeps the gallery honest.</p>
+    <p>Add an item to <code>galleryItems</code> with the matching category and a real image path. Do not add generated or concept images; the badge and legend state that every image is a real capture.</p>
   </section>
 
   <section class="chapter">
@@ -110,11 +109,11 @@
     <p>Route <code>/features/admin-dashboard</code>. The page explains the Filament dashboard and lets the visitor try the capacity rule.</p>
     <h2>5.1 Sections</h2>
     <ul>
-      <li>Dashboard overview with six numbered capabilities and a concept preview.</li>
+      <li>Dashboard overview with six numbered capabilities and a real portal screenshot.</li>
       <li>Key metric band: users, managers, documents, storage.</li>
       <li><strong>Interactive capacity guardrail:</strong> slider for the maximum limit, simulated account creation and a status alert.</li>
-      <li>Six dashboard section cards (usage chart, manager table, create users, photo explorer, permissions, tenant assignment).</li>
-      <li>Recent activity table and system status meters.</li>
+      <li>Six dashboard section cards (used versus remaining capacity, manager table, create users, photo explorer, permissions, tenant assignment).</li>
+      <li>Recent activity table and plain-text system status rows.</li>
     </ul>
     <h2>5.2 The guardrail simulator</h2>
     <pre><code>const [limit, setLimit] = useState(4);
@@ -170,7 +169,7 @@ const updateLimit = (next) =&gt; {
         <div class="lane__track">
           <div class="flow-node flow-node--navy"><b>Footer.jsx</b><span>Every route, back-to-top</span></div>
           <div class="flow-node flow-node--navy"><b>PageHero / CTA</b><span>Page framing</span></div>
-          <div class="flow-node flow-node--navy"><b>DashboardMockup</b><span>Admin preview</span></div>
+          <div class="flow-node flow-node--navy"><b>Real portal shots</b><span>Product evidence</span></div>
         </div>
       </div>
       <div class="lane">
@@ -182,11 +181,11 @@ const updateLimit = (next) =&gt; {
         </div>
       </div>
       <div class="lane">
-        <div class="lane__label">Modules</div>
+        <div class="lane__label">Page data</div>
         <div class="lane__track">
-          <div class="flow-node"><b>utils/helpers.js</b><span>read/save/clear messages</span></div>
-          <div class="flow-node"><b>data/gallery.js</b><span>15 items</span></div>
-          <div class="flow-node"><b>public/assets</b><span>13 screenshots, 2 SVGs</span></div>
+          <div class="flow-node"><b>Contact.jsx</b><span>Form + demo inbox helpers</span></div>
+          <div class="flow-node"><b>Gallery.jsx</b><span>12 real screenshots</span></div>
+          <div class="flow-node"><b>public/assets</b><span>13 real captures</span></div>
         </div>
       </div>
     </div>
@@ -218,8 +217,8 @@ npm run build</code></pre>
     <h1>9. Screenshots</h1>
     <div class="shot-grid">
       <figure>
-        <img src="../../../public/assets/images/admin-module/admin-dashboard-usage.jpeg" alt="Real admin dashboard with usage donut and manager table" />
-        <figcaption>Real portal screenshot — dashboard and usage chart.</figcaption>
+        <img src="../../../public/assets/images/admin-module/admin-dashboard-usage.jpeg" alt="Real admin dashboard with usage totals and manager table" />
+        <figcaption>Real portal screenshot — dashboard with usage totals and manager table.</figcaption>
       </figure>
       <figure>
         <img src="../../../public/assets/images/admin-module/admin-creation-limit-reached.jpeg" alt="Real portal screenshot of the creation limit guardrail" />
@@ -232,8 +231,8 @@ npm run build</code></pre>
         <figcaption>Real portal screenshot — manager list with limits.</figcaption>
       </figure>
       <figure>
-        <img src="../../../public/assets/images/manager-module/manager-dashboard-concept.svg" alt="Manager dashboard concept preview" />
-        <figcaption>Concept preview — manager dashboard (not a screenshot).</figcaption>
+        <img src="../../../public/assets/images/admin-module/admin-create-user-form.jpeg" alt="Real create user form screenshot" />
+        <figcaption>Real portal screenshot — create user form with role and limit fields.</figcaption>
       </figure>
     </div>
   </section>
@@ -241,7 +240,7 @@ npm run build</code></pre>
   <section class="chapter">
     <h1>10. Presentation responsibilities</h1>
     <ul>
-      <li>Explain the gallery rule: real screenshots versus labelled concept previews.</li>
+      <li>Explain the gallery rule: every image is a real app or portal capture.</li>
       <li>Demonstrate the lightbox and category filter.</li>
       <li>Demonstrate the capacity guardrail slider and connect it to the real screenshot.</li>
       <li>Explain the contact form's honest limitation and the localStorage inbox.</li>
@@ -251,7 +250,7 @@ npm run build</code></pre>
     <table>
       <tbody>
         <tr><th>Why is the contact form not functional?</th><td>The site is a static front end. Adding a serverless mail function is listed as future work.</td></tr>
-        <tr><th>Why show concept previews at all?</th><td>Where a capture was unavailable, an honest preview communicates the layout without inventing evidence.</td></tr>
+        <tr><th>Why only real screenshots?</th><td>They show the working product and avoid presenting generated layouts as evidence.</td></tr>
         <tr><th>Can an admin see another company?</th><td>No. Isolation is enforced at query level, not hidden in the interface.</td></tr>
       </tbody>
     </table>

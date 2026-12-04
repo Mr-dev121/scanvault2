@@ -19,13 +19,13 @@ Paper documents are photographed and left in personal phone galleries. There is 
 This repository is the presentation layer:
 
 - 12 routes + custom 404, built with React 19, Vite 7, React Router 7 and Bootstrap 5.
-- Real screenshots from the app and portal, separated from labelled concept previews.
+- Real screenshots from the app and portal only — no generated or concept previews.
 - Dark ScanVault portal theme (near-black surfaces, dark navy panels, amber accent) across the site and docs.
-- Dynamic home-page portal demo plus interactive demos: feature filtering, document explorer, capacity guardrail, gallery lightbox, FAQ accordion and validated contact form.
-- Hover mega-menus for Features and Modules, an accordion mobile menu with expandable submenus and a Ctrl/Cmd+K command palette covering 24 destinations.
+- Interactive demos: feature filtering, document explorer, capacity guardrail, gallery lightbox, FAQ accordion and validated contact form.
+- Hover mega-menus for Features and Modules; clicking a parent label opens its overview page. The mobile menu uses expandable sections.
 - A dedicated explanation of every dynamic behaviour and its limits is in `docs/Dynamic-Website.html`.
 - Full documentation set and a presentation deck.
 
 ## Honest boundaries
 
-The website does not scan documents, authenticate users, store files or send email. The contact form saves a demonstration message in the visitor's browser. Dashboard and phone previews are illustrative. These limits are stated on the site, in the FAQ, in the gallery legend and throughout the documentation.
+The website does not scan documents, authenticate users, store files or send email. The contact form saves a demonstration message in the visitor's browser. Interactive demos use sample data, while every image is a real capture from the app or portal. These limits are stated on the site, in the FAQ, in the gallery legend and throughout the documentation.

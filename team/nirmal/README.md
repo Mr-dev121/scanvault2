@@ -20,7 +20,9 @@
 
 ## Shared components used
 
-`Button`, `SectionTitle`, `FeatureCard`, `ModuleCard`, `PageHero`, `Reveal`, `StatCounter`, `PhoneMockup`, `DashboardMockup`.
+`Button`, `SectionTitle`, `PageHero`, `Reveal`, `StatCounter`, `Footer`.
+
+Feature and module cards are small helpers inside their page files, so the content and markup stay together.
 
 ## How to run
 
@@ -39,4 +41,4 @@ Open `/`, `/features` and `/modules`. The header appears on every route.
 
 ## Presentation responsibility
 
-Explain the product introduction, the header/navigation decisions, the homepage structure, and how features and modules are presented. Use the home page live for the opening demo.
+Explain the product introduction, the header/navigation decisions, the homepage structure, and how features and modules are presented. Open the live home page for the introduction.

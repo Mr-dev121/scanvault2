@@ -22,8 +22,8 @@ src/pages/Modules.jsx
 
 1. Header first — every page depends on it.
 2. CTA component before page composition, so actions are consistent.
-3. Home sections from top to bottom.
-4. Overview pages last, using the shared data files.
+3. Home sections from top to bottom, keeping page data in `Home.jsx`.
+4. Overview pages last, keeping each page's data in its own file.
 
 ## 4. Adding a page to navigation
 
@@ -34,10 +34,11 @@ src/pages/Modules.jsx
 
 ## 5. Definition of done
 
-- Header works on mobile and desktop, including `Esc` to close.
+- Header works on mobile and desktop, including `Esc` to close and reliable dropdown hover on desktop.
 - No horizontal scroll at 390 px.
 - All CTA destinations exist.
-- Stats and feature counts match `src/data`.
+- Stats and feature counts match the arrays inside the page files.
+- Every image is a real screenshot and has alt text.
 - `node scripts/smoke-test.mjs` passes.
 - `npm run build` succeeds.
 

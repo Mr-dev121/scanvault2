@@ -1,31 +1,33 @@
-# Team workflow — Scan Vault
+# Team workflow — ScanVault
 
-Three members built the showcase website. This document records who owns what, how the parts are integrated and how to avoid stepping on each other's work.
+Three members built the showcase website. This document records who owns what, how the parts fit together and how to avoid stepping on each other's work.
 
 ## 1. Ownership table
 
 | Member | Assigned modules | Source files | Documentation |
 | --- | --- | --- | --- |
 | **Nirmal** | Header, Home page, CTA sections, Features overview, Modules overview | `src/components/Header.jsx`, `src/components/CTA.jsx`, `src/pages/Home.jsx`, `src/pages/Features.jsx`, `src/pages/Modules.jsx` | `team/nirmal/docs/` |
-| **Abhishek** | About, Mobile App Features, User Module, Manager Module, FAQ | `src/pages/About.jsx`, `src/pages/MobileAppFeatures.jsx`, `src/pages/UserModule.jsx`, `src/pages/ManagerModule.jsx`, `src/pages/FAQ.jsx`, `src/data/faq.js` | `team/abhishek/docs/` |
-| **Dhruv** | Contact, Footer, Gallery, Admin Dashboard Features, Admin Module | `src/pages/Contact.jsx`, `src/pages/Gallery.jsx`, `src/pages/AdminDashboardFeatures.jsx`, `src/pages/AdminModule.jsx`, `src/components/Footer.jsx`, `src/data/gallery.js`, `src/utils/helpers.js` | `team/dhruv/docs/` |
+| **Abhishek** | About, Mobile App Features, User Module, Manager Module, FAQ | `src/pages/About.jsx`, `src/pages/MobileAppFeatures.jsx`, `src/pages/UserModule.jsx`, `src/pages/ManagerModule.jsx`, `src/pages/FAQ.jsx` | `team/abhishek/docs/` |
+| **Dhruv** | Contact, Footer, Gallery, Admin Dashboard Features, Admin Module | `src/pages/Contact.jsx`, `src/pages/Gallery.jsx`, `src/pages/AdminDashboardFeatures.jsx`, `src/pages/AdminModule.jsx`, `src/components/Footer.jsx` | `team/dhruv/docs/` |
 
 ## 2. Shared, single-source components
 
 These files are used by more than one page. They exist once, in `src/components`, and are owned collectively:
 
-`Button.jsx`, `SectionTitle.jsx`, `FeatureCard.jsx`, `ModuleCard.jsx`, `PageHero.jsx`, `Reveal.jsx`, `StatCounter.jsx`, `PhoneMockup.jsx`, `DashboardMockup.jsx`, `PortalDemo.jsx`, `CommandPalette.jsx`, `ScrollToTop.jsx`.
+`Button.jsx`, `SectionTitle.jsx`, `PageHero.jsx`, `Reveal.jsx`, `StatCounter.jsx`, `Header.jsx`, `Footer.jsx`, `ScrollToTop.jsx`.
 
-Data files in `src/data` and styles in `src/styles` are also shared. Change them deliberately, then tell the other two members what changed.
+Each page keeps its own content arrays and small page-only helpers. For example, the feature cards on the Features page, the module cards on the Modules page and the guardrail demo on the admin dashboard page all live in those page files.
+
+Styles in `src/styles` are shared. Change them deliberately, then tell the other two members what changed.
 
 **Never copy the header or footer into a member folder.** Duplicated shared UI drifts within a week.
 
 ## 3. How integration works
 
-1. Each member edits only their assigned page files under `src/pages` (plus their assigned components and data files).
+1. Each member edits only their assigned page files under `src/pages` (plus their assigned shared components).
 2. Pages are imported into `src/App.jsx` and given a route.
 3. Header and footer are rendered once by `App`.
-4. Shared data is imported from `src/data`, not retyped.
+4. Page content stays inside its page file, so there is no separate data folder to keep in sync.
 5. `npm run team:sync` copies the current live source files into `team/<member>/code` and regenerates the manifests for submission.
 6. The full site is tested, built and deployed.
 
@@ -43,7 +45,7 @@ Data files in `src/data` and styles in `src/styles` are also shared. Change them
 ```bash
 git checkout -b feature/abhishek-faq
 # edit only your assigned files
-git add src/pages/FAQ.jsx src/data/faq.js
+git add src/pages/FAQ.jsx
 git commit -m "Expand FAQ answers and add expand-all control"
 git push -u origin feature/abhishek-faq
 ```
@@ -59,10 +61,10 @@ npm run dev
 Open the module route directly, e.g. `http://localhost:5173/modules/user`, and check:
 
 - the page renders with no console errors,
-- the header shows the correct active link,
+- the header shows the correct active link, and the Features/Modules dropdown closes when the pointer leaves,
 - internal links and CTA buttons land on the right route,
 - the layout holds at 390 px, 820 px and 1440 px,
-- images load and include alt text,
+- every screenshot loads and has descriptive alt text,
 - interactive controls work with mouse and keyboard.
 
 ## 7. Testing the complete website
@@ -75,17 +77,17 @@ npm run preview
 
 The smoke test visits all 13 paths at three viewport sizes and reports status codes, console errors, broken images and horizontal overflow. Fix failures instead of ignoring them.
 
-Also check manually: mobile menu, gallery lightbox (arrow keys and Esc), FAQ accordion, contact validation and localStorage demo inbox.
+Also check manually: mobile menu, gallery lightbox (arrow keys and Esc), FAQ accordion, contact validation and the localStorage demo inbox.
 
 ## 8. Final submission sequence
 
 1. `npm run team:sync` — refresh member snapshots.
 2. `npm run docs:build` — regenerate PDFs.
-3. `npm run presentation:build` — regenerate PPTX, slide PDF and notes.
+3. `npm run presentation:build` — regenerate the slide deck and notes.
 4. `node scripts/smoke-test.mjs` — verification.
 5. `npm run build` — production build.
 6. Deploy to Netlify and test direct links.
 
 ## 9. Authorship and contribution note
 
-This folder documents responsibility for the assigned modules. It does not claim that each member independently wrote every line. Shared scaffolding, styling, data files and documentation were produced collaboratively during the internship; module ownership reflects the primary author and presenter for each area.
+This folder documents responsibility for the assigned modules. It does not claim that each member independently wrote every line. Shared scaffolding, styling and documentation were produced collaboratively during the internship; module ownership reflects the primary author and presenter for each area.

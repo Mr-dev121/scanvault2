@@ -169,7 +169,7 @@ back-end workspace.
   Dynamic Analytical Views
     Accessible By: Admin, Manager
     Displays role-specific overviews. Organization Admins and Workspace
-    Managers review exact capacity trends via reactive pie charts.
+    Managers review capacity totals, limits and remaining allowance.
 
   Company Administrative Controls
     Accessible By: Admin
@@ -237,10 +237,8 @@ and Laravel Filament portal. They are stored in this repository under:
   public/assets/images/admin-module/     (8 real portal screenshots)
   public/assets/reference/               (reference dashboard capture)
 
-Concept previews drawn for the showcase website (clearly labelled, not
-screenshots):
-  public/assets/images/user-module/user-dashboard-concept.svg
-  public/assets/images/manager-module/manager-dashboard-concept.svg
+No generated or concept previews are used on the showcase website. Every
+image is a real capture from the app or portal.
 
 Branding and placeholder assets:
   public/assets/images/branding/scan-vault-logo.svg

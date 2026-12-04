@@ -79,13 +79,12 @@
     <h1><span>2.</span> What is CSS?</h1>
     <p><strong>What it means.</strong> CSS (Cascading Style Sheets) controls appearance: colour, spacing, typography, layout, borders, shadows and animation.</p>
     <p><strong>Why it is used.</strong> HTML alone looks like a plain document. CSS creates the ScanVault identity: near-black surfaces, dark navy panels, an amber accent, rounded bordered cards and a consistent spacing rhythm.</p>
-    <p><strong>Where it is used in ScanVault.</strong> Five files in <code>src/styles/</code>:</p>
+    <p><strong>Where it is used in ScanVault.</strong> Four files in <code>src/styles/</code>:</p>
     <table>
       <thead><tr><th>File</th><th>Contains</th></tr></thead>
       <tbody>
         <tr><td>global.css</td><td>Colour variables, typography, layout, section spacing, tables, page heroes.</td></tr>
-        <tr><td>components.css</td><td>Buttons, header mega-menus, mobile panel, command palette, cards, phone mockup, gallery, form and accordion.</td></tr>
-        <tr><td>portal.css</td><td>Dark portal dashboard preview and the interactive <code>PortalDemo</code> styles.</td></tr>
+        <tr><td>components.css</td><td>Buttons, header mega-menus, mobile panel, cards, screenshot frames, gallery, form and accordion.</td></tr>
         <tr><td>animations.css</td><td>Reveal transitions, keyframes and reduced-motion rules.</td></tr>
         <tr><td>responsive.css</td><td>Media queries for tablet and mobile.</td></tr>
       </tbody>
@@ -109,7 +108,7 @@
     <h1><span>3.</span> What is JavaScript?</h1>
     <p><strong>What it means.</strong> JavaScript is the programming language of the browser. It reacts to clicks, validates forms, filters lists and updates the page without a reload.</p>
     <p><strong>Why it is used.</strong> The ScanVault website needs real interaction: gallery filters, a lightbox, an accordion, an animated counter, a live document filter and form validation.</p>
-    <p><strong>Where it is used in ScanVault.</strong> Every <code>.jsx</code> file contains JavaScript. Utility functions live in <code>src/utils/helpers.js</code>, for example reading and saving demonstration messages.</p>
+    <p><strong>Where it is used in ScanVault.</strong> Every <code>.jsx</code> file contains JavaScript. Small page-only helpers live inside their page file, for example the demo-inbox functions in <code>Contact.jsx</code>.</p>
     <p><strong>How it works.</strong> You store values in variables, group logic in functions, and respond to events.</p>
 <pre><code>const categories = ["All", "Invoices", "Site reports"];
 
@@ -124,7 +123,7 @@ function filterDocuments(documents, category) {
     <h1><span>4.</span> What is React?</h1>
     <p><strong>What it means.</strong> React is a JavaScript library for building interfaces from reusable components. A component is a function that returns markup (JSX).</p>
     <p><strong>Why it is used.</strong> ScanVault has twelve pages that share a header, footer, cards and buttons. React lets the project write the header once and reuse it everywhere. It also keeps interactive state, such as the open FAQ item, easy to manage.</p>
-    <p><strong>Where it is used in ScanVault.</strong> Everything inside <code>src/</code> is React. Pages are composed from components in <code>src/components/</code>. The home page also mounts <code>PortalDemo</code>, a dynamic dashboard with role tabs and a capacity slider.</p>
+    <p><strong>Where it is used in ScanVault.</strong> Everything inside <code>src/</code> is React. Pages are composed from shared components in <code>src/components/</code> and page-local helpers. The features page keeps its own filter state, and the admin dashboard page contains a capacity guardrail demo.</p>
     <p><strong>How it works.</strong> A component returns JSX. Props pass values in. State stores values that change.</p>
 <pre><code>import { useState } from "react";
 
@@ -251,23 +250,20 @@ createRoot(document.getElementById("root")).render(
 
   <section class="chapter">
     <h1><span>12.</span> What components are</h1>
-    <p><strong>What it means.</strong> A component is a reusable piece of interface. In ScanVault, <code>FeatureCard</code> renders an icon, title, description and tag.</p>
-    <p><strong>Why it is used.</strong> Consistency and less repetition. If the card design changes, all nine feature cards update at once.</p>
-    <p><strong>Where it is used.</strong> <code>src/components/</code> contains fifteen components, including Header, CommandPalette, Footer, Button, SectionTitle, FeatureCard, ModuleCard, CTA, PageHero, Reveal, StatCounter, PhoneMockup, DashboardMockup and the interactive PortalDemo.</p>
+    <p><strong>What it means.</strong> A component is a reusable piece of interface. In ScanVault, <code>SectionTitle</code> renders an eyebrow, heading and description.</p>
+    <p><strong>Why it is used.</strong> Consistency and less repetition. If the heading style changes, every section updates at once.</p>
+    <p><strong>Where it is used.</strong> <code>src/components/</code> contains nine shared components: Header, Footer, Button, SectionTitle, CTA, PageHero, Reveal, StatCounter and ScrollToTop. Small helpers used by only one page, such as the feature cards, stay inside that page file.</p>
     <p><strong>How it works.</strong> Props are inputs. The component decides how to render them.</p>
-<pre><code>export default function FeatureCard({ icon, title, text, tag }) {
+<pre><code>export default function SectionTitle({ eyebrow, title, text }) {
   return (
-    &lt;div className="feature-card"&gt;
-      &lt;div className="feature-card__icon"&gt;
-        &lt;i className={`bi ${icon}`} /&gt;
-      &lt;/div&gt;
-      &lt;h3&gt;{title}&lt;/h3&gt;
-      &lt;p&gt;{text}&lt;/p&gt;
-      {tag &amp;&amp; &lt;span className="feature-card__tag"&gt;{tag}&lt;/span&gt;}
+    &lt;div className="section-title"&gt;
+      {eyebrow &amp;&amp; &lt;div className="eyebrow"&gt;{eyebrow}&lt;/div&gt;}
+      &lt;h2&gt;{title}&lt;/h2&gt;
+      {text &amp;&amp; &lt;p className="section-title__text"&gt;{text}&lt;/p&gt;}
     &lt;/div&gt;
   );
 }</code></pre>
-    <p><strong>How a beginner can modify it.</strong> Change the markup inside the component once and every page updates. Add an optional prop with a default value if you need a variation.</p>
+    <p><strong>How a beginner can modify it.</strong> Change the markup inside a shared component once and every page updates. For a card used by one page, edit the helper at the top of that page file instead.</p>
   </section>
 
   <section class="chapter">
@@ -363,8 +359,8 @@ if (form.message.trim().length &lt; 20) {
   <section class="chapter">
     <h1><span>19.</span> How gallery filters work</h1>
     <p><strong>What it means.</strong> A filter shows a subset of a list based on a selected category.</p>
-    <p><strong>Why it is used.</strong> The gallery mixes mobile screenshots, portal screenshots and concept previews. Filters let an evaluator jump to a module.</p>
-    <p><strong>Where it is used.</strong> <code>src/pages/Gallery.jsx</code> with data from <code>src/data/gallery.js</code>.</p>
+    <p><strong>Why it is used.</strong> The gallery mixes mobile and portal screenshots. Filters let an evaluator jump to a module.</p>
+    <p><strong>Where it is used.</strong> <code>src/pages/Gallery.jsx</code>, where the <code>galleryItems</code> array lives beside the markup.</p>
     <p><strong>How it works.</strong></p>
 <pre><code>const [category, setCategory] = useState("All");
 
@@ -400,7 +396,7 @@ const toggleItem = (index) =&gt; {
   aria-controls={`faq-panel-${index}`}
   onClick={() =&gt; toggleItem(index)}
 &gt;...&lt;/button&gt;</code></pre>
-    <p><strong>How a beginner can modify it.</strong> Add a question to <code>src/data/faq.js</code>. The accordion renders it automatically. Keep the <code>aria-expanded</code> and <code>aria-controls</code> attributes for accessibility.</p>
+    <p><strong>How a beginner can modify it.</strong> Add a question to the <code>faqs</code> array in <code>src/pages/FAQ.jsx</code>. The accordion renders it automatically. Keep the <code>aria-expanded</code> and <code>aria-controls</code> attributes for accessibility.</p>
   </section>
 
   <section class="chapter">
@@ -464,7 +460,7 @@ observer.observe(node);</code></pre>
     <h1><span>24.</span> How localStorage works in the demo</h1>
     <p><strong>What it means.</strong> localStorage is a small key-value store inside the browser. It survives a refresh but never leaves the device.</p>
     <p><strong>Why it is used.</strong> The contact form has no backend. Saving the message locally lets the page demonstrate a realistic submit-and-confirm flow without pretending an email was sent.</p>
-    <p><strong>Where it is used.</strong> <code>src/utils/helpers.js</code>, called from <code>Contact.jsx</code>. The key is <code>scan-vault-demo-messages</code>.</p>
+    <p><strong>Where it is used.</strong> The helper functions at the top of <code>src/pages/Contact.jsx</code>. The key is <code>scan-vault-demo-messages</code>.</p>
     <p><strong>How it works.</strong></p>
 <pre><code>export function readDemoMessages() {
   try {
@@ -519,7 +515,7 @@ export function saveDemoMessage(message) {
     <h1><span>26.</span> Where to go next</h1>
     <ul>
       <li>Read <code>docs/Scan-Vault-System-Workflow.html</code> for the diagrams.</li>
-      <li>Open <code>src/data/</code> first when you want to change content; most lists are data-driven.</li>
+      <li>Open the relevant page in <code>src/pages/</code> first when you want to change content; its arrays and copy sit together.</li>
       <li>Open <code>src/styles/global.css</code> first when you want to change the look.</li>
       <li>Run <code>node scripts/smoke-test.mjs</code> after any structural change.</li>
     </ul>

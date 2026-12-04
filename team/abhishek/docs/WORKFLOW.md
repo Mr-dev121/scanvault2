@@ -8,7 +8,6 @@ src/pages/MobileAppFeatures.jsx
 src/pages/UserModule.jsx
 src/pages/ManagerModule.jsx
 src/pages/FAQ.jsx
-src/data/faq.js
 ```
 
 ## 2. Daily loop
@@ -27,9 +26,25 @@ src/data/faq.js
 4. Manager Module — quota, review queue and activity.
 5. FAQ — answers the questions the other pages raise.
 
+## 3a. Editing the About page objectives
+
+The About page keeps all of its content inside `src/pages/About.jsx` (no separate
+`aboutMessage.jsx` file). The three numbers a visitor reads first are the
+`objectives` array near the top of the file. Each item is one message:
+
+```jsx
+{
+  title: "Make your documents digital",
+  text: "One short paragraph explaining the message.",
+}
+```
+
+Add or edit an object in that array and the numbered cards (01, 02, 03) update
+automatically. Keep each headline short and make it the clear point of the card.
+
 ## 4. Adding FAQ content
 
-1. Append an object to `src/data/faq.js`.
+1. Append an object to the `faqs` array in `src/pages/FAQ.jsx`.
 2. Keep the answer under ~70 words.
 3. Do not claim app-store availability or email delivery.
 4. Check that the accordion still animates and that “Expand all” includes the new item.
@@ -51,4 +66,4 @@ src/data/faq.js
 
 ## 7. Hand-off
 
-Shared components (`PhoneMockup`, `DashboardMockup`, `PageHero`) are used by other pages. If I change their API, tell the team before committing.
+Shared components (`PageHero`, `SectionTitle`, `CTA`, `Reveal`, `Button`) are used by other pages. If I change their API, tell the team before committing. Page screenshots use the shared `phone-shot` and `shot` styles.

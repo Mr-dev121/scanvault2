@@ -60,8 +60,8 @@
       <tbody>
         <tr><td>Dynamically rendered interface</td><td>JavaScript changes the DOM after the page loads, using state and events</td><td><strong>Yes</strong> — React state and handlers</td></tr>
         <tr><td>Single-page application routing</td><td>The URL changes and a new view renders without a full page reload</td><td><strong>Yes</strong> — React Router</td></tr>
-        <tr><td>Derived data</td><td>Counts, filters and chart values are calculated from the current state</td><td><strong>Yes</strong> — <code>useMemo</code> and plain arithmetic</td></tr>
-        <tr><td>Data-driven from an API</td><td>A server or database supplies records at request time</td><td><strong>No</strong> — local JS data files</td></tr>
+        <tr><td>Derived data</td><td>Counts, filters and usage meters are calculated from the current state</td><td><strong>Yes</strong> — <code>useMemo</code> and plain arithmetic</td></tr>
+        <tr><td>Data-driven from an API</td><td>A server or database supplies records at request time</td><td><strong>No</strong> — local arrays inside page files</td></tr>
         <tr><td>Authentication and write operations</td><td>Accounts, sessions, permissions and saved records</td><td><strong>No</strong> — demonstration only</td></tr>
         <tr><td>Real-time updates</td><td>WebSockets or polling push changes from other users</td><td><strong>No</strong></td></tr>
       </tbody>
@@ -86,7 +86,7 @@
       </div>
       <div class="card">
         <h3>4 · Derived UI</h3>
-        <p>Filtered feature counts, gallery result sets, manager table rows and the usage donut are calculated from current state. There is no second copy of the data to keep in sync.</p>
+        <p>Filtered feature counts, gallery result sets, manager table rows and the usage meters are calculated from current state. There is no second copy of the data to keep in sync.</p>
       </div>
       <div class="card">
         <h3>5 · Persistence across reloads</h3>
@@ -101,8 +101,8 @@
         <p>The same markup becomes a desktop navigation, a hover mega-menu, an accordion mobile menu with submenus and a single-column layout. The experience is dynamic in shape, not only in content.</p>
       </div>
       <div class="card">
-        <h3>8 · Keyboard and shortcut support</h3>
-        <p><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> opens a searchable command palette, <kbd>Esc</kbd> closes overlays, and arrow keys move through the gallery and palette results.</p>
+        <h3>8 · Keyboard support</h3>
+        <p><kbd>Esc</kbd> closes the mobile menu and gallery lightbox, while arrow keys move through gallery images. Focus styles and <code>aria-expanded</code> values keep navigation usable without a mouse.</p>
       </div>
     </div>
   </section>
@@ -115,9 +115,7 @@
       <tbody>
         <tr><td><strong>Header mega-menus</strong></td><td>Hover or keyboard-focus “Features” or “Modules”</td><td>A panel opens with three feature areas or four module destinations. The chevron rotates, the current page is highlighted, and the panel stays open while hovered or focused. The top-level link still opens the overview page.</td><td><code>Header.jsx</code>, <code>components.css</code></td></tr>
         <tr><td><strong>Mobile navigation</strong></td><td>Tap the menu button, then open a section</td><td>An accordion panel shows Home, Features, Modules, Gallery and Project. Features, Modules and Project expand into animated submenus, the current section opens automatically, the active page is highlighted and background scrolling is locked.</td><td><code>Header.jsx</code></td></tr>
-        <tr><td><strong>Command palette</strong></td><td><kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, or the Search button</td><td>Search across 24 destinations: 12 pages, 3 modules and 9 feature areas. Results filter as you type; <kbd>↑</kbd>/<kbd>↓</kbd> move, <kbd>Enter</kbd> opens, <kbd>Esc</kbd> closes.</td><td><code>CommandPalette.jsx</code>, <code>App.jsx</code></td></tr>
         <tr><td><strong>Feature filter</strong></td><td>Select a theme chip on /features</td><td>The capability grid filters by theme, each chip shows its count, and a live “Showing X of 9” label updates. No reload.</td><td><code>Features.jsx</code></td></tr>
-        <tr><td><strong>Home portal demo</strong></td><td>Change role, drag capacity, type in manager search, try to create a user</td><td>KPIs, usage donut and manager rows recompute; the create form blocks and explains when capacity is exhausted.</td><td><code>PortalDemo.jsx</code></td></tr>
         <tr><td><strong>Gallery</strong></td><td>Choose a category, open a card, use arrow keys</td><td>The visible card set changes; the lightbox opens, navigates and closes with <kbd>Esc</kbd>. Scroll is locked behind it.</td><td><code>Gallery.jsx</code></td></tr>
         <tr><td><strong>FAQ accordion</strong></td><td>Click a question or “Expand all”</td><td>Panels open and close with matching <code>aria-expanded</code> and hidden regions.</td><td><code>FAQ.jsx</code></td></tr>
         <tr><td><strong>Contact form</strong></td><td>Type, submit, revisit the page</td><td>Field-level validation, success feedback, and a demo message saved to <code>localStorage</code>. Nothing is emailed.</td><td><code>Contact.jsx</code></td></tr>
@@ -125,44 +123,40 @@
         <tr><td><strong>Capacity simulator</strong></td><td>Move the limit slider</td><td>The created-versus-limit state changes, and the guardrail message switches between allowed and blocked.</td><td><code>AdminDashboardFeatures.jsx</code></td></tr>
         <tr><td><strong>Animated statistics</strong></td><td>Scroll the home page</td><td>Numbers count from zero to their target once, respecting reduced-motion settings.</td><td><code>StatCounter.jsx</code></td></tr>
         <tr><td><strong>Scroll reveals</strong></td><td>Scroll any page</td><td>Sections fade and rise into place once, using an IntersectionObserver rather than a scroll listener.</td><td><code>Reveal.jsx</code></td></tr>
-        <tr><td><strong>Phone preview</strong></td><td>None — illustrative</td><td>The page selects a screen; the status bar, app bar and tab bar render that screen’s state. The phone is not a working app.</td><td><code>PhoneMockup.jsx</code></td></tr>
       </tbody>
     </table>
-    <p class="note">The mobile mockup is deliberately listed as non-interactive. Showing a battery percentage and an active tab is a visual detail, not an app feature.</p>
+    <p class="note">Static screenshots are not interactions. They are real captures from the Flutter app and the Filament portal, used as evidence rather than as working features.</p>
   </section>
 
   <section class="chapter">
     <h1><span>5.</span> How one interaction works</h1>
-    <p>Every interactive component follows the same React loop. The command palette is a representative example because it combines typing, keyboard navigation and routing.</p>
+    <p>Every interactive component follows the same React loop. The feature filter is a simple example because it combines a click, a state value and a derived list.</p>
     <div class="diagram">
-      <div class="diagram__title">Diagram 1 — from key press to new page</div>
+      <div class="diagram__title">Diagram 1 — from filter click to updated grid</div>
       <div class="flow">
-        <div class="flow-node flow-node--navy"><b>Visitor</b><span>Presses Ctrl + K or clicks Search</span></div>
+        <div class="flow-node flow-node--navy"><b>Visitor</b><span>Selects the “Security” chip</span></div>
         <div class="flow-arrow">→</div>
-        <div class="flow-node"><b>Event handler</b><span><code>setPaletteOpen(true)</code> in App</span></div>
+        <div class="flow-node"><b>Event handler</b><span><code>setActiveTag("Security")</code></span></div>
         <div class="flow-arrow">→</div>
-        <div class="flow-node"><b>React render</b><span>Overlay mounts and input receives focus</span></div>
+        <div class="flow-node"><b>React render</b><span>The page runs again with the new tag</span></div>
         <div class="flow-arrow">→</div>
-        <div class="flow-node flow-node--accent"><b>Visitor types</b><span><code>setQuery</code> filters 24 destinations</span></div>
+        <div class="flow-node flow-node--accent"><b>Derived list</b><span><code>filteredFeatures</code> keeps matching cards</span></div>
         <div class="flow-arrow">→</div>
-        <div class="flow-node"><b>Result list</b><span>State, markup and counts update in place</span></div>
-        <div class="flow-arrow">→</div>
-        <div class="flow-node flow-node--navy"><b>Enter</b><span><code>navigate(to)</code> swaps route and closes</span></div>
+        <div class="flow-node"><b>Updated grid</b><span>Cards, chip state and count change in place</span></div>
       </div>
     </div>
-    <p><strong>No server round trip occurs.</strong> The browser already holds the component code, the destination list and the CSS. The only network request in the whole loop is the initial page load (or a lazy asset, which this build does not use for routes).</p>
-<pre><code>// App.jsx — one keyboard shortcut opens the palette from any page
-useEffect(() =&gt; {
-  const onKeyDown = (event) =&gt; {
-    if ((event.ctrlKey || event.metaKey) &amp;&amp; event.key.toLowerCase() === "k") {
-      event.preventDefault();
-      setPaletteOpen((open) =&gt; !open);
-    }
-  };
-  window.addEventListener("keydown", onKeyDown);
-  return () =&gt; window.removeEventListener("keydown", onKeyDown);
-}, []);</code></pre>
-    <p>The same pattern appears in the feature filter: the click calls <code>setActiveTag</code>, a <code>useMemo</code> derives the filtered list, and React reconciles the grid. There is no manual DOM editing anywhere in the project.</p>
+    <p><strong>No server round trip occurs.</strong> The browser already holds the component code, the feature array and the CSS. The only network request in the whole loop is the initial page load.</p>
+<pre><code>// Features.jsx — a click filters the list in place
+const [activeTag, setActiveTag] = useState("All");
+const filteredFeatures =
+  activeTag === "All"
+    ? features
+    : features.filter((feature) =&gt; feature.tag === activeTag);
+
+&lt;button onClick={() =&gt; setActiveTag(tag)} aria-pressed={activeTag === tag}&gt;
+  {tag}
+&lt;/button&gt;</code></pre>
+    <p>The same pattern appears in the capacity guardrail: moving the limit slider updates one state value, and the status message is recalculated from that value. There is no manual DOM editing anywhere in the project.</p>
   </section>
 
   <section class="chapter">
@@ -171,12 +165,12 @@ useEffect(() =&gt; {
     <table>
       <thead><tr><th style="width:22%">Storage</th><th style="width:32%">Examples in this project</th><th>Lifetime and consequence</th></tr></thead>
       <tbody>
-        <tr><td>React component state</td><td>Open palette, active role, capacity slider, search text, open FAQ index, gallery lightbox index</td><td>Held in memory for the life of the component. A reload resets it to the initial value.</td></tr>
-        <tr><td>Derived values</td><td>Filtered feature list, gallery counts, manager table rows, usage percentages</td><td>Recomputed from state on render. Never stored separately, so it cannot drift out of sync.</td></tr>
+        <tr><td>React component state</td><td>Active feature tag, capacity slider, document search text, open FAQ index, gallery lightbox index</td><td>Held in memory for the life of the component. A reload resets it to the initial value.</td></tr>
+        <tr><td>Derived values</td><td>Filtered feature list, gallery counts, guardrail status, document results</td><td>Recomputed from state on render. Never stored separately, so it cannot drift out of sync.</td></tr>
         <tr><td>URL path</td><td><code>/features</code>, <code>/modules/admin</code>, <code>/gallery</code></td><td>Shareable and bookmarkable. Browser back and forward work because React Router listens to history.</td></tr>
         <tr><td>Local storage</td><td>Up to five contact-demo messages in <code>scan-vault-demo-messages</code></td><td>Survives a reload on the same browser. Device-local only; no other visitor can see it.</td></tr>
-        <tr><td>Build-time data files</td><td><code>src/data/features.js</code>, <code>modules.js</code>, <code>gallery.js</code>, <code>faq.js</code></td><td>Bundled with the JavaScript. Read-only; editing requires a rebuild, not an admin screen.</td></tr>
-        <tr><td>Static assets</td><td>Screenshots, SVGs, fonts</td><td>Served as files from Netlify. Never written by the website.</td></tr>
+        <tr><td>Page-owned content</td><td>Content arrays inside <code>Home.jsx</code>, <code>Features.jsx</code>, <code>Gallery.jsx</code>, <code>FAQ.jsx</code> and the other pages</td><td>Bundled with the JavaScript. Read-only; editing requires a rebuild, not an admin screen.</td></tr>
+        <tr><td>Static assets</td><td>Screenshots, logo files, fonts</td><td>Served as files from Netlify. Never written by the website.</td></tr>
       </tbody>
     </table>
     <div class="callout">
@@ -191,8 +185,8 @@ useEffect(() =&gt; {
       <thead><tr><th style="width:34%">A visitor might expect…</th><th>What actually happens here</th></tr></thead>
       <tbody>
         <tr><td>A real login or account creation</td><td>There is no authentication. Module pages describe the product; no session or cookie is created.</td></tr>
-        <tr><td>Documents uploading to a vault</td><td>No file input sends data anywhere. Phone and dashboard screens are labelled previews.</td></tr>
-        <tr><td>Live numbers from the production portal</td><td>Metrics come from the product brief. The demo tables and donut use hard-coded sample data.</td></tr>
+        <tr><td>Documents uploading to a vault</td><td>No file input sends data anywhere. Screenshots are real captures, while the interactive demos use sample data.</td></tr>
+        <tr><td>Live numbers from the production portal</td><td>Metrics come from the product brief. The demo tables and usage meters use hard-coded sample data.</td></tr>
         <tr><td>Messages delivered to the ScanVault team</td><td>The form validates, then saves demo messages locally. No email service is connected.</td></tr>
         <tr><td>Scanning, OCR or PDF conversion</td><td>Not implemented on the website. The real capability belongs to the Flutter app.</td></tr>
         <tr><td>Changes visible to other visitors</td><td>All state is per-browser. Two visitors never share session data.</td></tr>
@@ -208,7 +202,7 @@ useEffect(() =&gt; {
     <table>
       <thead><tr><th style="width:24%">Layer</th><th>Job</th><th style="width:32%">Would replace</th></tr></thead>
       <tbody>
-        <tr><td>Database</td><td>Store companies, users, folders, documents and audit rows</td><td>The hard-coded arrays in <code>src/data</code> and inside components</td></tr>
+        <tr><td>Database</td><td>Store companies, users, folders, documents and audit rows</td><td>The hard-coded arrays inside the page files</td></tr>
         <tr><td>API</td><td>Validate requests, enforce company scope and return JSON</td><td>Direct imports of sample objects</td></tr>
         <tr><td>Authentication</td><td>Identify the visitor and attach a role and tenant</td><td>None today; all pages are public</td></tr>
         <tr><td>File storage</td><td>Accept, store and serve uploaded images and PDFs</td><td>Static screenshots under <code>public/assets</code></td></tr>
@@ -219,27 +213,27 @@ useEffect(() =&gt; {
     <div class="callout callout--warn">
       <strong>Deployment constraint.</strong> The site is a static Vite build on Netlify. Adding a database or PHP API would need separate hosting, because Netlify cannot run the Laravel portal. The current split — showcase on Netlify, product on Laravel hosting — is intentional.
     </div>
-    <p>The React components are already shaped for this migration: they read lists from props or data modules, and state changes go through a small number of handlers. Replacing a data import with a fetch call would be a local change, not a rewrite of the interface.</p>
+    <p>The React components are already shaped for this migration: they read lists from page-owned arrays and state changes go through a small number of handlers. Replacing an array with a fetch call would be a local change, not a rewrite of the interface.</p>
   </section>
 
   <section class="chapter">
     <h1><span>9.</span> Demo script and verification</h1>
     <h2>9.1 A five-step demonstration for an evaluator</h2>
     <ol>
-      <li><strong>Hover or focus “Features”</strong> in the desktop header. Point out the three feature destinations and the overview footer link; then hover “Modules” for the four role destinations.</li>
-      <li><strong>Press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd></strong> and type “capacity”. Show that the palette finds the admin dashboard and module pages without a reload, then press <kbd>Enter</kbd>.</li>
+      <li><strong>Hover or focus “Features”</strong> in the desktop header. Point out the three feature destinations, then click the “Features” label and confirm it opens the overview page.</li>
       <li><strong>Open /features</strong> and select the “Security” chip. The grid and the “Showing X of 9” label update immediately; select “All” to restore it.</li>
-      <li><strong>Scroll to the home portal demo</strong> and move a manager’s capacity to zero. The create-user guardrail changes from allowed to blocked, driven only by React state.</li>
-      <li><strong>Resize to mobile width</strong> and open the menu. Expand Features and Modules to show the animated submenus and active-page styling, then use the search entry to open the same command palette.</li>
+      <li><strong>Open /features/admin-dashboard</strong> and move the capacity slider to zero. The guardrail message changes from allowed to blocked, driven only by React state.</li>
+      <li><strong>Resize to mobile width</strong> and open the menu. Expand Features and Modules to show the animated submenus and active-page styling.</li>
+    </ol>
     </ol>
 
     <h2>9.2 What was checked for this version</h2>
     <table>
       <tbody>
-        <tr><th style="width:34%">Check</th><td>Production build with <code>npm run build</code> — completes with 80 modules transformed.</td></tr>
+        <tr><th style="width:34%">Check</th><td>Production build with <code>npm run build</code> — completes with 68 modules transformed.</td></tr>
         <tr><th>Route smoke test</th><td><code>node scripts/smoke-test.mjs</code> loads all 12 routes plus the 404 at mobile, tablet and desktop widths, checking console errors, broken images and horizontal overflow.</td></tr>
-        <tr><th>Keyboard paths</th><td><kbd>Esc</kbd> closes the palette, mobile menu and lightbox; arrow keys move through palette results and gallery images.</td></tr>
-        <tr><th>Reduced motion</th><td>Reveals, floating phones, counters and palette animation are suppressed through <code>prefers-reduced-motion</code>.</td></tr>
+        <tr><th>Keyboard paths</th><td><kbd>Esc</kbd> closes the mobile menu and lightbox; arrow keys move through gallery images.</td></tr>
+        <tr><th>Reduced motion</th><td>Reveals, floating visuals and counters are suppressed through <code>prefers-reduced-motion</code>.</td></tr>
         <tr><th>Claim check</th><td>No live database, authentication, scanning, upload or email is implied anywhere in the interface or documentation.</td></tr>
       </tbody>
     </table>

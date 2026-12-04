@@ -58,7 +58,7 @@ No request leaves the browser.
 
 ## 7. Website route navigation
 
-Home → Features → Mobile App / Admin Dashboard; Home → Modules → User / Manager / Admin; header and footer expose About, Gallery, FAQ and Contact on every page. The Features and Modules header links also open hover/focus mega-menus, the mobile menu organises all destinations into expandable sections, and Ctrl/Cmd+K opens a searchable command palette. Unknown paths render the 404 page.
+Home → Features → Mobile App / Admin Dashboard; Home → Modules → User / Manager / Admin; header and footer expose About, Gallery, FAQ and Contact on every page. The Features and Modules header links open hover/focus mega-menus, while clicking the parent label opens the section overview page. The mobile menu organises all destinations into expandable sections. Unknown paths render the 404 page.
 
 ## 8. Deployment
 
@@ -69,8 +69,8 @@ Verify after deployment: home, a deep module route, a direct refresh on `/galler
 ## 9. Change workflow
 
 1. Update the relevant page in `src/pages/` or shared component in `src/components/`.
-2. Keep shared content in `src/data/` and shared styling in `src/styles/`.
-3. Run `npm run dev` and walk the full route list, including the home-page portal demo, the feature filter and the Ctrl/Cmd+K palette.
+2. Keep page content inside its page file, shared components in `src/components/` and shared styling in `src/styles/`.
+3. Run `npm run dev` and walk the full route list, including the feature filter, the admin capacity guardrail and the gallery lightbox.
 4. Run `node scripts/smoke-test.mjs` and `npm run build`.
 5. Run `npm run docs:build` and `npm run presentation:build` if documentation changed.
 6. Deploy through Netlify.

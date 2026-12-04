@@ -46,5 +46,5 @@ Both scripts use the locally installed Google Chrome through `puppeteer-core`. P
 - Keep section numbering in sync with the table of contents.
 - If you change a route or component name, update `Scan-Vault-Master-Documentation.html` and the beginner manual examples.
 - If you add or remove an interaction, update the inventory in `Dynamic-Website.html` in the same change.
-- Never describe the contact form, dashboards or previews as live functionality.
+- Never describe the contact form, dashboards or interactive demos as live functionality.
 - Placeholders for institution, supervisor and submission date must stay editable until that information is provided.

@@ -1,10 +1,10 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
 import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
-import DashboardMockup from "../components/DashboardMockup.jsx";
 
 const documents = [
   {
@@ -154,15 +154,18 @@ export default function UserModule() {
               </div>
             </Reveal>
 
-            <Reveal variant="right" delay={100}>
-              <div className="mockup-frame">
-                <div className="mockup-frame__label">
-                  <i className="bi bi-display" aria-hidden="true" /> Concept preview · user dashboard
+            <Reveal variant="right" delay={100} className="split-visual">
+              <div className="mockup-frame" style={{ display: "flex", justifyContent: "center" }}>
+                <div className="phone-shot">
+                  <img
+                    src="/assets/images/mobile-app/mobile-folder-list.jpeg"
+                    alt="ScanVault mobile app showing nested document folders"
+                  />
                 </div>
-                <DashboardMockup variant="user" size="lg" />
               </div>
-              <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                Illustrative layout with sample data, not a product screenshot.
+              <p className="text-muted-vault center" style={{ fontSize: "0.76rem", margin: "16px 0 0" }}>
+                Real app screenshot · folder navigator. More screens are in the{" "}
+                <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>
           </div>

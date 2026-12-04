@@ -2,26 +2,27 @@
 
 ## Assigned modules
 
-1. About page (background, problem, solution, objectives, scope, technology, team, references)
-2. Mobile App Features page (six screen previews, feature explanations, workflow)
-3. User Module page (dashboard preview, interactive document explorer, categories, settings)
-4. Manager Module page (dashboard preview, capacity guardrail, review queue, activity)
+1. About page (background, problem, solution, three numbered objective messages, scope, technology, references)
+2. Mobile App Features page (real screen captures, feature explanations, workflow)
+3. User Module page (real app screenshot, interactive document explorer, categories, settings)
+4. Manager Module page (real portal screenshot, capacity guardrail, review queue, activity)
 5. FAQ page (animated accessible accordion)
 
 ## Source files
 
 | File | Role |
 | --- | --- |
-| `src/pages/About.jsx` | Project story and references |
+| `src/pages/About.jsx` | Project story and references. All page content (including the three objective messages) lives in this one file; there is no separate message file. |
 | `src/pages/MobileAppFeatures.jsx` | Mobile app screen walkthrough |
 | `src/pages/UserModule.jsx` | User workspace and sample document explorer |
 | `src/pages/ManagerModule.jsx` | Manager workspace and team capacity |
-| `src/pages/FAQ.jsx` | Accordion and honest demo answers |
-| `src/data/faq.js` | FAQ questions and answers |
+| `src/pages/FAQ.jsx` | Accordion, questions and answers |
 
 ## Shared components used
 
-`PageHero`, `SectionTitle`, `FeatureCard`, `DashboardMockup`, `PhoneMockup`, `Reveal`, `Button`, `CTA`.
+`PageHero`, `SectionTitle`, `Reveal`, `Button`, `CTA`.
+
+Each page keeps its own copy and sample data, so there is no separate data file to edit.
 
 ## How to run
 

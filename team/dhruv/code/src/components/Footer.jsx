@@ -15,13 +15,6 @@ const moduleLinks = [
   { to: "/features/admin-dashboard", label: "Admin Dashboard" },
 ];
 
-const projectLinks = [
-  { to: "/about", label: "About the project" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/contact", label: "Contact the team" },
-  { to: "/features/mobile-app", label: "Mobile application" },
-];
-
 export default function Footer() {
   const [showTop, setShowTop] = useState(false);
 
@@ -36,11 +29,16 @@ export default function Footer() {
     <>
       <footer className="site-footer">
         <div className="container-vault">
-          <div className="footer-grid">
-            <div className="footer-brand">
+          {/* Bootstrap grid: the footer is the main place we use Bootstrap's row/col layout. */}
+          <div className="row g-4 pb-5">
+            <div className="col-12 col-lg-4 footer-brand">
               <Link to="/" className="brand" aria-label="ScanVault home">
                 <span className="brand__mark">
-                  <i className="bi bi-archive" aria-hidden="true" style={{ color: "#67e8f9", fontSize: "1.1rem" }} />
+                  <i
+                    className="bi bi-archive"
+                    aria-hidden="true"
+                    style={{ color: "#67e8f9", fontSize: "1.1rem" }}
+                  />
                 </span>
                 <span className="brand__text">
                   <span className="brand__name">ScanVault</span>
@@ -48,22 +46,22 @@ export default function Footer() {
                 </span>
               </Link>
               <p>
-                A document scanning and management ecosystem: a Flutter mobile capture app plus
-                role-based User, Manager and Admin workspaces built on Laravel Filament.
+                Scan documents with the mobile app, organise them in clear folders, and let
+                managers and admins review everything from one secure workspace.
               </p>
               <div className="chip-row" style={{ marginBottom: "20px" }}>
                 <span className="chip">
                   <i className="bi bi-phone" aria-hidden="true" /> Flutter app
                 </span>
                 <span className="chip">
-                  <i className="bi bi-columns-gap" aria-hidden="true" /> Filament portal
+                  <i className="bi bi-columns-gap" aria-hidden="true" /> Web dashboard
                 </span>
               </div>
             </div>
 
-            <div className="footer-col">
+            <div className="col-6 col-lg-2 footer-col">
               <h4>Platform</h4>
-              <ul>
+              <ul className="list-unstyled mb-0">
                 {platformLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to}>{link.label}</Link>
@@ -72,9 +70,9 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="footer-col">
+            <div className="col-6 col-lg-3 footer-col">
               <h4>Modules</h4>
-              <ul>
+              <ul className="list-unstyled mb-0">
                 {moduleLinks.map((link) => (
                   <li key={link.to}>
                     <Link to={link.to}>{link.label}</Link>
@@ -83,25 +81,32 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="footer-col">
-              <h4>Project</h4>
-              <ul>
-                {projectLinks.map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to}>{link.label}</Link>
-                  </li>
-                ))}
+            <div className="col-12 col-lg-3 footer-col">
+              <h4>Contact</h4>
+              <ul className="list-unstyled mb-0">
+                <li>
+                  <a href="mailto:info@Techstrota.com">
+                    <i className="bi bi-envelope" aria-hidden="true" /> info@Techstrota.com
+                  </a>
+                </li>
+                <li>
+                  <Link to="/contact">
+                    <i className="bi bi-chat-dots" aria-hidden="true" /> Send a message
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/faq">
+                    <i className="bi bi-question-circle" aria-hidden="true" /> Read the FAQ
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>
 
-          <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} ScanVault by Techstrota. All rights reserved.</p>
+          <div className="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <p className="mb-0">© {new Date().getFullYear()} ScanVault by Techstrota. All rights reserved.</p>
             <div className="footer-bottom__links">
-              <a href="https://techstrota.cloud" target="_blank" rel="noopener noreferrer">
-                Production portal <i className="bi bi-box-arrow-up-right" aria-hidden="true" />
-              </a>
-              <Link to="/contact">Project enquiry</Link>
+              <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
               <span>Demo website — not a live commercial service</span>
             </div>
           </div>

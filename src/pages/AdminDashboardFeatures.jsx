@@ -5,13 +5,12 @@ import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
-import DashboardMockup from "../components/DashboardMockup.jsx";
 
 const dashboardSections = [
   {
-    icon: "bi-pie-chart",
-    title: "Usage vs remaining",
-    text: "A donut chart compares consumed capacity with what is left, so the state of a workspace is visible before any table is read.",
+    icon: "bi-speedometer2",
+    title: "Used versus remaining capacity",
+    text: "A clear summary compares consumed capacity with what is left, so the state of a workspace is visible before any table is read.",
   },
   {
     icon: "bi-table",
@@ -65,7 +64,7 @@ export default function AdminDashboardFeatures() {
       <PageHero
         eyebrow="Admin dashboard"
         title="A control centre that tells you where capacity went"
-        text="The Filament dashboard is the first screen an admin sees after login: usage chart, manager table and direct actions for creating accounts."
+        text="The Filament dashboard is the first screen an admin sees after login: usage totals, the manager table and direct actions for creating accounts."
         breadcrumb={[
           { label: "Features", to: "/features" },
           { label: "Admin Dashboard" },
@@ -79,7 +78,7 @@ export default function AdminDashboardFeatures() {
             <Reveal>
               <SectionTitle
                 eyebrow="Dashboard overview"
-                title="Six numbers, one chart, no guesswork"
+                title="A clear summary, no guesswork"
                 text="The dashboard answers three questions immediately: how many people are in the workspace, how much storage they use, and whether any manager has run out of allowance."
               />
               <ul className="check-list">
@@ -100,14 +99,20 @@ export default function AdminDashboardFeatures() {
             </Reveal>
 
             <Reveal variant="right" delay={90}>
-              <div className="mockup-frame">
-                <div className="mockup-frame__label">
-                  <i className="bi bi-display" aria-hidden="true" /> Concept preview · admin dashboard
-                </div>
-                <DashboardMockup variant="admin" size="lg" />
-              </div>
+              <figure className="shot shot--dark">
+                <img
+                  src="/assets/images/admin-module/admin-manager-list.jpeg"
+                  alt="Real ScanVault portal screenshot of the manager list and assigned user limits"
+                />
+                <figcaption>
+                  <span>Real portal screenshot · manager list and limits</span>
+                  <span className="badge-soft badge-soft--real">
+                    <i className="bi bi-camera" aria-hidden="true" /> Screenshot
+                  </span>
+                </figcaption>
+              </figure>
               <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                Illustrative layout. Real captures of the same screens are in the{" "}
+                Real capture from the Filament portal. More screens are in the{" "}
                 <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>
@@ -316,18 +321,13 @@ export default function AdminDashboardFeatures() {
 
                 <h3 style={{ fontSize: "0.95rem", marginTop: "26px" }}>System status</h3>
                 {[
-                  { label: "Document storage", value: 68 },
-                  { label: "Monthly upload quota", value: 42 },
-                  { label: "Backup coverage", value: 91 },
+                  { label: "Document storage", value: "68% used" },
+                  { label: "Monthly upload quota", value: "42% used" },
+                  { label: "Backup coverage", value: "91% covered" },
                 ].map((item) => (
-                  <div key={item.label} style={{ marginBottom: "12px" }}>
-                    <div className="d-flex justify-content-between" style={{ fontSize: "0.78rem", marginBottom: "5px" }}>
-                      <span>{item.label}</span>
-                      <strong>{item.value}%</strong>
-                    </div>
-                    <div className="meter">
-                      <span className="meter__fill" style={{ width: `${item.value}%` }} />
-                    </div>
+                  <div className="settings-row" key={item.label}>
+                    <span>{item.label}</span>
+                    <strong>{item.value}</strong>
                   </div>
                 ))}
               </div>

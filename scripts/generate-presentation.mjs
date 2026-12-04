@@ -6,8 +6,6 @@ import PptxGenJS from "pptxgenjs";
 
 const root = process.cwd();
 const outDir = path.join(root, "docs", "presentation");
-const assetDir = path.join(outDir, "presentation-assets");
-fs.mkdirSync(assetDir, { recursive: true });
 
 const chromeCandidates = [
   process.env.CHROME_PATH,
@@ -34,7 +32,9 @@ const MUTED = "8A93A5";
 const assets = {
   mobileFolders: "public/assets/images/mobile-app/mobile-folder-list.jpeg",
   mobileAccount: "public/assets/images/mobile-app/mobile-account-menu.jpeg",
+  mobileUpload: "public/assets/images/mobile-app/mobile-upload-confirmation.jpeg",
   adminDash: "public/assets/images/admin-module/admin-dashboard-usage.jpeg",
+  managerList: "public/assets/images/admin-module/admin-manager-list.jpeg",
   limit: "public/assets/images/admin-module/admin-creation-limit-reached.jpeg",
 };
 
@@ -52,15 +52,15 @@ const slides = [
   {
     kind: "table",
     kicker: "Showcase structure",
-    title: "Pages, components and one shared theme",
+    title: "Pages, shared components and one theme",
     rows: [
       ["Area", "Location", "Contents"],
-      ["Pages", "src/pages/", "Home, features, modules, app, gallery, FAQ, contact"],
-      ["Components", "src/components/", "Header, footer, cards, mockups, PortalDemo"],
-      ["Data & theme", "src/data + src/styles", "Features, modules, gallery, FAQ and the amber portal theme"],
+      ["Pages + content", "src/pages/", "One page per route, each with its own copy and sample data"],
+      ["Components", "src/components/", "Header, footer, buttons, page framing and motion"],
+      ["Theme", "src/styles/", "One dark ScanVault identity defined by shared tokens"],
     ],
     notes:
-      "The website is organised into pages, shared components and content data. Every route has one page file. The header, footer, cards, mockups and the interactive portal demo exist once in the components folder. Content lists live in data files, and the near-black and amber ScanVault identity is defined by shared design tokens.",
+      "The website is organised into pages and shared components. Every route has one page file that owns its copy, cards and sample data, so a beginner can change one page without hunting through other folders. Only reusable pieces live in the components folder. The near-black and amber ScanVault identity is defined once in the shared styles.",
   },
   {
     kind: "content",
@@ -113,18 +113,15 @@ const slides = [
     title: "What the project set out to achieve",
     columns: [
       [
-        "One consistent mobile workflow for document capture.",
-        "Store every capture inside a company folder hierarchy.",
-        "Separate capture, review and governance by role.",
+        "Make your documents digital — capture paper with a phone and keep it in one place.",
+        "Organise everything in folders — every scan lands in a company, manager and user folder.",
       ],
       [
-        "Guarantee company-level tenant isolation.",
-        "Enforce capacity with manager quotas.",
-        "Document the system so a beginner can explain it.",
+        "Keep each company private — role-based access and tenant isolation protect every file.",
       ],
     ],
     notes:
-      "Six objectives guided the work. The first three are product objectives: capture, structure and role separation. The last three are engineering and academic objectives: isolation, capacity control and documentation. The documentation objective is why we also delivered a beginner manual and a full workflow document, not just a website.",
+      "Three clear messages guided the work: capture, organise and protect. On the About page each one is shown as a numbered card (01, 02, 03) with a short headline so a visitor reads the message at a glance: make your documents digital, organise everything in folders, keep each company private.",
   },
   {
     kind: "twoColumn",
@@ -188,10 +185,10 @@ const slides = [
       "Cannot open another manager's panel or raise its own quota.",
       "Reports roll upward to the admin dashboard.",
     ],
-    image: "docs/presentation/presentation-assets/manager-dashboard.png",
-    caption: "Concept preview · manager team overview",
+    image: assets.managerList,
+    caption: "Real portal screenshot · manager list",
     notes:
-      "The manager is the middle layer, and the quota is the important detail. The manager can create users, but only while the admin's allowance remains. In the website demonstration the create button is deliberately disabled at full capacity. The dashboard image is a labelled concept preview, not a screenshot — we keep that distinction everywhere.",
+      "The manager is the middle layer, and the quota is the important detail. The manager can create users, but only while the admin's allowance remains. In the website demonstration the create button is deliberately disabled at full capacity. The image is a real portal capture of the manager list where those limits are assigned.",
   },
   {
     kind: "content",
@@ -250,7 +247,7 @@ const slides = [
     title: "What the website demonstrates",
     rows: [
       ["Screen", "What it shows", "Interaction"],
-      ["Home portal demo", "Role switching and capacity", "Live donut and searchable table"],
+      ["Home portal demo", "Role switching and capacity", "Live usage meters and searchable table"],
       ["Module pages", "Role responsibilities", "Document filter and guardrail"],
       ["Gallery / FAQ / Contact", "Evidence and answers", "Lightbox, accordion, validation"],
     ],
@@ -268,10 +265,10 @@ const slides = [
       "/features/admin-dashboard — interactive capacity guardrail.",
       "/gallery, /faq, /contact, /about — evidence, answers and context.",
     ],
-    image: "docs/presentation/presentation-assets/user-dashboard.png",
-    caption: "Concept preview · user dashboard",
+    image: assets.mobileUpload,
+    caption: "Real mobile screenshot · upload confirmation",
     notes:
-      "The website is the presentation layer, and it is a real multi-page React application. Every route works on direct refresh through the Netlify redirect. The gallery separates real screenshots from labelled concept previews. The contact form validates input and stores a demo message locally, and it tells the visitor plainly that nothing was emailed.",
+      "The website is the presentation layer, and it is a real multi-page React application. Every route works on direct refresh through the Netlify redirect. The gallery contains only real captures from the app and portal. The contact form validates input and stores a demo message locally, and it tells the visitor plainly that nothing was emailed.",
   },
   {
     kind: "closing",
@@ -279,37 +276,23 @@ const slides = [
     title: "A structured vault, honestly presented",
     bullets: [
       "Delivered: Flutter capture app, Filament role portals, capacity guardrails.",
-      "Delivered: responsive React showcase, documentation, theme, documentation and this deck.",
-      "Verified: production build, all routes, no console errors, no overflow.",
-      "Next: OCR and content search, store release, serverless contact delivery.",
-      "Next: replace concept previews with real user and manager captures.",
+      "Delivered: responsive React showcase, shared theme, documentation and this deck.",
+      "Verified: production build, all routes, no console errors and no overflow.",
+      "Next: OCR and content search, an internal app release and a real contact endpoint.",
+      "Next: add more real captures as the product grows.",
     ],
     notes:
-      "To conclude: ScanVault gives scattered document capture a structure, a role model and an enforceable capacity limit. We delivered the product story as a complete website, with real screenshots where we had them and clearly labelled previews where we did not. Future work is OCR, an app release, a real contact endpoint and two more real dashboard captures. Thank you — we are happy to take questions.",
+      "To conclude: ScanVault gives scattered document capture a structure, a role model and an enforceable capacity limit. We delivered the product story as a complete website using real app and portal screenshots, plus the written documentation and this deck. Future work is OCR, an internal app release and a real contact endpoint. Thank you — we are happy to take questions.",
   },
 ];
 
-/* ------------------------------------------- rasterised concept images ---- */
+/* --------------------------------------------------------------- BROWSER ---- */
 
 const browser = await puppeteer.launch({
   executablePath,
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage", "--allow-file-access-from-files"],
 });
-
-async function rasterise(relativeSvg, outputName) {
-  const source = path.join(root, relativeSvg);
-  const target = path.join(assetDir, outputName);
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 750, deviceScaleFactor: 1 });
-  await page.goto(pathToFileURL(source).href, { waitUntil: "networkidle0" });
-  await page.screenshot({ path: target, type: "png" });
-  await page.close();
-  console.log(`Rasterised ${relativeSvg} -> ${path.relative(root, target)}`);
-}
-
-await rasterise("public/assets/images/manager-module/manager-dashboard-concept.svg", "manager-dashboard.png");
-await rasterise("public/assets/images/user-module/user-dashboard-concept.svg", "user-dashboard.png");
 
 /* ---------------------------------------------------------------- PPTX ---- */
 

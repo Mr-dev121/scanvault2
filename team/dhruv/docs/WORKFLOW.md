@@ -8,8 +8,6 @@ src/pages/Gallery.jsx
 src/pages/AdminDashboardFeatures.jsx
 src/pages/AdminModule.jsx
 src/components/Footer.jsx
-src/data/gallery.js
-src/utils/helpers.js
 ```
 
 ## 2. Daily loop
@@ -25,8 +23,8 @@ src/utils/helpers.js
 1. Capture or export the image.
 2. Rename it descriptively — `admin-manager-list.jpeg`, not `Screenshot (21).png`.
 3. Place it in the correct `public/assets/images/<area>/` folder.
-4. Update `src/data/gallery.js` and any page `src`/`alt` together.
-5. Never label a mockup as a screenshot.
+4. Update the `galleryItems` array in `src/pages/Gallery.jsx` and any page `src`/`alt` together.
+5. Use real captures only; never label a generated image as a screenshot.
 
 ## 4. Contact form rules
 
@@ -48,7 +46,7 @@ src/utils/helpers.js
 - Form shows four errors on an empty submit, and a success note with honest wording on valid input.
 - Demo inbox survives a refresh and clears correctly.
 - Lightbox is keyboard operable and closes on backdrop click.
-- Footer links all resolve; back-to-top appears after scrolling.
+- Footer links all resolve, the email is `info@Techstrota.com`, and back-to-top appears after scrolling.
 - `node scripts/smoke-test.mjs` and `npm run build` pass.
 
 ## 7. Hand-off

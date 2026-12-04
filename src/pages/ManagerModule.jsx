@@ -4,7 +4,6 @@ import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
-import DashboardMockup from "../components/DashboardMockup.jsx";
 
 const responsibilities = [
   "Sign in to the portal with manager credentials issued by the company admin.",
@@ -78,20 +77,26 @@ export default function ManagerModule() {
                   <i className="bi bi-speedometer2" aria-hidden="true" /> Assigned quota
                 </span>
                 <span className="chip chip--cyan">
-                  <i className="bi bi-bar-chart" aria-hidden="true" /> Scoped reports
+                  <i className="bi bi-clipboard2-data" aria-hidden="true" /> Scoped reports
                 </span>
               </div>
             </Reveal>
 
             <Reveal variant="right" delay={100}>
-              <div className="mockup-frame">
-                <div className="mockup-frame__label">
-                  <i className="bi bi-display" aria-hidden="true" /> Concept preview · manager dashboard
-                </div>
-                <DashboardMockup variant="manager" size="lg" />
-              </div>
+              <figure className="shot shot--dark">
+                <img
+                  src="/assets/images/admin-module/admin-manager-list.jpeg"
+                  alt="Real ScanVault portal screenshot of the manager list where user limits are assigned"
+                />
+                <figcaption>
+                  <span>Real portal screenshot · manager list and assigned limits</span>
+                  <span className="badge-soft badge-soft--real">
+                    <i className="bi bi-camera" aria-hidden="true" /> Screenshot
+                  </span>
+                </figcaption>
+              </figure>
               <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                Illustrative layout with sample data. Real portal captures are in the{" "}
+                The admin sets each manager's limit here. More portal captures are in the{" "}
                 <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>

@@ -19,9 +19,9 @@ Keep it to 30 seconds. Do not explain the architecture yet.
 
 ## Slide 2 — Showcase structure
 
-> The website is organised into pages, shared components and content data. Every route has one page file. The header, footer, cards, mockups and the interactive portal demo exist once in the components folder. The content lists live in data files, and one shared theme carries the dark ScanVault portal identity across the entire site.
+> The website is organised into pages and shared components. Every route has one page file that owns its copy, cards and sample data, so a beginner can change one page without hunting through other folders. Only reusable pieces live in the components folder. One shared theme carries the dark ScanVault portal identity across the entire site.
 
-Mention that the theme tokens and the portal demo are documented in `src/styles` and `src/components` respectively.
+Mention that the theme tokens live in `src/styles`, while reusable UI such as the header, footer and buttons lives in `src/components`.
 
 ## Slide 3 — Project introduction
 
@@ -55,7 +55,7 @@ Point at the real mobile screenshot: this is the folder structure the product ad
 
 ## Slide 10 — Manager module
 
-> The manager is the middle layer. They create field users, review their uploads and see usage for their own group. The important detail is the quota: the manager cannot raise it. On the website demonstration, the create action is disabled when capacity is full. The dashboard image on this slide is a labelled concept preview, not a screenshot — we keep that distinction everywhere.
+> The manager is the middle layer. They create field users, review their uploads and see usage for their own group. The important detail is the quota: the manager cannot raise it. On the website demonstration, the create action is disabled when capacity is full. The image on this slide is a real portal capture of the manager list where those limits are assigned.
 
 ## Slide 11 — Admin module
 
@@ -75,13 +75,13 @@ Point at the real mobile screenshot: this is the folder structure the product ad
 
 ## Slide 15 — Website demonstration
 
-> The website has twelve routes. The home page tells the story and includes the live portal demo, the features page includes a role capability matrix, the module pages go role by role, and the admin dashboard page lets you try the capacity guardrail yourself. The gallery separates real screenshots from labelled concept previews. The contact form validates input, stores a demo message in the browser, and clearly states that nothing was emailed.
+> The website has twelve routes. The home page tells the story and includes the live portal demo, the features page includes a role capability matrix, the module pages go role by role, and the admin dashboard page lets you try the capacity guardrail yourself. The gallery contains only real captures from the app and portal. The contact form validates input, stores a demo message in the browser, and clearly states that nothing was emailed.
 
 **Demo cue:** switch to the browser here. Show the home-page role switcher and capacity slider, then `/modules/user` filter, then `/gallery` lightbox. Keep the demo under two minutes.
 
 ## Slide 16 — Conclusion and future scope
 
-> To conclude: ScanVault gives scattered capture a structure, a role model and an enforceable capacity limit. We delivered the Flutter and Filament product, this complete React showcase, the dark portal theme, documentation and this presentation. We verified the production build, all routes, the absence of console errors and responsive layouts. Next steps are OCR and content search, an internal app release, a real contact endpoint, and replacing the two concept previews with real dashboard captures.
+> To conclude: ScanVault gives scattered capture a structure, a role model and an enforceable capacity limit. We delivered the Flutter and Filament product, this complete React showcase using real app and portal screenshots, the dark portal theme, documentation and this presentation. We verified the production build, all routes, the absence of console errors and responsive layouts. Next steps are OCR and content search, an internal app release, a real contact endpoint, and more real captures as the product grows.
 
 > Thank you. We are happy to take questions.
 
@@ -96,11 +96,11 @@ Point at the real mobile screenshot: this is the folder structure the product ad
 | Can an admin see another company? | No. Isolation is enforced at query level, not only by hiding menu items. |
 | Who can raise a manager's limit? | Only the admin (or super admin) above that manager. |
 | Why not use TypeScript? | The project must be explainable by people with basic HTML, CSS and JavaScript. |
-| Why are some screens mockups? | Real user and manager dashboard captures were unavailable, so the site shows labelled concept previews rather than inventing screenshots. |
+| Are the screenshots real? | Yes. Every image on the site is a capture from the working Flutter app or the Filament portal; no generated previews are used. |
 | What does the home-page demo prove? | It reproduces the capacity guardrail and role switching from the portal using local state; it is labelled as a demonstration. |
 | What happens at the limit? | The server refuses account creation and the dashboard shows a “limit reached” message. |
 | How is the site deployed? | Vite production build on Netlify, with an SPA rewrite so every route works on refresh. |
 
 ## If time is short
 
-Skip slides 6, 7 and 13, keep the architecture slide, and shorten the demo to the home-page portal demo plus the gallery lightbox. Never skip the honesty statement on slide 15 — it is one of the strongest parts of the presentation.
+Skip slides 6, 7 and 13, keep the architecture slide, and shorten the demo to the home-page portal demo plus the gallery lightbox. Never skip the honesty statement on slide 15: the screenshots are real, while the interactive demos use sample data. It is one of the strongest parts of the presentation.

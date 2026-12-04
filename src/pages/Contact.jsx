@@ -3,12 +3,53 @@ import PageHero from "../components/PageHero.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Button from "../components/Button.jsx";
-import {
-  readDemoMessages,
-  saveDemoMessage,
-  clearDemoMessages,
-  formatSavedDate,
-} from "../utils/helpers.js";
+
+/* ------------------------------------------------------------------
+   CONTACT PAGE
+   The demo inbox helpers live here because only this page uses them.
+------------------------------------------------------------------- */
+
+const MESSAGE_KEY = "scan-vault-demo-messages";
+
+function readDemoMessages() {
+  try {
+    const stored = window.localStorage.getItem(MESSAGE_KEY);
+    const parsed = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveDemoMessage(message) {
+  try {
+    const messages = readDemoMessages();
+    const next = [{ ...message, savedAt: new Date().toISOString() }, ...messages].slice(0, 5);
+    window.localStorage.setItem(MESSAGE_KEY, JSON.stringify(next));
+    return next;
+  } catch (error) {
+    return null;
+  }
+}
+
+function clearDemoMessages() {
+  try {
+    window.localStorage.removeItem(MESSAGE_KEY);
+  } catch (error) {
+    /* Storage can be blocked by browser privacy settings. */
+  }
+}
+
+function formatSavedDate(isoDate) {
+  if (!isoDate) return "";
+  return new Date(isoDate).toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
 
 const emptyForm = { name: "", email: "", subject: "General enquiry", message: "" };
 
@@ -259,24 +300,12 @@ export default function Contact() {
                 <div className="panel" style={{ marginBottom: "24px" }}>
                   <SectionTitle eyebrow="Direct information" title="Where the project lives" />
                   <div className="contact-info-item">
-                    <i className="bi bi-globe2" aria-hidden="true" />
+                    <i className="bi bi-envelope" aria-hidden="true" />
                     <div>
-                      <strong>Production portal</strong>
-                      <a href="https://techstrota.cloud" target="_blank" rel="noopener noreferrer">
-                        techstrota.cloud
-                      </a>
+                      <strong>Email</strong>
+                      <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
                       <span style={{ display: "block" }}>
-                        Laravel Filament deployment referenced in the project brief.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="contact-info-item">
-                    <i className="bi bi-people" aria-hidden="true" />
-                    <div>
-                      <strong>Product</strong>
-                      <span>ScanVault by Techstrota</span>
-                      <span style={{ display: "block" }}>
-                        A document capture and management ecosystem. Contact details are intentionally not published.
+                        For project, documentation and module questions.
                       </span>
                     </div>
                   </div>

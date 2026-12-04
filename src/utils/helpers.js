@@ -1,32 +1,20 @@
 const MESSAGE_KEY = "scan-vault-demo-messages";
 
 export function readDemoMessages() {
-  try {
-    const stored = window.localStorage.getItem(MESSAGE_KEY);
-    const parsed = stored ? JSON.parse(stored) : [];
-    return Array.isArray(parsed) ? parsed : [];
-  } catch (error) {
-    return [];
-  }
+  const stored = window.localStorage.getItem(MESSAGE_KEY);
+  const parsed = stored ? JSON.parse(stored) : [];
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 export function saveDemoMessage(message) {
-  try {
-    const messages = readDemoMessages();
-    const next = [{ ...message, savedAt: new Date().toISOString() }, ...messages].slice(0, 5);
-    window.localStorage.setItem(MESSAGE_KEY, JSON.stringify(next));
-    return next;
-  } catch (error) {
-    return null;
-  }
+  const messages = readDemoMessages();
+  const next = [{ ...message, savedAt: new Date().toISOString() }, ...messages].slice(0, 5);
+  window.localStorage.setItem(MESSAGE_KEY, JSON.stringify(next));
+  return next;
 }
 
 export function clearDemoMessages() {
-  try {
-    window.localStorage.removeItem(MESSAGE_KEY);
-  } catch (error) {
-    /* Storage can be blocked by browser privacy settings. */
-  }
+  window.localStorage.removeItem(MESSAGE_KEY);
 }
 
 export function formatCount(value) {

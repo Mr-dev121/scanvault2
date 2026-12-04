@@ -3,12 +3,12 @@
    ============================================================ */
 
 :root {
+  --bg: #07080c;
   --navy-950: #07080c;
   --navy-900: #0b0d13;
   --navy-850: #10131b;
   --navy-800: #151923;
   --navy-700: #1f2533;
-  --white: #12151d;
   --surface: #0d1017;
   --surface-2: #171b24;
   --line: #262b37;
@@ -16,7 +16,7 @@
   --ink: #f4f5f7;
   --text: #b7becc;
   --muted: #8a93a5;
-  --cyan: #f5b02e;
+  --cyan: #67e8f9;
   --cyan-soft: rgba(245, 176, 46, 0.14);
   --teal: #fbbf24;
   --violet: #6d5bd0;
@@ -36,11 +36,16 @@
   --shadow-md: 0 26px 60px -34px rgba(0, 0, 0, 0.75);
   --shadow-lg: 0 46px 90px -40px rgba(0, 0, 0, 0.85);
 
-  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "Merriweather", "Georgia", serif;
 
   --header-height: 76px;
   --container: 1180px;
+
+  --text-transition: color 0.3s ease, background 0.3s ease;
+  --shadow-sm: 0 10px 30px -22px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 20px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
 *,
@@ -59,11 +64,47 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.7;
+  line-height: 1.6;
   color: var(--text);
   background: #07080c;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+}
+
+p {
+  margin: 0 0 1.2rem;
+  font-size: 0.98rem;
+}
+
+@supports (font-variation-settings: normal) {
+  h1, h2, h3 {
+    font-weight: 400 600;
+  }
 }
 
 h1,
@@ -75,14 +116,15 @@ h6 {
   font-family: var(--font-display);
   color: var(--ink);
   line-height: 1.18;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   margin: 0 0 0.6em;
   font-weight: 700;
+  text-wrap: balance;
 }
 
 h1 {
   font-size: clamp(2.3rem, 5vw, 3.85rem);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.028em;
 }
 
 h2 {
@@ -355,7 +397,7 @@ main {
 /* Generic content blocks ------------------------------------- */
 
 .panel {
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(22px, 3vw, 34px);
@@ -576,7 +618,7 @@ main {
   grid-template-columns: 46px minmax(0, 1fr);
   gap: 16px;
   padding: 20px 22px;
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-xs);
@@ -636,7 +678,7 @@ main {
 }
 
 .stat-band__item {
-  background: var(--white);
+  background: var(--surface);
   padding: 22px 20px;
 }
 
@@ -702,7 +744,7 @@ main {
   overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--surface);
 }
 
 /* Technology grid ------------------------------------------- */
@@ -763,7 +805,7 @@ main {
   padding: 13px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--white);
+  background: var(--surface);
   color: var(--ink);
   font-size: 0.9rem;
   font-weight: 500;
@@ -828,4 +870,23 @@ code {
   background: rgba(245, 176, 46, 0.1);
   padding: 2px 6px;
   border-radius: 5px;
+}
+
+.light-mode {
+     --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --line: #cbd5e1;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --amber: #d97706;
+  --teal: #0891b2;
+  --cyan: #0ea5e9;
+  color-scheme: light;
+}
+body{
+    background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

@@ -79,9 +79,9 @@
       
     <div class="kicker"><span>SCANVAULT</span><span>02</span></div>
       <p class="eyebrow">Showcase structure</p>
-      <h2>Pages, components and one shared theme</h2>
+      <h2>Pages, shared components and one theme</h2>
       <div class="rule"></div>
-      <table><tr><th>Area</th><th>Location</th><th>Contents</th></tr><tr><td>Pages</td><td>src/pages/</td><td>Home, features, modules, app, gallery, FAQ, contact</td></tr><tr><td>Components</td><td>src/components/</td><td>Header, footer, cards, mockups, PortalDemo</td></tr><tr><td>Data &amp; theme</td><td>src/data + src/styles</td><td>Features, modules, gallery, FAQ and the amber portal theme</td></tr></table>
+      <table><tr><th>Area</th><th>Location</th><th>Contents</th></tr><tr><td>Pages + content</td><td>src/pages/</td><td>One page per route, each with its own copy and sample data</td></tr><tr><td>Components</td><td>src/components/</td><td>Header, footer, buttons, page framing and motion</td></tr><tr><td>Theme</td><td>src/styles/</td><td>One dark ScanVault identity defined by shared tokens</td></tr></table>
     </section>
 <section class="slide">
     
@@ -123,7 +123,7 @@
       <h2>What the project set out to achieve</h2>
       <div class="rule"></div>
       <div class="two-col">
-        <ul><li>One consistent mobile workflow for document capture.</li><li>Store every capture inside a company folder hierarchy.</li><li>Separate capture, review and governance by role.</li></ul><ul><li>Guarantee company-level tenant isolation.</li><li>Enforce capacity with manager quotas.</li><li>Document the system so a beginner can explain it.</li></ul>
+        <ul><li>Make your documents digital — capture paper with a phone and keep it in one place.</li><li>Organise everything in folders — every scan lands in a company, manager and user folder.</li></ul><ul><li>Keep each company private — role-based access and tenant isolation protect every file.</li></ul>
       </div>
       
     </section>
@@ -168,7 +168,7 @@
     <div class="rule"></div>
     <div class="content-grid">
       <ul class="bullets"><li>Creates field users up to an admin-assigned limit.</li><li>Reviews and downloads documents from their own group.</li><li>Sees photos, users and storage for the sub-tenant.</li><li>Cannot open another manager's panel or raise its own quota.</li><li>Reports roll upward to the admin dashboard.</li></ul>
-      <figure><img src="presentation-assets/manager-dashboard.png" alt="" /><figcaption>Concept preview · manager team overview</figcaption></figure>
+      <figure><img src="../../public/assets/images/admin-module/admin-manager-list.jpeg" alt="" /><figcaption>Real portal screenshot · manager list</figcaption></figure>
     </div>
   </section>
 <section class="slide">
@@ -222,7 +222,7 @@
       <p class="eyebrow">Showcase highlights</p>
       <h2>What the website demonstrates</h2>
       <div class="rule"></div>
-      <table><tr><th>Screen</th><th>What it shows</th><th>Interaction</th></tr><tr><td>Home portal demo</td><td>Role switching and capacity</td><td>Live donut and searchable table</td></tr><tr><td>Module pages</td><td>Role responsibilities</td><td>Document filter and guardrail</td></tr><tr><td>Gallery / FAQ / Contact</td><td>Evidence and answers</td><td>Lightbox, accordion, validation</td></tr></table>
+      <table><tr><th>Screen</th><th>What it shows</th><th>Interaction</th></tr><tr><td>Home portal demo</td><td>Role switching and capacity</td><td>Live usage meters and searchable table</td></tr><tr><td>Module pages</td><td>Role responsibilities</td><td>Document filter and guardrail</td></tr><tr><td>Gallery / FAQ / Contact</td><td>Evidence and answers</td><td>Lightbox, accordion, validation</td></tr></table>
     </section>
 <section class="slide">
     
@@ -232,7 +232,7 @@
     <div class="rule"></div>
     <div class="content-grid">
       <ul class="bullets"><li>/ — product story, stats, features, modules and live portal demo.</li><li>/features and /modules — capability matrix and role comparison.</li><li>/features/mobile-app, /modules/user, /manager, /admin — deep dives.</li><li>/features/admin-dashboard — interactive capacity guardrail.</li><li>/gallery, /faq, /contact, /about — evidence, answers and context.</li></ul>
-      <figure><img src="presentation-assets/user-dashboard.png" alt="" /><figcaption>Concept preview · user dashboard</figcaption></figure>
+      <figure><img src="../../public/assets/images/mobile-app/mobile-upload-confirmation.jpeg" alt="" /><figcaption>Real mobile screenshot · upload confirmation</figcaption></figure>
     </div>
   </section>
 <section class="slide">
@@ -241,7 +241,7 @@
       <p class="eyebrow">Conclusion</p>
       <h2>A structured vault, honestly presented</h2>
       <div class="rule"></div>
-      <ul class="bullets"><li>Delivered: Flutter capture app, Filament role portals, capacity guardrails.</li><li>Delivered: responsive React showcase, documentation, theme, documentation and this deck.</li><li>Verified: production build, all routes, no console errors, no overflow.</li><li>Next: OCR and content search, store release, serverless contact delivery.</li><li>Next: replace concept previews with real user and manager captures.</li></ul>
+      <ul class="bullets"><li>Delivered: Flutter capture app, Filament role portals, capacity guardrails.</li><li>Delivered: responsive React showcase, shared theme, documentation and this deck.</li><li>Verified: production build, all routes, no console errors and no overflow.</li><li>Next: OCR and content search, an internal app release and a real contact endpoint.</li><li>Next: add more real captures as the product grows.</li></ul>
       <p class="thanks">Thank you</p>
     </section>
 </body>

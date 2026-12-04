@@ -1,7 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
-import CommandPalette from "./components/CommandPalette.jsx";
 import Footer from "./components/Footer.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Home from "./pages/Home.jsx";
@@ -28,7 +27,7 @@ const pageTitles = {
   "/modules/manager": "Manager Module — Team Documents & Activity",
   "/features/admin-dashboard": "Admin Dashboard Features — ScanVault Control Centre",
   "/modules/admin": "Admin Module — Organisation, Roles & Guardrails",
-  "/gallery": "Gallery — ScanVault Interface Previews",
+  "/gallery": "Gallery — Real ScanVault Screenshots",
   "/faq": "FAQ — ScanVault Frequently Asked Questions",
   "/contact": "Contact — Talk to the ScanVault Team",
 };
@@ -44,22 +43,6 @@ function DocumentTitle() {
 }
 
 export default function App() {
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const openPalette = useCallback(() => setPaletteOpen(true), []);
-  const closePalette = useCallback(() => setPaletteOpen(false), []);
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setPaletteOpen((open) => !open);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
   return (
     <div className="app-shell">
       <ScrollToTop />
@@ -67,7 +50,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
-      <Header onOpenPalette={openPalette} />
+      <Header />
       <main id="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
@@ -86,7 +69,6 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <CommandPalette open={paletteOpen} onClose={closePalette} />
     </div>
   );
 }

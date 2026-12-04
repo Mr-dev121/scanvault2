@@ -1,44 +1,174 @@
 import { Link } from "react-router-dom";
 import Button from "../components/Button.jsx";
-import FeatureCard from "../components/FeatureCard.jsx";
-import ModuleCard from "../components/ModuleCard.jsx";
-import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
+import SectionTitle from "../components/SectionTitle.jsx";
 import StatCounter from "../components/StatCounter.jsx";
-import PhoneMockup from "../components/PhoneMockup.jsx";
-import DashboardMockup from "../components/DashboardMockup.jsx";
-import { homepageFeatures } from "../data/features.js";
-import { modules } from "../data/modules.js";
-import PortalDemo from "../components/PortalDemo.jsx";
+
+/* ------------------------------------------------------------------
+   HOME PAGE
+   Every section on this page lives in this one file so it is easy to
+   read, change and explain. Shared design pieces (Button, CTA,
+   SectionTitle, Reveal, StatCounter) stay in src/components.
+------------------------------------------------------------------- */
+
+const homepageFeatures = [
+  {
+    id: "scanning",
+    icon: "bi-camera",
+    title: "Scan with your phone",
+    text: "Capture a paper document, check the preview, and save it straight into the right folder.",
+    tag: "Mobile app",
+  },
+  {
+    id: "folders",
+    icon: "bi-folder2-open",
+    title: "Folders that make sense",
+    text: "Keep every file in a company, team or project folder so nobody has to search a phone gallery.",
+    tag: "Organisation",
+  },
+  {
+    id: "search",
+    icon: "bi-search",
+    title: "Find any document fast",
+    text: "Search by document name, folder or date instead of scrolling through hundreds of files.",
+    tag: "Productivity",
+  },
+  {
+    id: "roles",
+    icon: "bi-shield-lock",
+    title: "Three clear access levels",
+    text: "Users capture, managers review, and admins control the company. Each role sees only its own work.",
+    tag: "Security",
+  },
+  {
+    id: "limits",
+    icon: "bi-speedometer2",
+    title: "Capacity you can control",
+    text: "Admins set a user limit for every manager. When the limit is full, the portal stops new accounts.",
+    tag: "Governance",
+  },
+];
+
+const modules = [
+  {
+    slug: "user",
+    tier: "Tier 03",
+    name: "User Module",
+    icon: "bi-phone",
+    preview: "Mobile capture workspace",
+    summary:
+      "The user works from the mobile app: scan documents, create folders and upload files to the vault.",
+    points: [
+      "Personal document list and folders",
+      "Camera scan and upload flow",
+      "Search, categories and previews",
+      "Profile, settings and secure access",
+    ],
+  },
+  {
+    slug: "manager",
+    tier: "Tier 02",
+    name: "Manager Module",
+    icon: "bi-people",
+    preview: "Team workspace",
+    summary:
+      "Managers create field accounts, review team uploads and stay inside the limit given by the admin.",
+    points: [
+      "Manager dashboard and usage totals",
+      "Create and manage team users",
+      "Browse, review and download photos",
+      "Reports limited to their own team",
+    ],
+  },
+  {
+    slug: "admin",
+    tier: "Tier 01",
+    name: "Admin Module",
+    icon: "bi-buildings",
+    preview: "Organisation control",
+    summary:
+      "The company admin sets up managers, assigns capacity and checks every document inside the company.",
+    points: [
+      "Company-wide dashboard and metrics",
+      "Create managers and assign limits",
+      "User photo explorer and backups",
+      "Permissions, settings and guardrails",
+    ],
+  },
+];
 
 const flowSteps = [
   {
     title: "Company admin",
-    text: "Configures the workspace, creates managers and assigns user capacities from the Filament portal.",
+    text: "Sets up the company workspace, creates managers and gives each manager a user limit.",
   },
   {
     title: "Manager tier",
-    text: "Oversees assigned field staff, monitors uploads and reviews documents inside their own scope.",
+    text: "Creates accounts for field staff and reviews the documents those users upload.",
   },
   {
     title: "Mobile user",
-    text: "Captures documents into nested folders and uploads media from the Flutter application.",
+    text: "Scans paper documents into folders and uploads them from the Flutter app.",
   },
   {
     title: "Secure cloud",
-    text: "Isolates each company's storage and audit data so no tenant can read another tenant's files.",
+    text: "Stores each company's files separately so one company can never see another company's data.",
   },
 ];
 
 const stack = [
   { icon: "bi-phone", title: "Flutter mobile app", text: "One codebase for Android and iOS capture." },
   { icon: "bi-window-stack", title: "Laravel Filament", text: "Role-based admin and manager portal." },
-  { icon: "bi-database", title: "MySQL", text: "Relational records for users, folders and files." },
-  { icon: "bi-braces", title: "Laravel REST API", text: "PHP API consumed by the mobile application." },
-  { icon: "bi-key", title: "Laravel Sanctum", text: "Token authentication for stateless app requests." },
-  { icon: "bi-cloud", title: "Storage drivers", text: "Cloud-optimised file storage for uploaded media." },
+  { icon: "bi-database", title: "MySQL", text: "Reliable records for users, folders and files." },
+  { icon: "bi-braces", title: "Laravel REST API", text: "The API used by the mobile application." },
+  { icon: "bi-key", title: "Laravel Sanctum", text: "Secure token login for app requests." },
+  { icon: "bi-cloud", title: "Storage drivers", text: "Safe storage for uploaded images and PDFs." },
 ];
+
+function FeatureCard({ icon, title, text, tag }) {
+  return (
+    <div className="feature-card">
+      <div className="feature-card__icon">
+        <i className={`bi ${icon}`} aria-hidden="true" />
+      </div>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      {tag && <span className="feature-card__tag">{tag}</span>}
+    </div>
+  );
+}
+
+function ModuleCard({ module }) {
+  return (
+    <Link
+      to={`/modules/${module.slug}`}
+      className="module-card"
+      style={{ color: "inherit" }}
+      aria-label={`Open the ${module.name} page`}
+    >
+      <div className="module-card__top">
+        <div className="module-card__icon">
+          <i className={`bi ${module.icon}`} aria-hidden="true" />
+        </div>
+        <span className="module-card__tier">{module.tier}</span>
+      </div>
+      <h3>{module.name}</h3>
+      <p>{module.summary}</p>
+      <ul className="module-card__list">
+        {module.points.map((point) => (
+          <li key={point}>{point}</li>
+        ))}
+      </ul>
+      <div className="module-card__foot">
+        <span className="link-arrow">
+          Explore module
+          <i className="bi bi-arrow-right" aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
+  );
+}
 
 export default function Home() {
   return (
@@ -56,16 +186,15 @@ export default function Home() {
               handles.
             </h1>
             <p className="hero__lead">
-              ScanVault pairs a Flutter mobile scanner with a Laravel Filament web portal, so field
-              teams can capture documents into structured folders while managers and admins keep
-              role-based control of everything uploaded.
+              ScanVault gives field teams a simple mobile scanner and gives managers and admins one
+              clear web workspace. Every scan lands in the right folder, with the right access.
             </p>
             <div className="btn-row">
               <Button to="/features" icon="bi-compass">
                 Explore ScanVault
               </Button>
               <Button to="/gallery" variant="ghost" icon="bi-images">
-                See interface previews
+                See real screenshots
               </Button>
             </div>
             <div className="hero__trust">
@@ -83,10 +212,20 @@ export default function Home() {
 
           <div className="hero-visual hero__visual">
             <div className="hero-visual__phone">
-              <PhoneMockup screen="home" floating />
+              <div className="phone-shot">
+                <img
+                  src="/assets/images/mobile-app/mobile-folder-list.jpeg"
+                  alt="ScanVault mobile app showing nested document folders"
+                />
+              </div>
             </div>
             <div className="hero-visual__dash">
-              <DashboardMockup variant="admin" />
+              <figure className="shot shot--dark hero-shot">
+                <img
+                  src="/assets/images/admin-module/admin-manager-list.jpeg"
+                  alt="ScanVault admin portal showing the manager list and user limits"
+                />
+              </figure>
             </div>
 
             <div className="hero-visual__card hero-visual__card--one">
@@ -123,8 +262,8 @@ export default function Home() {
             <StatCounter value={100} suffix="%" label="Multi-tenant isolation" />
           </Reveal>
           <p className="text-muted-vault mt-32" style={{ fontSize: "0.78rem", marginBottom: 0 }}>
-            Platform figures are taken from the ScanVault product brief. The showcase website itself
-            does not process live documents.
+            These figures come from the ScanVault product brief. This showcase website does not
+            process live documents.
           </p>
         </div>
       </section>
@@ -135,19 +274,18 @@ export default function Home() {
             <Reveal>
               <SectionTitle
                 eyebrow="What is ScanVault"
-                title="A document vault built around capture, structure and control."
-                text="ScanVault is a hybrid solution: a mobile app for selecting, storing and uploading documents in a folder hierarchy, and a web dashboard that gives each role centralised control over what has been uploaded."
+                title="One place to capture, organise and control documents."
+                text="ScanVault combines a mobile scanner with a web portal. Field teams capture documents in folders, while managers and admins keep control of who can see what."
               />
               <p>
-                The system began as an operational problem — paper documents, site photos and signed
-                forms scattered across personal phones. ScanVault answers it with one shared vault,
-                nested folders for every team, and permission boundaries that are enforced at the data
-                layer rather than hidden in the interface.
+                Paper documents often end up on personal phones with names like IMG_2041. Later,
+                nobody knows which project the file belongs to or who uploaded it. ScanVault fixes
+                that by giving every file a folder, an owner and a clear access level.
               </p>
               <ul className="check-list">
-                <li>Mobile-first capture with camera scanning and folder-wise uploads.</li>
-                <li>Manager and admin portals powered by Laravel Filament.</li>
-                <li>Company-level isolation with granular role-based access control.</li>
+                <li>Scan with a phone and upload straight into a folder.</li>
+                <li>Review team documents from the manager and admin portals.</li>
+                <li>Keep every company's data separate with role-based access.</li>
               </ul>
               <Button to="/about" variant="outline" iconRight="bi-arrow-right" className="mt-32">
                 Read the project story
@@ -157,12 +295,17 @@ export default function Home() {
             <Reveal variant="right" delay={120}>
               <div className="mockup-frame">
                 <div className="mockup-frame__label">
-                  <span className="live-dot" aria-hidden="true" /> Concept preview · admin portal
+                  <span className="live-dot" aria-hidden="true" /> Real portal screenshot · photo explorer
                 </div>
-                <DashboardMockup variant="admin" size="lg" />
+                <figure className="shot shot--dark" style={{ margin: 0 }}>
+                  <img
+                    src="/assets/images/admin-module/admin-user-photos.jpeg"
+                    alt="ScanVault admin portal showing user cards and their photo totals"
+                  />
+                </figure>
               </div>
               <p className="text-muted-vault" style={{ fontSize: "0.76rem", margin: "12px 0 0" }}>
-                Illustrative HTML/CSS preview with sample data. Real portal screenshots are in the{" "}
+                A real capture from the Filament portal. More real screens are in the{" "}
                 <Link to="/gallery">gallery</Link>.
               </p>
             </Reveal>
@@ -176,7 +319,7 @@ export default function Home() {
             <SectionTitle
               eyebrow="Core capabilities"
               title="Everything a document workflow needs, in one place"
-              text="Six of the capabilities that make up the ScanVault feature set — from capture to governance."
+              text="Six capabilities that take a document from the phone camera to a safe, searchable folder."
               center
             />
           </Reveal>
@@ -203,7 +346,7 @@ export default function Home() {
             <SectionTitle
               eyebrow="Three role workspaces"
               title="One vault, three very different views"
-              text="Each module has its own pages, navigation and permissions. Open a module to see exactly what that role can do."
+              text="Each role has its own pages and permissions. Open a module to see exactly what that person can do."
               center
             />
           </Reveal>
@@ -230,13 +373,13 @@ export default function Home() {
             <Reveal>
               <SectionTitle
                 eyebrow="Operation flow"
-                title="How the modules synchronise"
-                text="A single path connects the admin dashboard, the manager portal, the mobile app and the secure store."
+                title="How the modules work together"
+                text="One simple path connects the admin, the manager, the mobile user and the secure store."
               />
               <p>
-                Every account inherits a scope from the role above it. An admin creates managers,
-                a manager creates field users, and every upload lands inside a folder that already
-                belongs to a company. Nothing is shared by accident.
+                Every account inherits its scope from the role above it. An admin creates managers,
+                a manager creates field users, and every upload lands in a folder that already
+                belongs to a company.
               </p>
               <Button to="/modules/admin" variant="ghost" iconRight="bi-arrow-right" className="mt-32">
                 See the admin controls
@@ -264,9 +407,14 @@ export default function Home() {
         <div className="container-vault">
           <div className="split">
             <Reveal variant="left" className="split-visual">
-              <PhoneMockup screen="folders" className="mx-auto" />
+              <div className="phone-shot phone-shot--center">
+                <img
+                  src="/assets/images/mobile-app/mobile-folder-list.jpeg"
+                  alt="ScanVault mobile app folder list with image, video and PDF counts"
+                />
+              </div>
               <p className="text-muted-vault center" style={{ fontSize: "0.76rem", marginTop: "16px" }}>
-                Concept preview of the folder navigator
+                Real app screenshot · folder navigator
               </p>
             </Reveal>
 
@@ -274,35 +422,35 @@ export default function Home() {
               <SectionTitle
                 eyebrow="Mobile application"
                 title="The scanner your field team already knows how to use"
-                text="Open the app, pick a folder, capture or upload, confirm the sync. The Flutter application keeps the flow short enough to use on site."
+                text="Open the app, pick a folder, capture or upload, and confirm the sync. The Flutter app keeps the flow short enough to use on site."
               />
               <div className="grid-2" style={{ gap: "18px" }}>
                 <div className="panel panel--flat">
                   <i className="bi bi-camera" aria-hidden="true" style={{ color: "var(--teal)" }} />
                   <h3 style={{ fontSize: "1rem", margin: "8px 0 4px" }}>Capture</h3>
                   <p className="mb-0" style={{ fontSize: "0.86rem" }}>
-                    Camera scanning into a preset folder.
+                    Scan paper documents into a preset folder.
                   </p>
                 </div>
                 <div className="panel panel--flat">
                   <i className="bi bi-folder-symlink" aria-hidden="true" style={{ color: "var(--teal)" }} />
                   <h3 style={{ fontSize: "1rem", margin: "8px 0 4px" }}>Organise</h3>
                   <p className="mb-0" style={{ fontSize: "0.86rem" }}>
-                    Nested folders with per-folder counts.
+                    Use nested folders with clear file counts.
                   </p>
                 </div>
                 <div className="panel panel--flat">
                   <i className="bi bi-search" aria-hidden="true" style={{ color: "var(--teal)" }} />
                   <h3 style={{ fontSize: "1rem", margin: "8px 0 4px" }}>Find</h3>
                   <p className="mb-0" style={{ fontSize: "0.86rem" }}>
-                    Search folders and documents instantly.
+                    Search folders and documents in seconds.
                   </p>
                 </div>
                 <div className="panel panel--flat">
                   <i className="bi bi-cloud-check" aria-hidden="true" style={{ color: "var(--teal)" }} />
                   <h3 style={{ fontSize: "1rem", margin: "8px 0 4px" }}>Sync</h3>
                   <p className="mb-0" style={{ fontSize: "0.86rem" }}>
-                    Confirmed uploads to the central vault.
+                    Confirm the upload to the central vault.
                   </p>
                 </div>
               </div>
@@ -319,8 +467,8 @@ export default function Home() {
           <Reveal>
             <SectionTitle
               eyebrow="Technology"
-              title="A deliberately boring stack, chosen for reliability"
-              text="The live ScanVault platform uses proven Laravel and Flutter tooling. This showcase website is a separate static React build."
+              title="A simple stack, chosen for reliability"
+              text="The live ScanVault platform uses proven Laravel and Flutter tools. This showcase website is a separate React build."
               center
             />
           </Reveal>
@@ -343,27 +491,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--surface">
-        <div className="container-vault">
-          <Reveal>
-            <SectionTitle
-              eyebrow="Live portal demo"
-              title="Try the ScanVault workspace for yourself"
-              text="Switch roles, adjust a manager's capacity and watch the dashboard react. This is a front-end demo built from the same rules as the real Filament portal."
-              center
-            />
-          </Reveal>
-          <PortalDemo />
-        </div>
-      </section>
-
       <section className="section">
         <div className="container-vault">
           <Reveal>
             <CTA
               eyebrow="Start exploring"
               title="Walk through the whole ScanVault ecosystem"
-              text="Every route below is a complete page — not a placeholder. Review the features, open each role module, then check the gallery for real screenshots."
+              text="Every link below opens a complete page. Review the features, open each role module, then check the gallery for real screenshots."
               actions={[
                 { to: "/modules", label: "View modules", icon: "bi-layers" },
                 { to: "/contact", label: "Contact our team", variant: "ghost", icon: "bi-chat-dots" },

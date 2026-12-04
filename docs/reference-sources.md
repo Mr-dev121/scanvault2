@@ -112,12 +112,10 @@ These are third-party documentation links. They are not ScanVault properties.
 | Manager list | `public/assets/images/admin-module/admin-manager-list.jpeg` | Real screenshot |
 | User photo explorer | `public/assets/images/admin-module/admin-user-photos.jpeg` | Real screenshot |
 | Assign user to company | `public/assets/images/admin-module/admin-assign-user-company.jpeg` | Real screenshot |
-| User dashboard | `public/assets/images/user-module/user-dashboard-concept.svg` | Concept preview (illustrative) |
-| Manager dashboard | `public/assets/images/manager-module/manager-dashboard-concept.svg` | Concept preview (illustrative) |
 | Reference dashboard | `public/assets/reference/dashboard-empty-state.jpeg` | Reference capture |
 | Brand logo | `public/assets/images/branding/scan-vault-logo.svg` | Original asset |
 
-Attribution: screenshots were captured by the project team from their own app and portal. No third-party stock imagery is used. Concept previews were drawn by the team for this website.
+Attribution: screenshots were captured by the project team from their own app and portal. No third-party stock imagery and no generated previews are used on the website.
 
 ## 10. Other project references
 

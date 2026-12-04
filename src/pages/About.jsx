@@ -4,13 +4,22 @@ import SectionTitle from "../components/SectionTitle.jsx";
 import CTA from "../components/CTA.jsx";
 import Reveal from "../components/Reveal.jsx";
 
+// Each objective is one clear message we want a visitor to remember.
+// We keep this data here in About.jsx so the whole About page lives in one file
+// (there is no separate aboutMessage.jsx).
 const objectives = [
-  "Give field teams a single, consistent way to capture paper documents with a phone camera.",
-  "Store every document inside a company, manager and user folder hierarchy instead of scattered device storage.",
-  "Separate access by role so users capture, managers review and admins govern.",
-  "Enforce multi-tenant isolation so one organisation can never read another's files.",
-  "Make capacity visible and enforceable through manager quotas and photo limits.",
-  "Present the whole ecosystem clearly enough that a beginner can explain it in an evaluation.",
+  {
+    title: "Make your documents digital",
+    text: "Capture paper documents with a phone camera and keep them in one central place, so no invoice or signed handover is lost when a device or an employee leaves.",
+  },
+  {
+    title: "Organise everything in folders",
+    text: "Every scan is saved into a company, manager and user folder that mirrors how the team really works, instead of being scattered across personal phone galleries.",
+  },
+  {
+    title: "Keep each company private",
+    text: "Role-based access and company isolation mean each person sees only the documents they are allowed to see, and one organisation can never read another's files.",
+  },
 ];
 
 const inScope = [
@@ -239,22 +248,36 @@ export default function About() {
         <div className="container-vault">
           <Reveal>
             <SectionTitle
-              eyebrow="Objectives"
+              eyebrow="Project objectives"
               title="What the project set out to achieve"
-              text="Six objectives guided the design of the app, the portal and the permission model."
+              text="Three clear messages guided the design of ScanVault: capture, organise and protect."
               center
             />
           </Reveal>
-          <div className="grid-3">
+
+          {/* Bootstrap grid: three responsive columns that stack on small screens. */}
+          <div className="row g-4">
             {objectives.map((objective, index) => (
-              <Reveal key={objective} delay={index * 60}>
-                <div className="panel" style={{ height: "100%" }}>
-                  <div className="workflow-step__index" style={{ marginBottom: "14px" }}>
-                    {String(index + 1).padStart(2, "0")}
+              <div className="col-12 col-md-4" key={objective.title}>
+                <Reveal delay={index * 60} className="h-100">
+                  <div className="panel h-100">
+                    {/* Big number 01, 02, 03 so the three messages are easy to follow. */}
+                    <div className="workflow-step__index" style={{ marginBottom: "14px" }}>
+                      {String(index + 1).padStart(2, "0")}
+                    </div>
+
+                    {/* The headline is the message we want a visitor to read first. */}
+                    <h3 style={{ margin: "0 0 10px", fontSize: "1.15rem", lineHeight: 1.3 }}>
+                      {objective.title}
+                    </h3>
+
+                    {/* A short, friendly explanation under each headline. */}
+                    <p style={{ margin: 0, color: "var(--text)", fontSize: "0.92rem", lineHeight: 1.6 }}>
+                      {objective.text}
+                    </p>
                   </div>
-                  <p style={{ margin: 0, color: "var(--text)", fontSize: "0.92rem" }}>{objective}</p>
-                </div>
-              </Reveal>
+                </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -270,34 +293,39 @@ export default function About() {
             />
           </Reveal>
 
-          <div className="grid-2">
-            <Reveal>
-              <div className="panel" style={{ height: "100%" }}>
-                <h3 style={{ color: "var(--teal)" }}>
-                  <i className="bi bi-check2-circle" aria-hidden="true" /> In scope
-                </h3>
-                <ul className="check-list">
-                  {inScope.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className="panel" style={{ height: "100%" }}>
-                <h3 style={{ color: "var(--muted)" }}>
-                  <i className="bi bi-circle" aria-hidden="true" /> Out of scope
-                </h3>
-                <ul className="check-list">
-                  {outOfScope.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: 0 }}>
-                  These items are intentionally excluded. The website never pretends they exist.
-                </p>
-              </div>
-            </Reveal>
+          {/* Bootstrap grid: two columns on medium and larger screens. */}
+          <div className="row g-4">
+            <div className="col-12 col-md-6">
+              <Reveal className="h-100">
+                <div className="panel h-100">
+                  <h3 style={{ color: "var(--teal)" }}>
+                    <i className="bi bi-check2-circle" aria-hidden="true" /> In scope
+                  </h3>
+                  <ul className="check-list list-unstyled">
+                    {inScope.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </div>
+            <div className="col-12 col-md-6">
+              <Reveal delay={80} className="h-100">
+                <div className="panel h-100">
+                  <h3 style={{ color: "var(--muted)" }}>
+                    <i className="bi bi-circle" aria-hidden="true" /> Out of scope
+                  </h3>
+                  <ul className="check-list list-unstyled">
+                    {outOfScope.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginBottom: 0 }}>
+                    These items are intentionally excluded. The website never pretends they exist.
+                  </p>
+                </div>
+              </Reveal>
+            </div>
           </div>
         </div>
       </section>

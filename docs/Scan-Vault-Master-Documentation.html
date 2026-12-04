@@ -27,7 +27,7 @@
       <div><strong>Supervisor</strong><span>[Add supervisor name]</span></div>
       <div><strong>Submission date</strong><span>[Add submission date]</span></div>
     </div>
-    <p class="cover__foot">Document version 1.0 · Showcase website built with React, Vite and Bootstrap 5 · Production portal referenced at techstrota.cloud</p>
+    <p class="cover__foot">Document version 1.0 · Showcase website built with React, Vite and Bootstrap 5</p>
   </div>
 
   <!-- CONTROL + TOC -->
@@ -44,7 +44,7 @@
   </table>
 
   <div class="callout callout--warn">
-    <strong>Honesty statement.</strong> ScanVault is a real product build with a Flutter app and a Laravel portal, but this repository is the <em>showcase website</em> for that product. The website does not perform live camera scanning, production authentication, cloud file storage or email delivery. Interactive previews use sample data and are labelled as demonstrations. Screenshots are real captures where stated; SVG and HTML previews are labelled as concept previews.
+    <strong>Honesty statement.</strong> ScanVault is a real product build with a Flutter app and a Laravel portal, but this repository is the <em>showcase website</em> for that product. The website does not perform live camera scanning, production authentication, cloud file storage or email delivery. Every screenshot is a real capture from the app or portal. Interactive demos use sample data and are labelled as demonstrations.
   </div>
 
   <div class="toc">
@@ -88,7 +88,7 @@
     <p class="lead">ScanVault is a hybrid document management system. A mobile application handles capture in the field, and a web portal handles structured oversight for managers and company administrators.</p>
     <p>Organisations that still work with printed documents face a simple but expensive problem: the paper is signed, photographed and then lost inside a phone gallery. There is no folder structure, no ownership record and no boundary that stops one team from seeing another team's files. ScanVault was designed to give that capture a home.</p>
     <p>The ecosystem has three roles. A <strong>company admin</strong> configures the workspace, creates managers and allocates capacity. A <strong>manager</strong> creates field users inside an assigned quota and reviews their uploads. An <strong>application user</strong> captures documents into nested folders from the mobile app. Every role sees a different slice of the same data.</p>
-    <p>This repository contains the <strong>showcase website</strong> for the product: a React single-page application that introduces the platform, explains each module, presents real interface screenshots, provides a gallery, a live portal demo and a contact interface, and ships with full documentation and a presentation deck.</p>
+    <p>This repository contains the <strong>showcase website</strong> for the product: a React single-page application that introduces the platform, explains each module, presents real interface screenshots, provides a gallery and a contact interface, and ships with full documentation and a presentation deck.</p>
     <h2>Reading guide</h2>
     <ul>
       <li><strong>Sections 3–14</strong> explain the product concept, problem and module behaviour.</li>
@@ -103,7 +103,7 @@
     <h1><span>2.</span> Abstract</h1>
     <p>ScanVault is a document scanning and management ecosystem built around two connected surfaces: a Flutter mobile application for capturing and uploading documents, and a Laravel Filament web portal for administering the captured content. Documents are stored in a nested folder hierarchy that mirrors the organisation, and access is controlled through a three-tier role model with company-level tenant isolation.</p>
     <p>The system solves the absence of structure in mobile document capture. Instead of images living in personal galleries, every file is attached to a folder, a user, a manager and a company. Capacity is explicitly allocated: an administrator assigns a maximum number of users to each manager, and the portal refuses to create accounts beyond that limit.</p>
-    <p>The accompanying showcase website is implemented with React, Vite, React Router and Bootstrap 5. It provides twelve routes covering the home page, features, modules, mobile application, all three role modules, gallery, FAQ and contact. The interface uses the same dark portal identity as the live product, with an amber accent, and includes a working role-switching portal demo. Interface previews are rebuilt in HTML/CSS and SVG; real screenshots from the app and portal are presented separately and labelled. A beginner-oriented HTML manual, a system workflow document, a master PDF and a presentation deck are included as deliverables.</p>
+    <p>The accompanying showcase website is implemented with React, Vite, React Router and Bootstrap 5. It provides twelve routes covering the home page, features, modules, mobile application, all three role modules, gallery, FAQ and contact. The interface uses the same dark portal identity as the live product, with an amber accent, and includes a clearly labelled capacity guardrail demonstration. Every visual is a real capture from the app or portal, while interactive demos are clearly labelled and use sample data. A beginner-oriented HTML manual, a system workflow document, a master PDF and a presentation deck are included as deliverables.</p>
   </section>
 
   <!-- 3 -->
@@ -123,7 +123,7 @@
     </table>
     <h2>3.2 Why a normal cloud drive is not enough</h2>
     <p>A shared drive solves storage but not role separation. It does not know that a field user should only capture, a manager should review a team, and an admin should govern a company. It also does not provide the mobile capture flow that field staff actually need. ScanVault combines both concerns: capture designed for a phone, and governance designed for an organisation.</p>
-    <p>The showcase website has a separate problem to solve: explaining that ecosystem clearly to an evaluator in a few minutes, without misrepresenting concept designs as production screenshots. That requirement drives the labelling, the gallery structure and the honesty statements throughout the site.</p>
+    <p>The showcase website has a separate problem to solve: explaining that ecosystem clearly to an evaluator in a few minutes, without misrepresenting sample data as live product data. That requirement drives the labelling, the gallery structure and the honesty statements throughout the site.</p>
   </section>
 
   <!-- 4 -->
@@ -175,7 +175,7 @@
         <tr><td>Routes implemented</td><td>All 12 planned routes plus a custom 404</td><td>Implemented in src/App.jsx</td></tr>
         <tr><td>Responsive behaviour</td><td>No horizontal overflow at 390, 820 and 1440 px</td><td>Verified with an automated browser check</td></tr>
         <tr><td>Accessibility basics</td><td>Labels, alt text, focus states, reduced motion</td><td>Implemented across header, forms, gallery and FAQ</td></tr>
-        <tr><td>Honest demonstration</td><td>Concept previews clearly labelled</td><td>Gallery badges, page notes and documentation</td></tr>
+        <tr><td>Honest demonstration</td><td>Real screenshots and labelled demo data</td><td>Gallery badges, page notes and documentation</td></tr>
         <tr><td>Production build</td><td>Vite build succeeds</td><td>Verified; output in dist/</td></tr>
       </tbody>
     </table>
@@ -219,7 +219,7 @@
         <tr><td>Role-based access</td><td>Portal</td><td>Admin, manager and user screens are separated by authentication scope.</td></tr>
         <tr><td>Tenant isolation</td><td>Backend</td><td>Queries are restricted to the authenticated company.</td></tr>
         <tr><td>Capacity guardrails</td><td>Portal</td><td>Blocks new users when the manager's allowance is exhausted.</td></tr>
-        <tr><td>Usage dashboards</td><td>Portal</td><td>Shows user, photo, storage and limit totals with charts.</td></tr>
+        <tr><td>Usage dashboards</td><td>Portal</td><td>Shows user, photo, storage and limit totals.</td></tr>
         <tr><td>Activity auditing</td><td>Portal</td><td>Records account changes, validation failures and uploads.</td></tr>
         <tr><td>Showcase website</td><td>React</td><td>Presents all of the above with routes, gallery, FAQ and documentation.</td></tr>
       </tbody>
@@ -304,7 +304,7 @@
       </div>
     </div>
     <div class="callout">
-      <strong>Website previews.</strong> The phone frames on the website are CSS mockups. Five real app screenshots (welcome, login, folder list, upload confirmation, account drawer) are included in the gallery and tagged as screenshots.
+      <strong>Website screenshots.</strong> Every app and portal image on the website is a real capture. Five mobile screens (welcome, login, folder list, upload confirmation and account drawer) appear on the mobile page and in the gallery; the interactive demos are separately labelled as sample data.
     </div>
   </section>
 
@@ -354,7 +354,7 @@
     <table>
       <thead><tr><th>Dashboard area</th><th>Real portal source</th><th>Website representation</th></tr></thead>
       <tbody>
-        <tr><td>Usage chart</td><td>Filament widget with pie/donut data</td><td>HTML/CSS concept mockup</td></tr>
+        <tr><td>Usage overview</td><td>Filament usage widget</td><td>Plain usage meters and text rows</td></tr>
         <tr><td>Assigned team</td><td>Users relation table</td><td>Sample table</td></tr>
         <tr><td>Review queue</td><td>Photo/folder relation managers</td><td>Sample table with statuses</td></tr>
         <tr><td>Reports</td><td>Aggregated counts per manager</td><td>Sample statistic band</td></tr>
@@ -538,23 +538,18 @@
       <thead><tr><th>Component</th><th>Responsibility</th><th>Used by</th></tr></thead>
       <tbody>
         <tr><td>App.jsx</td><td>Defines all routes and updates the document title per route.</td><td>main.jsx</td></tr>
-        <tr><td>Header.jsx</td><td>Sticky navigation, hover mega-menus, accordion mobile menu with submenus, search trigger and scroll state.</td><td>App</td></tr>
-        <tr><td>CommandPalette.jsx</td><td>Ctrl/Cmd+K search overlay across 24 pages, modules and feature areas, with arrow-key navigation.</td><td>App</td></tr>
+        <tr><td>Header.jsx</td><td>Sticky navigation, hover mega-menus, clickable parent links, accordion mobile menu with submenus and scroll state.</td><td>App</td></tr>
         <tr><td>Footer.jsx</td><td>Brand summary, navigation columns and back-to-top control.</td><td>App</td></tr>
         <tr><td>Button.jsx</td><td>One button style API that renders a Link, an anchor or a button.</td><td>Every page</td></tr>
         <tr><td>SectionTitle.jsx</td><td>Consistent eyebrow, heading and description block.</td><td>Most pages</td></tr>
-        <tr><td>FeatureCard.jsx</td><td>Icon, title, text and optional tag/link card.</td><td>Home, Features, module pages</td></tr>
-        <tr><td>ModuleCard.jsx</td><td>Role summary card that links to a module page.</td><td>Home, Modules</td></tr>
         <tr><td>CTA.jsx</td><td>Reusable call-to-action panel with configurable actions.</td><td>Most pages</td></tr>
         <tr><td>PageHero.jsx</td><td>Dark page header with breadcrumb, eyebrow and note.</td><td>All inner pages</td></tr>
         <tr><td>Reveal.jsx</td><td>IntersectionObserver wrapper that adds the visible class once.</td><td>All pages</td></tr>
         <tr><td>StatCounter.jsx</td><td>Animated number counter that respects reduced motion.</td><td>Home</td></tr>
-        <tr><td>PhoneMockup.jsx</td><td>Six illustrative mobile screens with a realistic status bar (signal, 5G, battery percentage) and a five-tab bottom bar.</td><td>Home, Mobile App, User Module</td></tr>
-        <tr><td>DashboardMockup.jsx</td><td>Admin, manager and user dashboard previews.</td><td>Home, module pages, dashboard page</td></tr>
         <tr><td>ScrollToTop.jsx</td><td>Resets scroll position when the route changes.</td><td>App</td></tr>
-        <tr><td>PortalDemo.jsx</td><td>Interactive ScanVault portal with role tabs, capacity slider, live donut and searchable tables.</td><td>Home</td></tr>
       </tbody>
     </table>
+    <p>Cards and demos used by only one page are small helpers inside that page file. For example, <code>FeatureCard</code> and <code>ModuleCard</code> live in <code>Home.jsx</code>, <code>Features.jsx</code> and <code>Modules.jsx</code>, while the capacity guardrail demo lives in <code>AdminDashboardFeatures.jsx</code>.</p>
     <h2>17.1 Example — a page assembled from shared parts</h2>
 <pre><code>export default function UserModule() {
   return (
@@ -578,16 +573,13 @@
     <h2>17.2 State ownership</h2>
     <p>There is no global store. State is local to the component that needs it:</p>
     <ul>
-      <li><strong>Header</strong> owns menu open/closed, the mobile panel and scroll state.</li>
-      <li><strong>App</strong> owns the command palette open state and the global Ctrl/Cmd+K listener.</li>
-      <li><strong>CommandPalette</strong> owns its search query and the active result index.</li>
+      <li><strong>Header</strong> owns menu open/closed, the open dropdown, the mobile panel and scroll state.</li>
       <li><strong>Features</strong> owns the active theme filter used by the live capability grid.</li>
       <li><strong>Gallery</strong> owns the category filter and the active lightbox index.</li>
       <li><strong>FAQ</strong> owns the list of expanded question indexes.</li>
       <li><strong>Contact</strong> owns form values, validation errors and saved demo messages.</li>
       <li><strong>UserModule</strong> owns the search query, active category and selected document.</li>
       <li><strong>AdminDashboardFeatures</strong> owns the simulated limit and created count.</li>
-      <li><strong>PortalDemo</strong> owns the active role, manager capacity values and demo search query.</li>
     </ul>
   </section>
 
@@ -618,9 +610,8 @@
     <p>“Features” and “Modules” also open hover/focus mega-menus. The dropdowns are rendered from the same <code>navLinks</code> array as the top-level links, so a new sub-page only needs one data entry. On mobile the same destinations appear in an accordion: Home, Features, Modules, Gallery and Project, where the last three expand into animated submenus. The section that owns the current route opens automatically.</p>
     <h2>18.2 Direct URL support</h2>
     <p>React Router handles routes in the browser, but a hard refresh asks the host for that path. Netlify is configured with a 200 rewrite from <code>/*</code> to <code>/index.html</code>, so the SPA loads and React Router resolves the path.</p>
-    <h2>18.3 Dynamic behaviour and quick search</h2>
-    <p>The showcase is a client-side dynamic application: React state changes the interface without a page reload. Examples include the feature filter, the gallery lightbox, the FAQ accordion, the portal demo, the mobile navigation and the command palette.</p>
-    <p>Pressing <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> — or using the header Search button — opens <code>CommandPalette.jsx</code>. It searches a fixed client-side list of 24 destinations (12 pages, 3 modules, 9 feature areas), supports <kbd>↑</kbd>/<kbd>↓</kbd> and <kbd>Enter</kbd>, and closes on <kbd>Esc</kbd>. No server request is made.</p>
+    <h2>18.3 Dynamic behaviour</h2>
+    <p>The showcase is a client-side dynamic application: React state changes the interface without a page reload. Examples include the feature filter, the gallery lightbox, the FAQ accordion, the document explorer, the capacity guardrail and the mobile navigation.</p>
     <div class="callout">
       <strong>Full explanation.</strong> <code>docs/Dynamic-Website.html</code> and <code>docs/Scan-Vault-Dynamic-Website.pdf</code> inventory every interactive behaviour, explain where state is stored, and state the boundary between a dynamic front end and a database-driven backend.
     </div>
@@ -638,16 +629,14 @@
 ├── public/
 │   ├── favicon.svg
 │   └── assets/
-│       ├── images/{branding,mobile-app,user-module,manager-module,admin-module}
+│       ├── images/{branding,mobile-app,admin-module}
 │       └── reference/
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx
-│   ├── components/       shared UI + PortalDemo + CommandPalette
-│   ├── pages/            one file per route
-│   ├── data/             features, modules, gallery, faq
-│   ├── styles/           global, components, portal, animations, responsive
-│   └── utils/helpers.js
+│   ├── components/       shared UI
+│   ├── pages/            one file per route, with page-owned content
+│   └── styles/           global, components, animations, responsive
 ├── docs/
 │   ├── assets/docs.css
 │   ├── *.md              project, architecture, workflow, stack, references
@@ -661,13 +650,13 @@
     ├── generate-presentation.mjs
     └── smoke-test.mjs</code></pre>
     <h2>19.1 Why every route maps to one page</h2>
-    <p>Every route has exactly one page file in <code>src/pages</code>, and every page composes shared components from <code>src/components</code>. This keeps the structure predictable: a route name maps to a page name, while buttons, cards, heroes and mockups exist once and are reused everywhere.</p>
+    <p>Every route has exactly one page file in <code>src/pages</code>, and every page composes shared components from <code>src/components</code>. This keeps the structure predictable: a route name maps to a page name, while buttons, heroes and layout pieces exist once and are reused everywhere. Page-specific cards and sample data stay beside the markup that uses them.</p>
   </section>
 
   <!-- 20 -->
   <section class="chapter">
     <h1><span>20.</span> How the modules communicate</h1>
-    <p>In the product, the modules share one database and one API. In the website, the modules share components and data files. Both forms of communication are intentional.</p>
+    <p>In the product, the modules share one database and one API. In the website, the modules share components and a theme, while each page owns its own copy and sample data. Both forms of communication are intentional.</p>
     <h2>20.1 Product-level communication</h2>
     <table>
       <thead><tr><th>From</th><th>To</th><th>Mechanism</th></tr></thead>
@@ -680,51 +669,51 @@
       </tbody>
     </table>
     <h2>20.2 Website-level communication</h2>
-    <p>Pages import shared components and data modules. There is no prop drilling across pages; each page composes what it needs. Data files are the single source for repeated lists:</p>
+    <p>Pages import shared components and keep their own content arrays. There is no prop drilling across pages; each page composes what it needs:</p>
     <ul>
-      <li><code>src/data/features.js</code> feeds the home highlights and the full features grid.</li>
-      <li><code>src/data/modules.js</code> feeds module cards and the comparison table.</li>
-      <li><code>src/data/faq.js</code> feeds the accordion.</li>
-      <li><code>src/data/gallery.js</code> feeds gallery cards and the lightbox.</li>
+      <li><code>Home.jsx</code> holds the home copy, feature highlights, module cards and demo data.</li>
+      <li><code>Features.jsx</code> holds the nine-feature catalogue, filter themes and capture steps.</li>
+      <li><code>Modules.jsx</code> holds the module cards, comparison table and workflow.</li>
+      <li><code>FAQ.jsx</code>, <code>Gallery.jsx</code> and <code>Contact.jsx</code> hold their own questions, screenshots and demo-inbox helpers.</li>
     </ul>
     <div class="callout">
-      <strong>Single source of truth.</strong> The header exists once, and the home page portal demo reads from a single component. Duplicating layout or content would let the pages drift apart, so shared pieces always live in <code>src/components</code>.
+      <strong>One shared system, local content.</strong> The header, footer and buttons exist once in <code>src/components</code>. Page copy and sample data stay in the page that renders them, so a beginner can change one page without hunting through a separate data folder.
     </div>
   </section>
 
   <!-- 21 -->
   <section class="chapter">
     <h1><span>21.</span> Project structure</h1>
-    <p>The showcase website is organised around three clear layers: pages, shared components and content data. The theme lives in its own stylesheets so the dark ScanVault portal identity stays consistent across every route.</p>
+    <p>The showcase website is organised around pages, shared components and one theme. Each page keeps its own content, while the stylesheets keep the dark ScanVault identity consistent across every route.</p>
     <table>
       <thead><tr><th>Area</th><th>Location</th><th>Responsibility</th></tr></thead>
       <tbody>
         <tr><td>Routes</td><td>src/pages/</td><td>One component per route: home, features, modules, app, gallery, FAQ, contact and 404.</td></tr>
-        <tr><td>Shared UI</td><td>src/components/</td><td>Header, footer, buttons, cards, hero, mockups, animations and the interactive portal demo.</td></tr>
-        <tr><td>Content data</td><td>src/data/</td><td>Features, role modules, gallery items and FAQ answers rendered as lists.</td></tr>
-        <tr><td>Theme</td><td>src/styles/</td><td>Design tokens, components, dark portal previews, animation and responsive rules.</td></tr>
+        <tr><td>Page content</td><td>src/pages/</td><td>Copy, sample arrays and small helpers kept beside the markup that uses them.</td></tr>
+        <tr><td>Shared UI</td><td>src/components/</td><td>Header, footer, buttons, hero, motion and page framing.</td></tr>
+        <tr><td>Theme</td><td>src/styles/</td><td>Design tokens, components, animation and responsive rules.</td></tr>
         <tr><td>Documentation</td><td>docs/</td><td>Master document, beginner manual, workflow diagrams, presentation and markdown notes.</td></tr>
       </tbody>
     </table>
     <h2>21.1 The ScanVault visual identity</h2>
-    <p>The website uses the same identity as the production portal: a near-black background, dark navy sidebar surfaces, rounded bordered panels and a single amber accent. The mobile app's purple appears only as a secondary accent inside app previews. All colours come from tokens in <code>src/styles/global.css</code>, so the whole site can be rethemed in one place.</p>
+    <p>The website uses the same identity as the production portal: a near-black background, dark navy sidebar surfaces, rounded bordered panels and a single amber accent. The mobile app's purple appears only as a secondary accent inside app screenshots. All colours come from tokens in <code>src/styles/global.css</code>, so the whole site can be rethemed in one place.</p>
     <div class="callout">
-      <strong>Dynamic demo.</strong> The home page includes <code>PortalDemo.jsx</code>, a working role switcher with a capacity slider, live usage donut, searchable manager table and sample user documents. The site also filters features live, and the header opens hover mega-menus plus a Ctrl/Cmd+K command palette. All of it uses local React state only and is labelled as an interactive demonstration.
+      <strong>Interactive previews.</strong> The features page filters capabilities live, the admin dashboard page includes a capacity guardrail slider, and the user module includes a searchable sample document explorer. The header opens hover mega-menus, while clicking a parent label opens the section overview page. All of it uses local React state only and is labelled as a demonstration.
     </div>
   </section>
 
   <!-- 22 -->
   <section class="chapter">
     <h1><span>22.</span> Screenshot references</h1>
-    <p>The gallery distinguishes two asset types. Screenshots are captures from the working product. Concept previews are drawn for this website where a capture was unavailable.</p>
+    <p>Every image used by the website is a real capture from the working Flutter app or the Filament portal. No generated or concept previews are used.</p>
     <div class="shot-grid">
       <figure>
         <img src="../public/assets/images/mobile-app/mobile-folder-list.jpeg" alt="ScanVault mobile folder list screenshot" />
         <figcaption>Real mobile capture — nested folder list with counts.</figcaption>
       </figure>
       <figure>
-        <img src="../public/assets/images/admin-module/admin-dashboard-usage.jpeg" alt="ScanVault admin dashboard usage chart screenshot" />
-        <figcaption>Real portal capture — usage chart and manager table.</figcaption>
+        <img src="../public/assets/images/admin-module/admin-dashboard-usage.jpeg" alt="ScanVault admin dashboard with usage totals and manager table" />
+        <figcaption>Real portal capture — usage totals and manager table.</figcaption>
       </figure>
     </div>
     <div class="shot-grid">
@@ -733,8 +722,8 @@
         <figcaption>Real portal capture — capacity guardrail blocks creation.</figcaption>
       </figure>
       <figure>
-        <img src="../public/assets/images/user-module/user-dashboard-concept.svg" alt="User dashboard concept preview" />
-        <figcaption>Concept preview — illustrative user dashboard, not a screenshot.</figcaption>
+        <img src="../public/assets/images/mobile-app/mobile-upload-confirmation.jpeg" alt="ScanVault mobile upload confirmation screenshot" />
+        <figcaption>Real mobile capture — upload confirmation before files leave the device.</figcaption>
       </figure>
     </div>
     <h2>22.1 Asset locations</h2>
@@ -743,8 +732,6 @@
       <tbody>
         <tr><td>public/assets/images/mobile-app/</td><td>5 real Flutter app screenshots</td></tr>
         <tr><td>public/assets/images/admin-module/</td><td>8 real Filament portal screenshots</td></tr>
-        <tr><td>public/assets/images/user-module/</td><td>User dashboard concept SVG</td></tr>
-        <tr><td>public/assets/images/manager-module/</td><td>Manager dashboard concept SVG</td></tr>
         <tr><td>public/assets/reference/</td><td>Reference dashboard capture used during design</td></tr>
       </tbody>
     </table>
@@ -800,9 +787,8 @@ npm run preview    # verify the built site locally</code></pre>
         <tr><td>Gallery filters and lightbox</td><td>Manual interaction with keyboard and mouse</td><td>Working</td></tr>
         <tr><td>FAQ accordion</td><td>Manual expand/collapse and expand-all</td><td>Working</td></tr>
         <tr><td>Contact validation</td><td>Invalid email, short message, valid submission</td><td>Errors shown; demo message stored</td></tr>
-        <tr><td>Portal demo</td><td>Role switching, capacity slider, manager search</td><td>Live values update correctly</td></tr>
-        <tr><td>Header mega-menus</td><td>Headless Chrome hover on Features and Modules</td><td>Panels open with the expected destinations</td></tr>
-        <tr><td>Command palette</td><td>Ctrl+K, search term, Enter, Escape at desktop and mobile widths</td><td>Search, keyboard navigation and routing verified</td></tr>
+        <tr><td>Capacity guardrail</td><td>Move the limit to zero on /features/admin-dashboard</td><td>Status switches from allowed to blocked</td></tr>
+        <tr><td>Header mega-menus</td><td>Headless Chrome hover and parent-link click on Features and Modules</td><td>Panels open on hover; clicks open the overview page</td></tr>
         <tr><td>Feature filter</td><td>Theme chip click on /features</td><td>Grid and live count update without reload</td></tr>
         <tr><td>Mobile navigation</td><td>Open panel, expand each section, follow a submenu link</td><td>Accordion works; all 12 destinations reachable; active section auto-opens</td></tr>
         <tr><td>Phone status bar</td><td>Inspect time, 5G, signal and battery percentage</td><td>Rendered as intended</td></tr>
@@ -832,7 +818,7 @@ npm run presentation:build</code></pre>
       <li><strong>No backend in this repository.</strong> The website is static; forms, filters and dashboards use local sample data.</li>
       <li><strong>Contact form is a demonstration.</strong> Messages are stored in localStorage under <code>scan-vault-demo-messages</code> and never emailed.</li>
       <li><strong>No real authentication.</strong> There is no login on this website and no protected content.</li>
-      <li><strong>Preview screens are illustrative.</strong> Mobile and dashboard frames are CSS mockups, not interactive applications.</li>
+      <li><strong>Interactive demos use sample data.</strong> Screenshots are real captures, but the demo tables, usage meters and document lists are not live product data.</li>
       <li><strong>Metrics are illustrative.</strong> Figures such as 380K+ images come from the product brief; the dashboard numbers are sample data.</li>
       <li><strong>No OCR.</strong> Documents are stored and organised; their contents are not searched.</li>
       <li><strong>Manual asset management.</strong> Screenshots must be copied into the assets folders by hand when the product changes.</li>
@@ -855,7 +841,6 @@ npm run presentation:build</code></pre>
       <li>Add OCR and full-text search inside stored documents.</li>
       <li>Support shared folders with expiring links and per-folder permissions.</li>
       <li>Add a super-admin layer above company admins, with cross-tenant reporting that is still audited.</li>
-      <li>Replace SVG previews with real screenshots of the user and manager dashboards once those captures are available.</li>
       <li>Add a dark-mode theme for the website and persist the preference.</li>
     </ul>
   </section>
@@ -863,11 +848,10 @@ npm run presentation:build</code></pre>
   <!-- 27 -->
   <section class="chapter">
     <h1><span>27.</span> References</h1>
-    <p>Only the production portal URL is taken from the supplied project reference file. All other links are official technology documentation used to build and explain the system.</p>
+    <p>All links below are official technology documentation used to build and explain the system.</p>
     <table>
       <thead><tr><th>Source</th><th>URL</th><th>Used for</th></tr></thead>
       <tbody>
-        <tr><td>ScanVault production portal</td><td><a href="https://techstrota.cloud">techstrota.cloud</a></td><td>Live Laravel Filament deployment referenced by the brief</td></tr>
         <tr><td>Flutter documentation</td><td><a href="https://docs.flutter.dev">docs.flutter.dev</a></td><td>Mobile framework reference</td></tr>
         <tr><td>Laravel documentation</td><td><a href="https://laravel.com/docs">laravel.com/docs</a></td><td>Framework, routing, storage, policies</td></tr>
         <tr><td>Filament documentation</td><td><a href="https://filamentphp.com/docs">filamentphp.com/docs</a></td><td>Admin panel resources and widgets</td></tr>
@@ -888,7 +872,7 @@ npm run presentation:build</code></pre>
   <section class="chapter">
     <h1><span>28.</span> Conclusion</h1>
     <p>ScanVault turns scattered mobile captures into a structured, auditable document vault. The mobile application makes capture fast enough for field use, and the Laravel Filament portal makes the resulting content governable: managers see their team, admins see their company, and capacity is allocated rather than assumed.</p>
-    <p>The showcase website fulfils a different but equally important role. It explains the ecosystem in a form an evaluator can navigate in minutes, with twelve routes, working interactions, real screenshots and clearly labelled concept previews. The accompanying documentation, beginner manual, workflow diagrams and presentation make the project reproducible by someone who has only basic HTML, CSS and JavaScript knowledge.</p>
+    <p>The showcase website fulfils a different but equally important role. It explains the ecosystem in a form an evaluator can navigate in minutes, with twelve routes, working interactions, real screenshots and clearly labelled interactive demos. The accompanying documentation, beginner manual, workflow diagrams and presentation make the project reproducible by someone who has only basic HTML, CSS and JavaScript knowledge.</p>
     <p>The project is honest about what it is: a complete presentation of a working product ecosystem, not a production SaaS service. That clarity is a strength. It shows the architecture, the permission model and the user experience without pretending that a static site can scan a document.</p>
     <div class="callout">
       <strong>Final statement.</strong> The project delivered a complete, responsive and documented ScanVault showcase: three integrated role modules, real and labelled interface assets, a verified production build, a Netlify deployment configuration and a full documentation set.

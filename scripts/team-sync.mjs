@@ -21,7 +21,6 @@ const members = {
     "src/pages/UserModule.jsx",
     "src/pages/ManagerModule.jsx",
     "src/pages/FAQ.jsx",
-    "src/data/faq.js",
   ],
   dhruv: [
     "src/pages/Contact.jsx",
@@ -29,8 +28,6 @@ const members = {
     "src/pages/AdminDashboardFeatures.jsx",
     "src/pages/AdminModule.jsx",
     "src/components/Footer.jsx",
-    "src/data/gallery.js",
-    "src/utils/helpers.js",
   ],
 };
 

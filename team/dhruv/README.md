@@ -3,8 +3,8 @@
 ## Assigned modules
 
 1. Contact page (validated demo form, demo inbox, project information)
-2. Footer (brand, navigation columns, team list, back-to-top)
-3. Gallery (category filters, lightbox, real vs concept labels)
+2. Footer (brand, Platform / Modules / Contact columns, email, back-to-top)
+3. Gallery (category filters, lightbox, real screenshots only)
 4. Admin Dashboard Features page (dashboard sections, interactive guardrail)
 5. Admin Module page (responsibilities, access tiers, management screens, workflow)
 
@@ -16,13 +16,13 @@
 | `src/pages/Gallery.jsx` | Filtering, lightbox and keyboard controls |
 | `src/pages/AdminDashboardFeatures.jsx` | Dashboard walkthrough and guardrail simulator |
 | `src/pages/AdminModule.jsx` | Admin responsibilities and real screenshots |
-| `src/components/Footer.jsx` | Shared footer and back-to-top |
-| `src/data/gallery.js` | Gallery items and categories |
-| `src/utils/helpers.js` | localStorage demo message helpers |
+| `src/components/Footer.jsx` | Shared footer, email and back-to-top |
 
 ## Shared components used
 
-`PageHero`, `SectionTitle`, `FeatureCard`, `DashboardMockup`, `Reveal`, `Button`, `CTA`.
+`PageHero`, `SectionTitle`, `Reveal`, `Button`, `CTA`.
+
+Gallery items and the contact demo-inbox helpers live inside their page files, next to the markup that uses them.
 
 ## How to run
 
@@ -40,4 +40,4 @@ Open `/contact`, `/gallery`, `/features/admin-dashboard` and `/modules/admin`.
 
 ## Presentation responsibility
 
-Explain the gallery's real-versus-concept labelling, the admin dashboard guardrail, and the contact form limitations. Demonstrate the lightbox and the capacity slider.
+Explain that the gallery contains only real captures, walk through the admin dashboard guardrail, and state the contact form limitations. Demonstrate the lightbox and the capacity slider.

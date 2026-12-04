@@ -2,6 +2,13 @@
    ScanVault — responsive layout rules
    ============================================================ */
 
+@media (max-width: 1280px) {
+  .hero-visual__card--one,
+  .hero-visual__card--three {
+    left: 0;
+  }
+}
+
 @media (max-width: 1180px) {
   :root {
     --container: 1040px;
@@ -10,10 +17,6 @@
   .nav-vault > .nav-item > a {
     padding: 9px 8px;
     font-size: 0.83rem;
-  }
-
-  .header-search kbd {
-    display: none;
   }
 
   .nav-menu {
@@ -33,18 +36,6 @@
 
   .nav-toggle {
     display: inline-flex;
-  }
-
-  .header-search {
-    width: 42px;
-    height: 42px;
-    padding: 0;
-    justify-content: center;
-    border-radius: 11px;
-  }
-
-  .header-search__label {
-    display: none;
   }
 
   .reveal--left,
@@ -138,9 +129,6 @@
     gap: 30px;
   }
 
-  .dash-mock {
-    grid-template-columns: 120px minmax(0, 1fr);
-  }
 
   .page-hero {
     padding: calc(var(--header-height) + 46px) 0 52px;
@@ -203,29 +191,7 @@
     align-items: flex-start;
   }
 
-  .phone {
-    width: 250px;
-  }
 
-  .phone__screen {
-    height: 486px;
-  }
-
-  .dash-mock {
-    grid-template-columns: 1fr;
-  }
-
-  .dash-mock__side {
-    display: none;
-  }
-
-  .dash-mock__stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .dash-mock__stats .dash-mock__stat:last-child {
-    display: none;
-  }
 
   .gallery-card__media {
     aspect-ratio: 4 / 3;
@@ -332,37 +298,6 @@
 }
 
 @media (max-width: 600px) {
-  .command-palette {
-    padding: 7vh 12px 18px;
-  }
-
-  .command-palette__panel {
-    border-radius: 14px;
-  }
-
-  .command-palette__search {
-    padding: 14px 15px;
-  }
-
-  .command-palette__meta {
-    padding: 9px 15px;
-  }
-
-  .command-palette__meta span:last-child {
-    display: none;
-  }
-
-  .command-palette__foot {
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    padding: 10px 15px;
-  }
-
-  .command-palette__brand,
-  .command-palette__group {
-    display: none;
-  }
-
   .mobile-nav {
     padding: 18px 16px 36px;
   }
@@ -371,3 +306,14 @@
     font-size: 1.2rem;
   }
 }
+
+/* Mobile menu enhancement */
+.mobile-nav__list { gap: 8px; }
+.mobile-nav__link { padding: 12px 14px; font-size: 0.94rem; }
+.mobile-nav__text strong { font-size: 0.96rem; }
+.mobile-nav__text small { font-size: 0.7rem; }
+.mobile-nav__footer { padding: 20px; border-radius: 20px; }
+.mobile-nav__footer-text strong { font-size: 1rem; }
+.mobile-nav__footer-text span { font-size: 0.76rem; }
+.mobile-nav__footer .btn-vault { padding: 12px 20px; font-size: 0.88rem; }
+.mobile-nav__chevron { font-size: 0.75rem; }

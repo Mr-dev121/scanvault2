@@ -20,10 +20,10 @@
     <div class="cover__meta">
       <div><strong>Member</strong><span>Abhishek</span></div>
       <div><strong>Routes</strong><span>/about · /features/mobile-app · /modules/user · /modules/manager · /faq</span></div>
-      <div><strong>Shared components</strong><span>PageHero, SectionTitle, DashboardMockup, PhoneMockup</span></div>
+      <div><strong>Shared components</strong><span>PageHero, SectionTitle, CTA, Reveal, Button</span></div>
       <div><strong>Project</strong><span>Scan Vault internship website</span></div>
     </div>
-    <p class="cover__foot">Primary source directory: src/pages + src/data/faq.js</p>
+    <p class="cover__foot">Primary source directory: src/pages (each page owns its content)</p>
   </div>
 
   <h1>1. Assigned modules</h1>
@@ -48,17 +48,17 @@
         <tr><td>Background</td><td>Captured documents leave no usable record; three devices, three versions, no folder</td></tr>
         <tr><td>Project at a glance</td><td>Four reference metrics with a note that they come from the product brief</td></tr>
         <tr><td>Problem / solution</td><td>Two panels: three risks, three design answers</td></tr>
-        <tr><td>Objectives</td><td>Six numbered cards</td></tr>
+        <tr><td>Objectives</td><td>Three numbered message cards (01–03), each with a short headline such as “Make your documents digital” and a one-paragraph explanation</td></tr>
         <tr><td>Scope</td><td>In-scope list versus explicit out-of-scope list</td></tr>
         <tr><td>Technology</td><td>Seven-row table: layer, technology, reason</td></tr>
-        <tr><td>How this site is built</td><td>Shared router, components, data and theme, plus a list of what visitors can do</td></tr>
+        <tr><td>How this site is built</td><td>Shared router and components, page-owned content and one theme, plus what visitors can do</td></tr>
         <tr><td>References</td><td>Ten external links, each with a description</td></tr>
       </tbody>
     </table>
     <h2>2.2 Why the out-of-scope list exists</h2>
     <p>An evaluator will ask whether OCR or real authentication exists. Stating exclusions up front builds credibility and prevents an accidental false claim during the presentation.</p>
     <h2>2.3 Modify</h2>
-    <p>Objectives, scope items, stack rows and references are plain arrays at the top of <code>src/pages/About.jsx</code>. Add a row and the table updates. Shared components and the theme are described in the “How this site is built” section.</p>
+    <p>Page content lives in plain arrays at the top of <code>src/pages/About.jsx</code>, so the whole About page is in one file. The <code>objectives</code> array holds one object per message (<code>title</code> + <code>text</code>); scope items, stack rows and references are plain arrays. Add an entry and the page updates. Shared components and the theme are described in the “How this site is built” section.</p>
   </section>
 
   <section class="chapter">
@@ -66,22 +66,23 @@
     <p>Route <code>/features/mobile-app</code>. The page explains the Flutter app screen by screen.</p>
     <h2>3.1 Structure</h2>
     <ol>
-      <li><strong>Overview split:</strong> responsibilities, a checklist, technology chips and a phone preview of the home screen.</li>
-      <li><strong>Screen walkthrough:</strong> six phones — home, scanner, document, folders, search, profile — each with a short explanation.</li>
+      <li><strong>Overview split:</strong> responsibilities, a checklist, technology chips and a real app screenshot.</li>
+      <li><strong>Screen walkthrough:</strong> five real captures — welcome, sign-in, folder list, upload confirmation and account drawer.</li>
       <li><strong>Feature explanations:</strong> six cards covering camera capture, subfolder creation, gallery upload, auto upload, folder search and token login.</li>
-      <li><strong>Dark workflow section:</strong> five steps from sign-in to the manager review queue, beside a document-detail phone.</li>
-      <li><strong>Honesty note:</strong> real screenshots versus the mockups used on this page, with a link to the gallery.</li>
+      <li><strong>Dark workflow section:</strong> five steps from sign-in to the manager review queue, beside the real account drawer capture.</li>
+      <li><strong>Honesty note:</strong> all images are real captures, while the separate interactive demos use sample data.</li>
     </ol>
-    <h2>3.2 The six screens are components, not images</h2>
-    <p><code>PhoneMockup</code> renders a phone frame and chooses a screen by name:</p>
-    <pre><code>&lt;PhoneMockup screen="scanner" /&gt;
-&lt;PhoneMockup screen="profile" /&gt;</code></pre>
-    <p>Each screen is a small React component inside <code>PhoneMockup.jsx</code>. Content is static sample data, so the page stays sharp at any resolution and adds no image weight.</p>
+    <h2>3.2 Real screenshots in a phone frame</h2>
+    <p>The page renders each real capture inside a simple frame:</p>
+    <pre><code>&lt;div className="phone-shot"&gt;
+  &lt;img src={item.image} alt={item.title} /&gt;
+&lt;/div&gt;</code></pre>
+    <p>The <code>screens</code> array in <code>MobileAppFeatures.jsx</code> holds the image path, title and description for each screen. No generated mockups are used.</p>
     <h2>3.3 Modify</h2>
     <ul>
-      <li>Edit the <code>screens</code> array in <code>MobileAppFeatures.jsx</code> to change captions.</li>
-      <li>Edit the screen components in <code>PhoneMockup.jsx</code> to change the mockup content.</li>
-      <li>Keep the “Concept preview” captions; they prevent the mockups being mistaken for product screenshots.</li>
+      <li>Add or edit an entry in the <code>screens</code> array to change the walkthrough.</li>
+      <li>Keep the image path inside <code>public/assets/images/mobile-app/</code>.</li>
+      <li>Write an accurate alt description; these images are product evidence, not decoration.</li>
     </ul>
   </section>
 
@@ -90,7 +91,7 @@
     <p>Route <code>/modules/user</code>. This page is both explanatory and interactive.</p>
     <h2>4.1 Sections</h2>
     <ul>
-      <li>Responsibilities and scope chips, beside the user dashboard concept preview.</li>
+      <li>Responsibilities and scope chips, beside a real mobile folder screenshot.</li>
       <li><strong>Interactive document explorer:</strong> search field, category filters, result count, selectable rows and a details panel.</li>
       <li>Four category cards with sample counts.</li>
       <li>Profile and settings panel, plus the user workflow.</li>
@@ -123,7 +124,7 @@ const filtered = useMemo(() =&gt; {
     <table>
       <thead><tr><th>Section</th><th>What it proves</th></tr></thead>
       <tbody>
-        <tr><td>Responsibilities + dashboard preview</td><td>The manager only operates inside a group scope</td></tr>
+        <tr><td>Responsibilities + real portal capture</td><td>The manager only operates inside a group scope</td></tr>
         <tr><td>Team capacity meter</td><td>The limit is assigned by the admin, not chosen by the manager</td></tr>
         <tr><td>Assigned team table</td><td>Managers see their own users and photo totals</td></tr>
         <tr><td>Review queue</td><td>Documents stay owned by their user; review does not duplicate files</td></tr>
@@ -167,21 +168,21 @@ const toggleItem = (index) =&gt; {
     <table>
       <thead><tr><th>File</th><th>Imports used</th></tr></thead>
       <tbody>
-        <tr><td><code>About.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, team data</td></tr>
-        <tr><td><code>MobileAppFeatures.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, PhoneMockup, Button</td></tr>
-        <tr><td><code>UserModule.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, DashboardMockup, Button, useState/useMemo</td></tr>
-        <tr><td><code>ManagerModule.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, DashboardMockup, Button</td></tr>
-        <tr><td><code>FAQ.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, faq data</td></tr>
+        <tr><td><code>About.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, page-owned arrays</td></tr>
+        <tr><td><code>MobileAppFeatures.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, page-owned screen data</td></tr>
+        <tr><td><code>UserModule.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, Link, useState/useMemo</td></tr>
+        <tr><td><code>ManagerModule.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, Link</td></tr>
+        <tr><td><code>FAQ.jsx</code></td><td>PageHero, SectionTitle, CTA, Reveal, Button, page-owned FAQ array</td></tr>
       </tbody>
     </table>
     <div class="diagram">
       <div class="diagram__title">Data and component flow</div>
       <div class="lane">
-        <div class="lane__label">Data</div>
+        <div class="lane__label">Page data</div>
         <div class="lane__track">
-          <div class="flow-node"><b>faq.js</b><span>Twelve answers</span></div>
-          <div class="flow-node"><b>About arrays</b><span>Objectives, scope, stack, references</span></div>
-          <div class="flow-node"><b>Page arrays</b><span>Documents, team, queue</span></div>
+          <div class="flow-node"><b>FAQ.jsx</b><span>Twelve answers</span></div>
+          <div class="flow-node"><b>About.jsx</b><span>Objectives, scope, stack, references</span></div>
+          <div class="flow-node"><b>User / Manager</b><span>Documents, team, queue</span></div>
         </div>
       </div>
       <div class="lane">
@@ -195,9 +196,9 @@ const toggleItem = (index) =&gt; {
       <div class="lane">
         <div class="lane__label">Shared</div>
         <div class="lane__track">
-          <div class="flow-node flow-node--navy"><b>PhoneMockup</b><span>Six screens</span></div>
-          <div class="flow-node flow-node--navy"><b>DashboardMockup</b><span>Three roles</span></div>
+          <div class="flow-node flow-node--navy"><b>Real screenshots</b><span>App and portal captures</span></div>
           <div class="flow-node flow-node--navy"><b>PageHero / CTA</b><span>Page framing</span></div>
+          <div class="flow-node flow-node--navy"><b>Reveal / Button</b><span>Motion and actions</span></div>
         </div>
       </div>
     </div>
@@ -210,14 +211,14 @@ npm run dev
 # /about, /features/mobile-app, /modules/user, /modules/manager, /faq</code></pre>
     <h2>8.1 Change an FAQ answer</h2>
     <ol>
-      <li>Open <code>src/data/faq.js</code>.</li>
+      <li>Open <code>src/pages/FAQ.jsx</code>.</li>
       <li>Edit the <code>question</code> or <code>answer</code> string.</li>
       <li>Save; the page updates through hot reload.</li>
     </ol>
     <h2>8.2 Add a document to the explorer</h2>
     <p>Add an object to <code>documents</code> in <code>UserModule.jsx</code>. If the category is new, add it to <code>categories</code>. Do not add real personal data.</p>
     <h2>8.3 Add a mobile screen</h2>
-    <p>Create a new screen component in <code>PhoneMockup.jsx</code>, register it in the <code>screens</code> map, then add an entry to the walkthrough array in <code>MobileAppFeatures.jsx</code>.</p>
+    <p>Save a real capture in <code>public/assets/images/mobile-app/</code>, then add its path, title and description to the <code>screens</code> array in <code>MobileAppFeatures.jsx</code>.</p>
     <h2>8.4 Verify</h2>
     <pre><code>node scripts/smoke-test.mjs
 npm run build</code></pre>
@@ -238,12 +239,12 @@ npm run build</code></pre>
     </div>
     <div class="shot-grid">
       <figure>
-        <img src="../../../public/assets/images/user-module/user-dashboard-concept.svg" alt="User dashboard concept preview SVG" />
-        <figcaption>Concept preview — user dashboard layout (not a screenshot).</figcaption>
+        <img src="../../../public/assets/images/mobile-app/mobile-upload-confirmation.jpeg" alt="Real Scan Vault mobile upload confirmation screenshot" />
+        <figcaption>Real mobile capture — upload confirmation before files leave the device.</figcaption>
       </figure>
       <figure>
-        <img src="../../../public/assets/images/manager-module/manager-dashboard-concept.svg" alt="Manager dashboard concept preview SVG" />
-        <figcaption>Concept preview — manager team overview (not a screenshot).</figcaption>
+        <img src="../../../public/assets/images/admin-module/admin-manager-list.jpeg" alt="Real Scan Vault portal manager list screenshot" />
+        <figcaption>Real portal capture — the manager list where user limits are assigned.</figcaption>
       </figure>
     </div>
   </section>

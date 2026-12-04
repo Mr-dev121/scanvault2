@@ -103,7 +103,7 @@ export default function AdminModule() {
               <figure className="shot">
                 <img
                   src="/assets/images/admin-module/admin-dashboard-usage.jpeg"
-                  alt="ScanVault admin dashboard showing a used versus remaining donut chart and a manager usage table"
+                  alt="ScanVault admin dashboard showing usage totals and a manager table"
                  
                 />
                 <figcaption>
@@ -325,7 +325,7 @@ export default function AdminModule() {
             <i className="bi bi-info-circle" aria-hidden="true" />
             <p>
               <strong>Scope note:</strong> the screenshots are real captures from the ScanVault portal.
-              The dashboard previews elsewhere on this site are illustrative. This website cannot create
+              The interactive demos elsewhere on this site use sample data. This website cannot create
               accounts, download documents or change limits on the live system.
             </p>
           </Reveal>

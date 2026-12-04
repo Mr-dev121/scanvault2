@@ -1,12 +1,80 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Button from "../components/Button.jsx";
-import FeatureCard from "../components/FeatureCard.jsx";
-import SectionTitle from "../components/SectionTitle.jsx";
-import PageHero from "../components/PageHero.jsx";
 import CTA from "../components/CTA.jsx";
+import PageHero from "../components/PageHero.jsx";
 import Reveal from "../components/Reveal.jsx";
-import PhoneMockup from "../components/PhoneMockup.jsx";
-import { features } from "../data/features.js";
+import SectionTitle from "../components/SectionTitle.jsx";
+
+/* ------------------------------------------------------------------
+   FEATURES PAGE
+   The feature list, filters and small card component are all here.
+------------------------------------------------------------------- */
+
+const features = [
+  {
+    id: "scanning",
+    icon: "bi-camera",
+    title: "Document scanning & capture",
+    text: "Capture paper documents with the mobile camera, preview the result and save a clean copy into the right folder.",
+    tag: "Mobile app",
+  },
+  {
+    id: "folders",
+    icon: "bi-folder2-open",
+    title: "Nested folder structure",
+    text: "Organise every capture in folders and subfolders, so each site team, department or client has its own space.",
+    tag: "Organisation",
+  },
+  {
+    id: "pdf",
+    icon: "bi-file-earmark-pdf",
+    title: "PDF document handling",
+    text: "Store and preview scanned PDFs next to images, with download and sharing actions in the mobile app.",
+    tag: "Documents",
+  },
+  {
+    id: "search",
+    icon: "bi-search",
+    title: "Search & filtering",
+    text: "Find a document by name, folder or upload date. The portal filters the folder tree instead of showing everything.",
+    tag: "Productivity",
+  },
+  {
+    id: "roles",
+    icon: "bi-shield-lock",
+    title: "Three-tier role access",
+    text: "Admin, Manager and User each get their own workspace, with only the actions their role allows.",
+    tag: "Security",
+  },
+  {
+    id: "tenancy",
+    icon: "bi-diagram-3",
+    title: "Company-level isolation",
+    text: "Each company works inside its own tenant boundary. One organisation can never browse another organisation.",
+    tag: "Architecture",
+  },
+  {
+    id: "limits",
+    icon: "bi-speedometer2",
+    title: "Capacity guardrails",
+    text: "Admins assign a manager user quota and a photo limit. When the allowance is full, the portal blocks new records.",
+    tag: "Governance",
+  },
+  {
+    id: "activity",
+    icon: "bi-activity",
+    title: "Activity & usage overview",
+    text: "Dashboards show users, photos, storage use and recent actions so managers can report at a glance.",
+    tag: "Reporting",
+  },
+  {
+    id: "sync",
+    icon: "bi-cloud-arrow-up",
+    title: "Centralised uploads",
+    text: "The app queues captured media and uploads it to the secure central store, with confirmation built into the flow.",
+    tag: "Sync",
+  },
+];
 
 const featureTags = ["All", ...new Set(features.map((feature) => feature.tag))];
 
@@ -17,15 +85,15 @@ const captureSteps = [
   },
   {
     title: "Capture or select media",
-    text: "Camera scanning, a gallery upload or a PDF selection all feed the same queue, with a preview before the file is saved.",
+    text: "Camera scanning, a gallery upload or a PDF selection all go into the same queue, with a preview before saving.",
   },
   {
     title: "Confirm and upload",
-    text: "The app shows a confirmation dialog and then reports how many files were pushed to the server.",
+    text: "The app shows a confirmation dialog and then reports how many files were sent to the server.",
   },
   {
     title: "Review in the portal",
-    text: "Managers and admins see the new documents in their scoped explorer, with counts by user, folder and company.",
+    text: "Managers and admins see the new documents in their own scope, with counts by user, folder and company.",
   },
 ];
 
@@ -38,6 +106,19 @@ const capabilities = [
   { capability: "Assign users to a company", user: false, manager: false, admin: true },
   { capability: "See another company's data", user: false, manager: false, admin: false },
 ];
+
+function FeatureCard({ icon, title, text, tag }) {
+  return (
+    <div className="feature-card">
+      <div className="feature-card__icon">
+        <i className={`bi ${icon}`} aria-hidden="true" />
+      </div>
+      <h3>{title}</h3>
+      <p>{text}</p>
+      {tag && <span className="feature-card__tag">{tag}</span>}
+    </div>
+  );
+}
 
 function CapabilityCell({ value }) {
   if (value === true) {
@@ -60,22 +141,17 @@ function CapabilityCell({ value }) {
 export default function Features() {
   const [activeTag, setActiveTag] = useState("All");
 
-  const filteredFeatures = useMemo(
-    () =>
-      activeTag === "All"
-        ? features
-        : features.filter((feature) => feature.tag === activeTag),
-    [activeTag],
-  );
+  const filteredFeatures =
+    activeTag === "All" ? features : features.filter((feature) => feature.tag === activeTag);
 
   return (
     <>
       <PageHero
         eyebrow="Features overview"
         title="The capabilities that hold the document workflow together"
-        text="ScanVault is not a single screen. It is a set of connected capabilities across a mobile app and two portal roles. This page groups all of them in one place."
+        text="ScanVault is more than one screen. It connects a mobile scanner with two portal roles, so documents stay organised from capture to review."
         breadcrumb={[{ label: "Features" }]}
-        note="Product capabilities explained from the live Laravel + Flutter build."
+        note="Explained from the live Laravel + Flutter build."
       />
 
       <section className="section">
@@ -113,8 +189,8 @@ export default function Features() {
           </div>
 
           <p className="text-muted-vault mt-32" style={{ fontSize: "0.76rem", marginBottom: 0 }}>
-            <i className="bi bi-funnel" aria-hidden="true" /> Filtering runs in the browser and
-            re-renders the grid immediately — no page reload, no server request.
+            <i className="bi bi-funnel" aria-hidden="true" /> Filtering happens instantly in your
+            browser. No page reload and no server request.
           </p>
         </div>
       </section>
@@ -126,7 +202,7 @@ export default function Features() {
               <SectionTitle
                 eyebrow="Inside the capture flow"
                 title="A document's journey from camera to dashboard"
-                text="Four steps, one direction. No file exists outside a folder, and no folder exists outside a company."
+                text="Four simple steps. No file exists outside a folder, and no folder exists outside a company."
               />
               <div className="workflow">
                 {captureSteps.map((step, index) => (
@@ -142,11 +218,14 @@ export default function Features() {
             </Reveal>
 
             <Reveal variant="right" delay={110} className="split-visual">
-              <div className="mockup-frame" style={{ display: "flex", justifyContent: "center" }}>
-                <PhoneMockup screen="scanner" />
+              <div className="phone-shot phone-shot--center">
+                <img
+                  src="/assets/images/mobile-app/mobile-upload-confirmation.jpeg"
+                  alt="ScanVault mobile app asking the user to confirm an upload"
+                />
               </div>
               <p className="text-muted-vault center" style={{ fontSize: "0.76rem", marginTop: "14px" }}>
-                Concept preview of the document scanner screen
+                Real app screenshot · upload confirmation
               </p>
             </Reveal>
           </div>
@@ -158,17 +237,15 @@ export default function Features() {
           <Reveal>
             <SectionTitle
               eyebrow="Role capability matrix"
-              title="Who can do what, without ambiguity"
-              text="The matrix below reflects the intended permission model of the Laravel build. It is also the quickest way to explain the three modules in a presentation."
+              title="Who can do what, without confusion"
+              text="This table shows the permission model of the Laravel build. It is also the fastest way to explain the three modules in a presentation."
             />
           </Reveal>
 
           <Reveal>
             <div className="table-wrap">
               <table className="table-vault">
-                <caption className="visually-hidden">
-                  Capabilities by ScanVault role
-                </caption>
+                <caption className="visually-hidden">Capabilities by ScanVault role</caption>
                 <thead>
                   <tr>
                     <th scope="col">Capability</th>
@@ -180,18 +257,21 @@ export default function Features() {
                 <tbody>
                   {capabilities.map((row) => (
                     <tr key={row.capability}>
-                      <th scope="row" style={{ textTransform: "none", fontSize: "0.86rem", letterSpacing: 0, background: "transparent", color: "var(--ink)" }}>
+                      <th
+                        scope="row"
+                        style={{
+                          textTransform: "none",
+                          fontSize: "0.86rem",
+                          letterSpacing: 0,
+                          background: "transparent",
+                          color: "var(--ink)",
+                        }}
+                      >
                         {row.capability}
                       </th>
-                      <td>
-                        <CapabilityCell value={row.user} />
-                      </td>
-                      <td>
-                        <CapabilityCell value={row.manager} />
-                      </td>
-                      <td>
-                        <CapabilityCell value={row.admin} />
-                      </td>
+                      <td><CapabilityCell value={row.user} /></td>
+                      <td><CapabilityCell value={row.manager} /></td>
+                      <td><CapabilityCell value={row.admin} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -202,10 +282,9 @@ export default function Features() {
           <Reveal className="demo-note mt-32">
             <i className="bi bi-info-circle" aria-hidden="true" />
             <p>
-              <strong>Accuracy note:</strong> this website explains the ScanVault product. It does not
-              perform live scanning, authentication or cloud storage. Screenshots in the gallery are
-              real captures from the app and portal; interactive previews on this site use sample data
-              and are labelled as concept previews.
+              <strong>Accuracy note:</strong> this website explains the ScanVault product. It does
+              not scan, log in or store files. Screenshots in the gallery are real captures from the
+              app and portal.
             </p>
           </Reveal>
         </div>
@@ -230,8 +309,8 @@ export default function Features() {
                 </div>
                 <h3>Mobile application features</h3>
                 <p>
-                  Screen-by-screen walkthrough of the Flutter app: home, scanner, document preview,
-                  folders, search and profile.
+                  A screen-by-screen walkthrough of the Flutter app: home, scanner, document
+                  preview, folders, search and profile.
                 </p>
                 <Button to="/features/mobile-app" variant="outline" iconRight="bi-arrow-right">
                   Open mobile app page
@@ -245,7 +324,7 @@ export default function Features() {
                 </div>
                 <h3>Admin dashboard features</h3>
                 <p>
-                  A guided tour of the portal dashboard, including the capacity guardrail that blocks
+                  A guided tour of the portal dashboard, including the capacity rule that blocks
                   account creation once a limit is reached.
                 </p>
                 <Button to="/features/admin-dashboard" variant="outline" iconRight="bi-arrow-right">
@@ -262,7 +341,7 @@ export default function Features() {
           <Reveal>
             <CTA
               title="See the features working inside each module"
-              text="The module pages connect every capability back to the role that owns it, with a preview of the interface and a clear workflow."
+              text="The module pages connect every capability to the role that owns it, with real screenshots and a clear workflow."
               actions={[
                 { to: "/modules", label: "Explore modules", icon: "bi-layers" },
                 { to: "/gallery", label: "Browse screenshots", variant: "ghost", icon: "bi-images" },

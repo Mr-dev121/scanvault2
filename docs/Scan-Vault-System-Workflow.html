@@ -144,27 +144,27 @@
           <div class="flow-node"><b>Header</b><span>Nav state, mobile menu</span></div>
           <div class="flow-node"><b>Footer</b><span>Links and back to top</span></div>
           <div class="flow-node"><b>Button / CTA</b><span>Reusable actions</span></div>
-          <div class="flow-node"><b>PortalDemo</b><span>Role tabs, capacity slider, live charts</span></div>
+          <div class="flow-node"><b>PageHero / Reveal</b><span>Page framing and motion</span></div>
         </div>
       </div>
       <div class="lane">
         <div class="lane__label">Pages</div>
         <div class="lane__track">
-          <div class="flow-node flow-node--accent"><b>Home</b><span>Imports cards, mockups, counters</span></div>
-          <div class="flow-node flow-node--accent"><b>Module pages</b><span>Import dashboards and workflow blocks</span></div>
-          <div class="flow-node flow-node--accent"><b>Gallery / FAQ</b><span>Local state, imported data</span></div>
+          <div class="flow-node flow-node--accent"><b>Home</b><span>Owns cards, counters and the local demo</span></div>
+          <div class="flow-node flow-node--accent"><b>Module pages</b><span>Own copy and real screenshots</span></div>
+          <div class="flow-node flow-node--accent"><b>Gallery / FAQ</b><span>Own content and local state</span></div>
         </div>
       </div>
       <div class="lane">
-        <div class="lane__label">Data</div>
+        <div class="lane__label">Page data</div>
         <div class="lane__track">
-          <div class="flow-node"><b>features.js</b><span>Card content</span></div>
-          <div class="flow-node"><b>gallery.js</b><span>Images and labels</span></div>
-          <div class="flow-node"><b>faq.js</b><span>Questions and answers</span></div>
+          <div class="flow-node"><b>Home.jsx</b><span>Home copy and demo data</span></div>
+          <div class="flow-node"><b>Features / Modules</b><span>Feature and role arrays</span></div>
+          <div class="flow-node"><b>Gallery / FAQ</b><span>Images, questions and answers</span></div>
         </div>
       </div>
     </div>
-    <p><strong>Direction of flow.</strong> Data files are imported by pages. Pages pass props down into cards and mockups. State stays inside the component that owns the interaction — the gallery filter never reaches the header, and the header menu state never reaches a page.</p>
+    <p><strong>Direction of flow.</strong> Pages keep their own content arrays and small helpers. Shared components are imported, not copied. State stays inside the component that owns the interaction — the gallery filter never reaches the header, and the header menu state never reaches a page.</p>
     <p><strong>Why no global store.</strong> This is a content site with isolated interactions. Redux or Context would add indirection without solving a real problem.</p>
   </section>
 
@@ -365,7 +365,7 @@
         <tr><td>Sanctum</td><td>Laravel's token authentication package used by the mobile app.</td></tr>
         <tr><td>Filament</td><td>The Laravel admin panel framework used for the portal.</td></tr>
         <tr><td>SPA</td><td>Single-page application: one HTML shell, with routing handled in the browser.</td></tr>
-        <tr><td>Concept preview</td><td>An illustrative mockup created for the website, not a screenshot of the product.</td></tr>
+        <tr><td>Demo data</td><td>Sample values used by an interactive demonstration, not live product data.</td></tr>
         <tr><td>localStorage</td><td>Browser storage limited to the current device; used only for demo messages.</td></tr>
       </tbody>
     </table>
