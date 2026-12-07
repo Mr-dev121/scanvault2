@@ -57,11 +57,6 @@ const faqs = [
       "The Flutter app is a working internal build, not a store release. The screenshots on this website are real captures from the app and portal. No store link is claimed because none exists.",
   },
   {
-    question: "How is this website deployed?",
-    answer:
-      "The showcase is a static React build deployed to Netlify with an SPA redirect, so every route works on refresh. The Laravel portal needs PHP hosting, MySQL and file storage. Netlify cannot run it, so the two deployments are kept separate.",
-  },
-  {
     question: "Are the dashboard numbers on this website real?",
     answer:
       "The marketing figures come from the ScanVault product brief. The interactive demos use sample data and say so clearly. The screenshots in the gallery are real captures from the actual portal and app.",
