@@ -43,7 +43,6 @@ export default function Preloader() {
     </div>
   );
 }
-=======
 import { useEffect, useState } from "react";
 
 export default function Preloader() {
@@ -75,4 +74,4 @@ export default function Preloader() {
     </div>
   );
 }
->>>>>>> a26cc9798c2ab3c8ea0131bf219eb71a2bc285f8
+
