@@ -49,7 +49,7 @@ export default function Footer() {
                 Scan documents with the mobile app, organise them in clear folders, and let
                 managers and admins review everything from one secure workspace.
               </p>
-              <div className="chip-row" style={{ marginBottom: "20px" }}>
+              <div className="chip-row" style={{ marginBottom: "16px" }}>
                 <span className="chip">
                   <i className="bi bi-phone" aria-hidden="true" /> Flutter app
                 </span>
@@ -57,6 +57,21 @@ export default function Footer() {
                   <i className="bi bi-columns-gap" aria-hidden="true" /> Web dashboard
                 </span>
               </div>
+              <a
+                href="https://play.google.com/store/apps/details?id=com.techstrota.scanvault.business"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-play-badge"
+                aria-label="Get ScanVault on Google Play"
+              >
+                <img
+                  src="/assets/images/branding/google-play-badge.png"
+                  alt="Get it on Google Play"
+                  width="564"
+                  height="168"
+                  loading="lazy"
+                />
+              </a>
             </div>
 
             <div className="col-6 col-lg-2 footer-col">
@@ -104,9 +119,60 @@ export default function Footer() {
           </div>
 
           <div className="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
-            <p className="mb-0">© {new Date().getFullYear()} ScanVault by Techstrota. All rights reserved.</p>
-            <div className="footer-bottom__links">
-              <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
+            <p className="mb-0">
+              © {new Date().getFullYear()} ScanVault by Techstrota. All rights reserved.
+            </p>
+            <div className="footer-bottom__meta">
+              <div className="footer-bottom__links">
+                <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
+              </div>
+              <nav className="footer-bottom__social" aria-label="Techstrota social media">
+                <a
+                  href="https://www.instagram.com/techstrota/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="Techstrota on Instagram"
+                >
+                  <i className="bi bi-instagram" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.facebook.com/people/Tech-Strota/61550062532070/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="Techstrota on Facebook"
+                >
+                  <i className="bi bi-facebook" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/techstrota/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="Techstrota on LinkedIn"
+                >
+                  <i className="bi bi-linkedin" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://x.com/techstrota"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="Techstrota on X (Twitter)"
+                >
+                  <i className="bi bi-twitter-x" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://www.youtube.com/@techstrota"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label="Techstrota on YouTube"
+                >
+                  <i className="bi bi-youtube" aria-hidden="true" />
+                </a>
+              </nav>
             </div>
           </div>
         </div>
