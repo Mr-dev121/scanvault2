@@ -17,6 +17,8 @@ import AdminDashboardFeatures from "./pages/AdminDashboardFeatures.jsx";
 import AdminModule from "./pages/AdminModule.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import "./pages/Contact.css";
+import Preloader from "./components/Preloader.jsx";
+import "./components/Preloader.css";
 
 const pageTitles = {
   "/": "ScanVault — Smart Document Scanning & Management",
@@ -51,6 +53,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to main content
       </a>
+      <Preloader />
       <Header />
       <main id="main-content">
         <Routes>
