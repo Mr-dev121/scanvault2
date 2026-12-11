@@ -124,7 +124,7 @@ export default function Footer() {
             </p>
             <div className="footer-bottom__meta">
               <div className="footer-bottom__links">
-                <a href="mailto:info@Techstrota.com">info@Techstrota.com</a>
+                <a href="mailto:info@Techstrota.com">info@Techstrota.com abhijeet@techstrota.com</a>
               </div>
               <nav className="footer-bottom__social" aria-label="Techstrota social media">
                 <a
